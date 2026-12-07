@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 02, Step 2 — functional world navigation
+## Current status — Phase 02, Step 4 — Error recovery
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -15,8 +15,10 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 01 checkpoint: Owner confirmed Step 5 works, all 29 tests pass, and all nine appearance checklist items are complete. Full formal accessibility audit and CI execution were not independently verified.
 - Phase 02, Step 1: Added a route manifest for the overview and ten worlds, plus six tests. No navigation behavior or dashboard visual changes yet.
 - Phase 02, Step 1 confirmed working by the owner (35 passing tests).
-- Phase 02, Step 2: React Router supplies actual URLs, world pages, active sidebar links, browser history, keyboard focus and a basic unknown-route fallback. Local verification pending.
-- Next: Responsive application shell and search.
+- Phase 02, Step 2: React Router supplies actual URLs, world pages, active sidebar links, browser history, keyboard focus and a basic unknown-route fallback. Owner confirmed working and 41 passing tests.
+- Phase 02, Step 3: Universal search, keyboard shortcuts and compact sidebar. Owner confirmed the ten manual checks and 48 passing tests.
+- Phase 02, Step 4: Custom 404 and page-level error boundary supplied; local verification pending.
+- Next: Lazy loading and loading animations.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -205,3 +207,14 @@ Next: theme customization and settings.
 - Run `npm run check` (48 expected tests in eight files). Seven new tests cover index matching, filtering and empty state, keyboard navigation, shortcuts and focus restoration, modal isolation, compact navigation, and embedded path/focus handling. Manual checks: search from the overview and from a world, type Sudoku and press Enter, try Cmd+K and Escape, collapse and expand the sidebar, resize to mobile, verify the mobile menu, and switch themes. Existing world pages, artwork, settings, motion, and Help are preserved.
 - Packaging validation: JavaScript/JSX and CSS parsing, direct Node search assertions, and ZIP integrity. React runtime tests and production build require local dependencies and must be verified on the Mac. No PGDevHouse changes.
 - Next: Phase 02, Step 4 — Custom error and recovery pages.
+
+
+## Phase 02, Step 4 — Lost in Space and page recovery
+
+- Unknown paths display a themed, accessible Lost in space (404) page with original inline cosmic artwork, a Back to overview link, Find a world search and three suggested destinations. Typo matching uses bounded edit distance against the mount-relative world paths; unrelated paths receive curated defaults. Suggestions use only valid routes, preserve the `/idleverse` host prefix and never display the raw URL.
+- A keyed React error boundary protects the page content (overview and world pages), leaving sidebar, settings, Help and search outside the boundary. A render or lifecycle failure displays Signal interrupted; Try again remounts the failed subtree, and switching routes resets the boundary. The recovery page receives keyboard focus and a successful retry focuses the recovered page heading if present. Retry does not guarantee recovery or preserve unsaved component state. Event-handler errors, asynchronous promise errors and failures in the shared shell are not caught by this boundary; future activity engines need their own handling. No automatic retries, storage deletion, crash reporting or test-only crash buttons in production.
+- The 404 is a client-side recovery view, not an HTTP status response. The production host must still support SPA route fallback. All new styling is scoped to IdleVerse and uses existing theme tokens. No new dependencies or changes to PGDevHouse.
+- Install over verified Step 02.03: stop Vite, extract `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_02_Step_04_Patch.zip -d .` from the project root, then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Open http://localhost:5180/ and verify version 02.04.
+- Manual checks: visit `/unknown`, `/puzles` and `/colring`; verify suggested worlds, overview link, Find a world dialog, Back/Forward, keyboard navigation and the existing settings/theme controls. Test a narrow viewport and the Starlight theme. The crash/retry behavior is exercised by automated test fixtures rather than intentionally crashing the live dashboard.
+- Run `npm run check` (54 expected tests; six added tests in Recovery.test.jsx, including intentional render exceptions which may be logged by React during successful tests). Check the test summary and production build. The full runtime suite requires local npm dependencies. Packaging checks cover syntax and direct Node suggestion assertions, not React execution.
+- Next: Phase 02, Step 5 — Lazy loading and loading animations.

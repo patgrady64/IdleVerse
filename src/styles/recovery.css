@@ -1,0 +1,22 @@
+/* Recovery pages share the existing scoped tokens and six appearance themes. */
+.iv-root .iv-recovery-hero { position:relative; isolation:isolate; overflow:hidden; min-height:320px; padding:clamp(24px,4vw,48px); display:flex; align-items:center; border:1px solid var(--iv-line); border-radius:var(--iv-radius-panel); background:radial-gradient(ellipse at 83% 50%,#a78bfa20,transparent 60%),var(--iv-surface); }
+.iv-root .iv-recovery-copy { position:relative; max-width:66%; }
+.iv-root .iv-recovery-copy .iv-kicker,.iv-root .iv-recovery-destinations .iv-kicker { color:var(--iv-accent); }
+.iv-root .iv-recovery-copy h2 { font-size:var(--iv-type-display); line-height:1.12; letter-spacing:-.045em; margin:14px 0; color:var(--iv-text); }
+.iv-root .iv-recovery-copy > p:not(.iv-kicker) { color:var(--iv-muted); max-width:500px; font-size:15px; }
+.iv-root .iv-recovery-art { position:absolute; z-index:-1; right:2%; width:37%; max-width:340px; color:var(--iv-accent); display:grid; place-items:center; }
+.iv-root .iv-recovery-art svg { width:100%; height:auto; }
+.iv-root .iv-recovery-art span { position:absolute; font-weight:750; font-size:clamp(18px,3vw,48px); letter-spacing:-.04em; }
+.iv-root .iv-recovery-actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:26px; }
+.iv-root .iv-recovery a { text-decoration:none; }
+.iv-root .iv-recovery a:focus-visible { outline:2px solid var(--iv-focus); outline-offset:3px; }
+.iv-root .iv-recovery-destinations { margin-top:30px; }
+.iv-root .iv-recovery-destinations h3 { color:var(--iv-text); margin:6px 0 16px; font-size:var(--iv-type-section); letter-spacing:-.03em; }
+.iv-root .iv-recovery-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+.iv-root .iv-recovery-link { display:flex; align-items:center; gap:12px; min-width:0; padding:16px; background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); color:var(--iv-text); }
+.iv-root .iv-recovery-link:hover { border-color:var(--iv-accent); }
+.iv-root .iv-recovery-icon { color:var(--iv-world); display:inline-flex; flex:none; }
+.iv-root .iv-recovery-link strong,.iv-root .iv-recovery-link small { display:block; }
+.iv-root .iv-recovery-link small { color:var(--iv-muted); font-size:12px; }
+.iv-root .iv-recovery-link > svg { margin-left:auto; flex:none; color:var(--iv-accent); }
+@container (max-width:760px) { .iv-root .iv-recovery-grid { grid-template-columns:1fr; } .iv-root .iv-recovery-copy { max-width:100%; } .iv-root .iv-recovery-art { opacity:.18; width:50%; } }

@@ -2,6 +2,8 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { getRouteForLocation, getRouteHref } from './routeNavigation.js';
 import WorldPage from '../layouts/WorldPage.jsx';
+import RecoveryPage from '../layouts/RecoveryPage.jsx';
+import VerseErrorBoundary from '../components/VerseErrorBoundary.jsx';
 import VerseIcon from '../components/VerseIcon.jsx';
 import VerseLogo from '../components/VerseLogo.jsx';
 import CosmicAtmosphere from '../components/CosmicAtmosphere.jsx';
@@ -25,6 +27,7 @@ import '../styles/overlays.css';
 import '../styles/themes.css';
 import '../styles/pages.css';
 import '../styles/search.css';
+import '../styles/recovery.css';
 
 export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) {
   const titleId = useId();
@@ -109,8 +112,9 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
           <div className="iv-sidebar-footer"><div className="iv-footer-mark"><VerseIcon name="spark" size={17} /></div><div><strong>PGDevHouse</strong><p>Navigation preview · Phase 02</p></div></div>
         </aside>
         <div className="iv-main">
-          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Navigation preview · 02.03</span></div></header>
+          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Navigation preview · 02.04</span></div></header>
           <div ref={pageRef}>
+          <VerseErrorBoundary key={pathname} onRecovered={() => pageRef.current?.querySelector('[data-iv-page-heading]')?.focus()} renderFallback={retry => <RecoveryPage pathname={pathname} basePath={basePath} overviewHref={overviewHref} onSearch={() => setDialog('search')} onRetry={retry} />}>
           {isOverview ? <>
           <section className="iv-hero" aria-label="Welcome">
             <div className="iv-hero-art" aria-hidden="true" />
@@ -123,7 +127,8 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
             <div className="iv-filters" role="group" aria-label="Filter worlds">{categories.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
             <div className="iv-grid">{visible.map((world, index) => <VerseWorldCard key={world.id} world={world} number={worlds.indexOf(world) + 1} orbitAngle={index * 13} to={getRouteHref(world.id, basePath)} onSelect={closeMenu} />)}</div>
           </section>
-          </> : route ? <WorldPage key={route.id} world={route} overviewHref={overviewHref} /> : <section className="iv-route-missing"><p className="iv-kicker">UNKNOWN COORDINATES</p><h2 tabIndex={-1} data-iv-page-heading>Lost in space</h2><p>This world does not exist yet.</p><Link className="iv-button iv-button--secondary" to={overviewHref}>Back to overview</Link></section>}
+          </> : route ? <WorldPage key={route.id} world={route} overviewHref={overviewHref} /> : <RecoveryPage pathname={pathname} basePath={basePath} overviewHref={overviewHref} onSearch={() => setDialog('search')} />}
+          </VerseErrorBoundary>
           </div>
           <footer className="iv-footer"><span>A PGDevHouse creation · IdleVerse</span><span>Phase 02 · Project foundation ready</span></footer>
         </div>
