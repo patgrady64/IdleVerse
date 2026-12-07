@@ -14,14 +14,14 @@ afterEach(() => { vi.restoreAllMocks(); localStorage.removeItem(DASHBOARD_KEY); 
 
 describe('Dashboard preferences', () => {
   it('normalizes malformed preferences and restores missing sections', () => {
-    expect(normalizeDashboard({ order: ['worlds','bad','worlds'], hidden: ['worlds','quick','bad'], density: 'bad', pins: ['arcade','arcade','bad','puzzles','coloring','quests','workshop'] })).toEqual({ order: ['worlds','quick','continue','discoveries'], hidden: ['quick'], density: 'comfortable', pins: ['arcade','puzzles','coloring','quests'] });
+    expect(normalizeDashboard({ order: ['worlds','bad','worlds'], hidden: ['worlds','quick','bad'], density: 'bad', pins: ['arcade','arcade','bad','puzzles','coloring','quests','workshop'] })).toEqual({ order: ['worlds','quick','continue','discoveries','statistics'], hidden: ['quick'], density: 'comfortable', pins: ['arcade','puzzles','coloring','quests'] });
     expect(readDashboard({ getItem: () => '{broken' })).toEqual(defaults());
   });
   it('moves sections only within bounds, keeps the world grid visible and limits pins', () => {
     const state = defaults();
     expect(moveDashboardSection(state, 'quick', -1)).toBe(state);
-    expect(moveDashboardSection(state, 'discoveries', 1)).toBe(state);
-    expect(moveDashboardSection(state, 'worlds', -1).order).toEqual(['quick','worlds','continue','discoveries']);
+    expect(moveDashboardSection(state, 'statistics', 1)).toBe(state);
+    expect(moveDashboardSection(state, 'worlds', -1).order).toEqual(['quick','worlds','continue','discoveries','statistics']);
     expect(toggleDashboardSection(state, 'worlds')).toBe(state);
     const pinned = ['arcade','puzzles','coloring','quests'].reduce(toggleDashboardPin, state);
     expect(toggleDashboardPin(pinned, 'workshop')).toBe(pinned);
@@ -29,7 +29,7 @@ describe('Dashboard preferences', () => {
   });
   it('shows the default section order and no empty pinned shelf', () => {
     render(<IdleVerseApp />);
-    expect(order()).toEqual(['Quick access','Continue where you left off','Explore the worlds','Discover something new']);
+    expect(order()).toEqual(['Quick access','Continue where you left off','Explore the worlds','Discover something new','Activity statistics']);
     expect(screen.queryByRole('region', { name: 'Pinned shortcuts' })).not.toBeInTheDocument();
   });
   it('reorders, hides and restores optional sections, leaving the grid accessible', () => {
@@ -39,12 +39,12 @@ describe('Dashboard preferences', () => {
     fireEvent.click(within(dialog).getByRole('checkbox', { name: 'Quick access' }));
     expect(within(dialog).getByRole('checkbox', { name: /Explore your worlds/ })).toBeDisabled();
     close(dialog);
-    expect(order()).toEqual(['Explore the worlds','Continue where you left off','Discover something new']);
+    expect(order()).toEqual(['Explore the worlds','Continue where you left off','Discover something new','Activity statistics']);
     expect(screen.getAllByRole('link', { name: /^Enter The/ })).toHaveLength(10);
     const reopened = open();
     fireEvent.click(within(reopened).getByRole('checkbox', { name: 'Quick access' }));
     close(reopened);
-    expect(order()).toEqual(['Quick access','Explore the worlds','Continue where you left off','Discover something new']);
+    expect(order()).toEqual(['Quick access','Explore the worlds','Continue where you left off','Discover something new','Activity statistics']);
   });
   it('persists density, hidden sections and pinned links across remount with a host prefix', async () => {
     const first = render(<IdleVerseApp />);

@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 03, Step 3 — Continue where you left off
+## Current status — Phase 03, Step 5 — Activity statistics
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -25,7 +25,9 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 03, Step 2: Daily world rotation and personalized world recommendations supplied for local verification.
 - Phase 03, Step 2: Owner confirmed all 73 tests pass and all nine discovery checks work.
 - Phase 03, Step 3: Continue shelf, versioned activity-session storage and working creative scratchpad supplied for verification.
-- Next: Dashboard customization and shortcuts.
+- Phase 03, Steps 3–4: Owner confirmed save/resume and dashboard customization work, with passing tests. All ten customization checklist items were checked.
+- Phase 03, Step 5: Optional local activity statistics supplied for verification.
+- Next: Phase 03 completion checkpoint and Phase 04 storage infrastructure.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -274,3 +276,13 @@ Next: theme customization and settings.
 - Install over verified Step 03.03: stop Vite, run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_03_Step_04_Patch.zip -d .` from the project root, then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Open http://localhost:5180/; version marker 03.04. No package.json or lockfile replacement. PGDevHouse is unchanged.
 - Run `npm run check` (88 expected tests, seven new tests). Manually open Customize dashboard, move a section, hide and restore an optional shelf, switch density, pin a world, open the shortcut, refresh to verify persistence, restore default layout and verify favorites and drafts are still present. Test a light theme and a small browser window as well.
 - Packaging validation: direct Node data assertions, JS/JSX syntax, CSS parsing and archive integrity. React runtime tests and the Vite build require the local npm environment. Next: Dashboard activity statistics, using real activity data rather than simulated metrics.
+
+## Phase 03, Step 5 — Local activity statistics
+
+- Adds an optional, reorderable Activity statistics dashboard shelf, using actual world visits, approximate visible world time, distinct worlds explored, seven local calendar days of visit counts and the five most visited worlds. No fabricated historical metrics. Statistics tracking is off by default and begins only when enabled from the shelf or Settings. Pausing retains previously recorded data; hiding the shelf does not pause tracking. Favorites, recent history and draft persistence are independent.
+- Dedicated browser-local key `idleverse:dashboard:statistics:v1`, with validated records, lifetime world totals and at most 90 daily aggregates. No account, server, network calls or new dependencies. Clear statistics requires confirmation, preserves tracking preference and leaves other data alone. Changes remain session-only if writes fail.
+- A visit is entry to a valid world route while tracking is enabled (including reloads); enabling tracking inside a world starts a visit. Visible time is an estimate, not actual interaction or completed play: only world pages count, the timer checkpoints every five seconds, pauses when hidden, flushes on route departure/pagehide, caps delayed ticks at ten seconds, and attributes elapsed time to the local date of the checkpoint. A crash may lose the last interval. Multiple tabs are not synchronized; use one tab for accurate local totals. No retroactive counts from recent history.
+- The new shelf is appended to existing layout preferences and can be hidden or reordered without disturbing prior choices. Settings still exposes tracking and clearing when the shelf is hidden. All existing appearance and navigation controls remain. PGDevHouse is unchanged.
+- Install over verified Step 03.04: stop Vite; run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_03_Step_05_Patch.zip -d .` from the project root; `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 03.05. No package.json or lockfile replacement.
+- Run `npm run check` (95 expected tests, seven added and prior dashboard-order assertions updated). Enable tracking, visit worlds, remain on a visible world for at least five seconds, return to Overview, verify counts, refresh, pause tracking, visit again, confirm clear and verify favorites and drafts remain. Test hiding/reordering the shelf and changing tracking from Settings.
+- Packaging checks: direct Node data assertions, JS/JSX syntax, CSS parsing, import targets and ZIP integrity. Full React runtime and build need local verification. Next: Phase 03 checkpoint and Phase 04 local data storage.

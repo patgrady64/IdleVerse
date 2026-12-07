@@ -14,6 +14,8 @@ import VerseQuickAccess from '../components/VerseQuickAccess.jsx';
 import VerseDiscoveries from '../components/VerseDiscoveries.jsx';
 import VerseContinue from '../components/VerseContinue.jsx';
 import VerseDashboardSettings from '../components/VerseDashboardSettings.jsx';
+import VerseActivityStatistics from '../components/VerseActivityStatistics.jsx';
+import useActivityStatistics from '../hooks/useActivityStatistics.js';
 import VerseDashboardTools from '../components/VerseDashboardTools.jsx';
 import useDashboardPreferences from '../hooks/useDashboardPreferences.js';
 import useActivitySessions from '../hooks/useActivitySessions.js';
@@ -41,6 +43,7 @@ import '../styles/loading.css';
 import '../styles/dashboard.css';
 import '../styles/sessions.css';
 import '../styles/dashboard-layout.css';
+import '../styles/statistics.css';
 
 export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) {
   const titleId = useId();
@@ -62,6 +65,7 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
   const isOverview = route?.kind === 'overview';
   const activity = useWorldActivity(route?.kind === 'world' ? route.id : null);
   const activitySessions = useActivitySessions();
+  const tracker = useActivityStatistics(route?.kind === 'world' ? route.id : null);
   const dashboard = useDashboardPreferences();
   const LazyWorld = route?.kind === 'world' ? getLazyWorld(route.id) : null;
   const overviewHref = getRouteHref('overview', basePath);
@@ -129,7 +133,7 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
           <div className="iv-sidebar-footer"><div className="iv-footer-mark"><VerseIcon name="spark" size={17} /></div><div><strong>PGDevHouse</strong><p>Dashboard preview · Phase 03</p></div></div>
         </aside>
         <div className="iv-main">
-          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Dashboard preview · 03.04</span></div></header>
+          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Dashboard preview · 03.05</span></div></header>
           <div ref={pageRef}>
           <VerseErrorBoundary key={pathname} onRecovered={() => pageRef.current?.querySelector('[data-iv-page-heading]')?.focus()} renderFallback={retry => <RecoveryPage pathname={pathname} basePath={basePath} overviewHref={overviewHref} onSearch={() => setDialog('search')} onRetry={retry} />}>
           {isOverview ? <>
@@ -150,6 +154,7 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
             <div className="iv-grid">{visible.map((world, index) => <div className="iv-world-card-wrap" key={world.id}><VerseWorldCard world={world} number={worlds.indexOf(world) + 1} orbitAngle={index * 13} to={getRouteHref(world.id, basePath)} onSelect={closeMenu} /><button type="button" className="iv-world-favorite" aria-label={`Favorite ${world.name}`} aria-pressed={activity.favorites.includes(world.id)} title={activity.favorites.includes(world.id) ? 'Remove from favorites' : 'Add to favorites'} onClick={() => activity.toggleFavorite(world.id)}><VerseIcon name="star" size={18} /></button></div>)}</div>
           </section>,
               discoveries: () => <VerseDiscoveries favorites={activity.favorites} recent={activity.recent} basePath={basePath} />,
+              statistics: () => <VerseActivityStatistics tracker={tracker} onClear={() => setDialog('clear-statistics')} />,
             })[id]()}</Fragment>)}
           </div>
           </> : LazyWorld ? <VersePageSuspense worldName={route.name}><LazyWorld key={route.id} world={route} overviewHref={overviewHref} activitySessions={activitySessions} /></VersePageSuspense> : <RecoveryPage pathname={pathname} basePath={basePath} overviewHref={overviewHref} onSearch={() => setDialog('search')} />}
@@ -160,13 +165,14 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
       </div>
       {dialog === 'dashboard' && <VerseDashboardSettings preferences={dashboard.preferences} durable={dashboard.durable} onChange={dashboard.update} onClose={() => setDialog(null)} />}
       {dialog === 'search' && <VerseSearch onClose={() => setDialog(null)} onSelect={openSearchResult} />}
-      {dialog === 'settings' && <VerseSettings theme={theme} onThemeChange={setTheme} motionEnabled={motionEnabled} onMotionChange={setMotionEnabled} onClose={() => setDialog(null)} />}
+      {dialog === 'settings' && <VerseSettings theme={theme} onThemeChange={setTheme} motionEnabled={motionEnabled} onMotionChange={setMotionEnabled} tracker={tracker} onClearStatistics={() => setDialog('clear-statistics')} onClose={() => setDialog(null)} />}
       {dialog === 'help' && <VerseDialog key="help" title="Welcome to IdleVerse" description="A universe of activities, at your own pace." onClose={() => setDialog(null)} actions={<><VerseButton variant="secondary" onClick={() => setDialog('reset')}>Reset view…</VerseButton><VerseButton variant="primary" data-iv-initial-focus onClick={() => setDialog(null)}>Got it</VerseButton></>}>
         <VerseInfoPanel title="Explore your worlds">Choose an activity card or use a category filter to find a world that interests you.</VerseInfoPanel>
         <VerseInfoPanel title="Search anywhere">Press Command + K (Mac) or Control + K (Windows/Linux) to find a world by name or interest.</VerseInfoPanel>
         <VerseInfoPanel title="Try the Bored Button">Visit a random world from the current category, or choose All worlds for the full selection.</VerseInfoPanel>
         <VerseInfoPanel title="Your space, your pace">Use the Motion control to enable or disable decorative animations. The creative scratchpad is available now. Other activity engines are still in development.</VerseInfoPanel>
       </VerseDialog>}
+      {dialog === 'clear-statistics' && <VerseDialog key="clear-statistics" title="Clear activity statistics?" description="This removes recorded visit counts and visible time. Favorites, recent history, drafts and settings are unchanged." onClose={() => setDialog(null)} actions={<><VerseButton variant="secondary" data-iv-initial-focus onClick={() => setDialog(null)}>Cancel</VerseButton><VerseButton variant="primary" onClick={() => { tracker.clear(); setDialog(null); }}>Clear statistics</VerseButton></>} />}
       {dialog === 'reset' && <VerseDialog key="reset" title="Reset your current view?" description="This returns to the overview and restores the All worlds filter. Your motion preference and other saved settings are not changed." onClose={() => setDialog(null)} actions={<><VerseButton variant="secondary" data-iv-initial-focus onClick={() => setDialog(null)}>Cancel</VerseButton><VerseButton variant="primary" onClick={resetView}>Reset view</VerseButton></>} />}
       <VerseToast message={notification} onDismiss={() => setNotification(null)} />
     </Root>

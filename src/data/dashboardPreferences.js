@@ -7,6 +7,7 @@ export const dashboardSections = [
   { id: 'continue', label: 'Continue where you left off' },
   { id: 'worlds', label: 'Explore your worlds', required: true },
   { id: 'discoveries', label: 'Discover something new' },
+  { id: 'statistics', label: 'Activity statistics' },
 ];
 const sectionIds = dashboardSections.map(section => section.id);
 const worldIds = new Set(worlds.map(world => world.id));

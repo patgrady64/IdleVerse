@@ -1,0 +1,25 @@
+.iv-root .iv-activity-statistics { margin-top:28px; }
+.iv-root .iv-stats-controls { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin:0 0 12px; }
+.iv-root .iv-stats-controls p,.iv-root .iv-stats-panel p,.iv-root .iv-stats-note { color:var(--iv-muted); font-size:12px; line-height:1.6; }
+.iv-root .iv-stats-controls p { max-width:65ch; }
+.iv-root .iv-stats-controls > div { display:flex; flex-wrap:wrap; gap:8px; }
+.iv-root .iv-stats-controls button { font-size:12px; }
+.iv-root .iv-stats-metrics { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:12px 0; }
+.iv-root .iv-stats-metrics > div,.iv-root .iv-stats-panel { min-width:0; background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); padding:16px; }
+.iv-root .iv-stats-metrics span { color:var(--iv-muted); font-size:12px; display:block; }
+.iv-root .iv-stats-metrics strong { display:block; font-size:clamp(20px,2.5vw,30px); margin-top:6px; color:var(--iv-accent); overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.iv-root .iv-stats-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.iv-root .iv-stats-panel h3 { font-size:15px; font-weight:650; margin-bottom:4px; }
+.iv-root .iv-stats-chart { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:7px; margin-top:16px; }
+.iv-root .iv-stats-day { min-width:0; display:grid; text-align:center; gap:6px; font-size:11px; color:var(--iv-muted); font-variant-numeric:tabular-nums; }
+.iv-root .iv-stats-day span { overflow-wrap:anywhere; color:var(--iv-text); }
+.iv-root .iv-stats-bar-track { height:90px; display:flex; align-items:flex-end; border-radius:5px; background:var(--iv-line); overflow:hidden; }
+.iv-root .iv-stats-bar { width:100%; background:var(--iv-accent); border-radius:4px 4px 0 0; }
+.iv-root .iv-stats-ranking { list-style:none; display:grid; gap:8px; padding:0; margin:12px 0 0; }
+.iv-root .iv-stats-ranking li { display:flex; gap:9px; align-items:center; border-bottom:1px solid var(--iv-line); padding:7px 0; }
+.iv-root .iv-stats-ranking li > span:nth-child(2) { flex:1; min-width:0; display:grid; gap:2px; }
+.iv-root .iv-stats-ranking strong { font-size:12px; overflow-wrap:anywhere; }
+.iv-root .iv-stats-ranking small { color:var(--iv-muted); font-size:11px; }
+.iv-root .iv-stats-ranking b { color:var(--iv-accent); font-size:14px; }
+@container (max-width:700px) { .iv-root .iv-stats-grid { grid-template-columns:1fr; } }
+@container (max-width:400px) { .iv-root .iv-stats-metrics { grid-template-columns:1fr; } }
