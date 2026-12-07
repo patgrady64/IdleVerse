@@ -1,0 +1,13 @@
+/* Opt-in button variants: existing bare controls retain their feature styles. */
+.iv-root :is(.iv-button--primary,.iv-button--secondary,.iv-button--ghost) {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: var(--iv-space-2); min-height: 44px; padding: 10px 16px;
+  border: 1px solid transparent; border-radius: var(--iv-radius-control);
+  font-weight: 650; line-height: 1.3;
+}
+.iv-root .iv-button--primary { background: var(--iv-button-gradient); color: #fff; border-color: #d0b7ff66; box-shadow: var(--iv-button-glow); }
+.iv-root .iv-button--secondary { background: var(--iv-surface); color: var(--iv-text); border-color: #a78bfa50; }
+.iv-root .iv-button--ghost { background: transparent; color: var(--iv-accent); }
+.iv-root :is(.iv-button--primary,.iv-button--secondary,.iv-button--ghost):hover:not(:disabled) { border-color: var(--iv-focus); }
+.iv-root .iv-button--ghost:hover:not(:disabled) { background: #a78bfa12; }
+.iv-root .iv-button:disabled { opacity: .5; cursor: not-allowed; }

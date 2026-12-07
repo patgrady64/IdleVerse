@@ -3,9 +3,13 @@ import VerseIcon from '../components/VerseIcon.jsx';
 import VerseLogo from '../components/VerseLogo.jsx';
 import CosmicAtmosphere from '../components/CosmicAtmosphere.jsx';
 import VerseButton from '../components/VerseButton.jsx';
+import VerseWorldCard from '../components/VerseWorldCard.jsx';
+import VerseSectionHeading from '../components/VerseSectionHeading.jsx';
 import useCosmicMotion from '../hooks/useCosmicMotion.js';
 import { categories, worlds } from '../data/worlds.js';
+import '../styles/tokens.css';
 import '../styles/idleverse.css';
+import '../styles/components.css';
 import '../styles/motion.css';
 
 export default function IdleVerseApp({ embedded = false } = {}) {
@@ -59,11 +63,11 @@ export default function IdleVerseApp({ embedded = false } = {}) {
             <div className="iv-hero-content"><p className="iv-kicker"><VerseIcon name="spark" size={16} /> YOUR SPACE. YOUR PACE.</p><h2>Free time.<br />Infinite <span>possibilities.</span></h2><p className="iv-tagline">A universe of possibilities.</p><p className="iv-intro">Explore. Play. Learn. Create. Relax.<br />Whatever your mood, there is a world waiting for you.</p><VerseButton className="iv-primary" onClick={surprise}><VerseIcon name="shuffle" size={20} /> I’m bored <VerseIcon name="arrow" size={18} /></VerseButton><span className="iv-hero-note">Preview a random world</span></div>
             <div className="iv-coordinate" aria-hidden="true">IV / 001 <span>•</span> EXPLORE THE UNKNOWN</div>
           </section>
-          {selected && <section key={selected.id} className={`iv-detail iv-${selected.color}`} aria-labelledby={detailId} aria-live="polite"><div className="iv-detail-icon"><VerseIcon name={selected.icon} size={30} /></div><div className="iv-detail-copy"><p className="iv-kicker">WORLD PREVIEW · IN DEVELOPMENT</p><h2 id={detailId}>{selected.name}</h2><p>{selected.detail}</p><p className="iv-detail-note">This activity area is planned, but its games and tools are not available yet.</p></div><button type="button" className="iv-icon-button" aria-label="Close world preview" onClick={() => setSelected(null)}><VerseIcon name="close" size={20} /></button></section>}
+          {selected && <section key={selected.id} className={`iv-detail iv-${selected.color}`} aria-labelledby={detailId} aria-live="polite"><div className="iv-detail-icon"><VerseIcon name={selected.icon} size={30} /></div><div className="iv-detail-copy"><p className="iv-kicker">WORLD PREVIEW · IN DEVELOPMENT</p><h2 id={detailId}>{selected.name}</h2><p>{selected.detail}</p><p className="iv-detail-note">This activity area is planned, but its games and tools are not available yet.</p></div><VerseButton className="iv-icon-button" aria-label="Close world preview" onClick={() => setSelected(null)}><VerseIcon name="close" size={20} /></VerseButton></section>}
           <section className="iv-worlds" aria-label="Explore the worlds">
-            <div className="iv-section-head"><div><p className="iv-kicker">FIND YOUR NEXT ADVENTURE</p><h2>Explore your worlds</h2></div><span className="iv-count">{visible.length} worlds</span></div>
+            <VerseSectionHeading eyebrow="FIND YOUR NEXT ADVENTURE" title="Explore your worlds" aside={`${visible.length} worlds`} />
             <div className="iv-filters" role="group" aria-label="Filter worlds">{categories.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => { setCategory(item); setSelected(null); }}>{item}</button>)}</div>
-            <div className="iv-grid">{visible.map((world, index) => <button type="button" key={world.id} className={`iv-world-card iv-${world.color}`} onClick={() => chooseWorld(world)} aria-label={`Preview ${world.name}`}><span className="iv-card-top"><span className="iv-card-icon"><VerseIcon name={world.icon} size={26} /></span><span className="iv-card-index">{String(worlds.indexOf(world) + 1).padStart(2, '0')} / IV</span></span><span className="iv-card-orbits" aria-hidden="true" style={{ '--iv-angle': `${index * 13}deg` }} /><span className="iv-card-name">{world.name}</span><span className="iv-card-desc">{world.description}</span><span className="iv-card-bottom"><span>{world.category}</span><VerseIcon name="arrow" size={19} /></span></button>)}</div>
+            <div className="iv-grid">{visible.map((world, index) => <VerseWorldCard key={world.id} world={world} number={worlds.indexOf(world) + 1} orbitAngle={index * 13} onSelect={chooseWorld} />)}</div>
           </section>
           <footer className="iv-footer"><span>A PGDevHouse creation · IdleVerse</span><span>Phase 01 · Project foundation ready</span></footer>
         </div>

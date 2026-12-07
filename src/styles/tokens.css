@@ -1,0 +1,27 @@
+/* Shared design contract. Tokens are local to IdleVerse, never :root. */
+.iv-root {
+  --iv-bg: #080b17;
+  --iv-surface: #101426;
+  --iv-line: #ffffff12;
+  --iv-text: #f3f2fc;
+  --iv-muted: #a8adc6;
+  --iv-accent: #b9a6ff;
+  --iv-focus: #c4b5fd;
+  --iv-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --iv-type-base: 14px;
+  --iv-type-caption: 12px;
+  --iv-type-label: 10px;
+  --iv-type-card: 17px;
+  --iv-type-section: clamp(23px,2.4vw,32px);
+  --iv-type-display: clamp(34px,3.65vw,54px);
+  --iv-radius-control: 9px;
+  --iv-radius-card: 15px;
+  --iv-radius-panel: 22px;
+  --iv-space-1: 4px;
+  --iv-space-2: 8px;
+  --iv-space-3: 12px;
+  --iv-space-4: 16px;
+  --iv-space-6: 24px;
+  --iv-button-gradient: linear-gradient(120deg,#7751ce,#5c3db4);
+  --iv-button-glow: 0 5px 25px #7c52db55;
+}

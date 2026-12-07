@@ -1,13 +1,14 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 01, Step 2 — cosmic motion
+## Current status — Phase 01, Step 2 — cosmic motion (visibility fix)
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
 - The category filters, world preview, navigation preview and random-world button are functional. Activity engines, general progress persistence and real feature routes are not yet implemented.
 - Phase 01, Step 2: The owner confirmed the new dashboard renders. Subtle motion, a persistent motion preference, reusable controls and a future loading component are now supplied.
-- Next: Verify motion and the existing dashboard, then refine typography, design tokens and the reusable UI library.
+- Step 2a: Owner confirmed the dashboard and other motion effects look good, but stars were hard to see. Increased star visibility and clarified layer ordering. Local visual confirmation pending.
+- Next: Verify the starfield, then refine typography, design tokens and the reusable UI library.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -116,3 +117,25 @@ Apply this changed-files patch over the working Step 1 dashboard. No new depende
 - Packaging verification: JavaScript/JSX syntax, CSS parsing and archive integrity; runtime tests/build still require local dependencies. Existing PGDevHouse files are untouched.
 
 Next: extend the design token and reusable UI system without changing the approved dashboard aesthetic.
+
+## Phase 01, Step 2a — Starfield visibility fix
+
+- Replaced 24 tiny stars with 32 larger stars (2–4 px), including eight brighter cross-shaped highlights. Shortened independent twinkle cycles to approximately 2.4–4.8 seconds with stronger opacity and scale variation.
+- Moved decorative effects above the planet artwork and below text and interactive controls; narrowed the fade mask. Mobile effects remain slightly muted.
+- Existing motion preference and reduced-motion support are unchanged. Motion Off or system Reduce Motion leaves a static starfield.
+- Extract the changed-files patch over Step 2. No dependencies or package changes. Run `npm run dev` and `npm run check` (13 tests expected). Check the right side of the hero for several seconds with Motion On, then toggle Off to verify the stars remain static.
+- Updated the existing star count test to check both total and bright stars. React runtime tests/build still require the local project.
+
+Next: Typography, design tokens and reusable UI components.
+
+
+## Phase 01, Step 3 — Shared design system
+
+- Preserves the approved dashboard, original art, world filters, and Step 2a starfield. No new dependencies or package changes.
+- Extracted scoped color, typography, spacing, focus and radius tokens into `src/styles/tokens.css`; the dashboard now consumes these without changing the existing sizes or palette. Uses the existing local/system font stack, no remote font downloads.
+- Expanded `VerseButton` with opt-in primary, secondary and ghost styles, native disabled state and arbitrary accessibility attributes. Bare is the default, preserving the existing hero and motion controls. Shared variants are available for future activities.
+- Extracted `VerseWorldCard` and `VerseSectionHeading` and wired them into the dashboard. No new game functionality or routes in this step.
+- Install by extracting the changed-files archive into the existing project root. Run `npm run check` (18 tests expected across three files), then `npm run dev`. Verify world cards, filters, random preview, close control, motion toggle and mobile menu; use Tab and Enter to check keyboard navigation. Review the dashboard at narrow and desktop widths.
+- Packaging checks: JS/JSX parsing and archive integrity; full runtime checks require the installed local dependencies. Existing PGDevHouse files are unchanged.
+
+Next: accessible dialogs, notifications and tooltips, followed by theme customization.

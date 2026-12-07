@@ -5,8 +5,12 @@
 .iv-root .iv-motion-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 5px 11px; background: #a78bfa0b; border: 1px solid #a78bfa35; border-radius: 999px; color: #d2c6ff; font-size: 11px; white-space: nowrap; }
 .iv-root .iv-motion-toggle:hover { border-color: #a78bfa88; }
 .iv-root .iv-motion-toggle[aria-pressed=false] { color: var(--iv-muted); background: #ffffff08; border-color: var(--iv-line); }
-.iv-root .iv-atmosphere { position: absolute; inset: 0 0 0 32%; z-index: -1; overflow: hidden; pointer-events: none; mask-image: linear-gradient(90deg,transparent,#000 45%); }
-.iv-root .iv-star { position: absolute; width: var(--iv-star-size); height: var(--iv-star-size); border-radius: 50%; background: #e7ddff; opacity: .25; box-shadow: 0 0 6px #c5adff88; }
+.iv-root .iv-atmosphere { position: absolute; inset: 0 0 0 39%; z-index: 0; overflow: hidden; pointer-events: none; mask-image: linear-gradient(90deg,transparent,#000 17%); }
+.iv-root .iv-star { position: absolute; width: var(--iv-star-size); height: var(--iv-star-size); border-radius: 50%; background: #f5efff; opacity: .46; box-shadow: 0 0 5px 1px #c5adff88; transform-origin: center; }
+.iv-root .iv-hero-content { z-index: 1; }
+.iv-root .iv-star-bright { background: #fff; box-shadow: 0 0 6px 2px #c5adffaa, 0 0 12px 3px #a78bfa55; }
+.iv-root .iv-star-bright::before, .iv-root .iv-star-bright::after { content: ""; position: absolute; inset: 50% auto auto 50%; width: 12px; height: 1px; background: linear-gradient(90deg,transparent,#f8f5ff,transparent); transform: translate(-50%,-50%); }
+.iv-root .iv-star-bright::after { transform: translate(-50%,-50%) rotate(90deg); }
 .iv-root .iv-nebula { position: absolute; inset: 5% 4% 10% 22%; background: radial-gradient(ellipse at 55% 45%,#a78bfa18,transparent 66%); }
 .iv-root .iv-particle { position: absolute; width: 3px; height: 3px; border-radius: 50%; background: #a5f3fc; opacity: .28; box-shadow: 0 0 8px #75e0cc; }
 .iv-root .iv-particle-one { left: 40%; top: 76%; }
@@ -14,7 +18,7 @@
 .iv-root .iv-particle-three { left: 87%; top: 63%; }
 .iv-root .iv-loading { display: inline-flex; align-items: center; gap: 12px; color: var(--iv-muted); padding: 12px; }
 .iv-root .iv-loading-orbit { width: 25px; height: 25px; flex: none; border: 2px solid #a78bfa38; border-top-color: var(--iv-accent); border-radius: 50%; }
-@keyframes iv-twinkle-v1 { 0%,100% { opacity: .16; } 50% { opacity: .8; } }
+@keyframes iv-twinkle-v1 { 0%,100% { opacity: .15; transform: scale(.7); } 50% { opacity: 1; transform: scale(1.3); } }
 @keyframes iv-horizon-v1 { 0%,100% { transform: scale(1.015) translateY(0); } 50% { transform: scale(1.035) translateY(-3px); } }
 @keyframes iv-particle-v1 { 0%,100% { transform: translate(0,0); opacity: .22; } 50% { transform: translate(7px,-12px); opacity: .62; } }
 @keyframes iv-nebula-v1 { 0%,100% { opacity: .4; } 50% { opacity: .9; } }
@@ -42,5 +46,5 @@
 }
 @container (max-width: 490px) {
   .iv-root .iv-topbar-actions { gap: 5px; }
-  .iv-root .iv-atmosphere { opacity: .55; }
+  .iv-root .iv-atmosphere { opacity: .72; }
 }

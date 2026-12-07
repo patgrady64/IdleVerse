@@ -13,7 +13,8 @@ describe('Cosmic motion preference', () => {
     expect(screen.getByRole('main')).toHaveAttribute('data-iv-motion', 'on');
     expect(screen.getByRole('button', { name: 'Motion: cosmic animations' })).toHaveAttribute('aria-pressed', 'true');
     expect(container.querySelector('.iv-atmosphere')).toHaveAttribute('aria-hidden', 'true');
-    expect(container.querySelectorAll('.iv-star')).toHaveLength(24);
+    expect(container.querySelectorAll('.iv-star')).toHaveLength(32);
+    expect(container.querySelectorAll('.iv-star-bright')).toHaveLength(8);
   });
 
   it('switches motion off and restores it without changing worlds', () => {
