@@ -1,0 +1,23 @@
+/* Scoped continue shelf and the first real resumable activity. */
+.iv-root .iv-continue { margin-top:28px; }
+.iv-root .iv-continue-list { display:grid; gap:8px; }
+.iv-root .iv-resume-link { min-height:64px; }
+.iv-root .iv-resume-action { display:inline-flex; align-items:center; gap:7px; color:var(--iv-accent); font-size:13px; font-weight:650; }
+.iv-root .iv-continue-empty { display:flex; align-items:center; flex-wrap:wrap; gap:13px; }
+.iv-root .iv-continue-empty > div { flex:1; min-width:min(180px,100%); }
+.iv-root .iv-continue-empty h3 { font-size:14px; font-weight:650; }
+.iv-root .iv-continue-empty p { color:var(--iv-muted); font-size:12px; line-height:1.6; margin-top:3px; }
+.iv-root .iv-continue-empty a { text-decoration:none; }
+.iv-root .iv-scratchpad { margin-top:26px; padding:clamp(16px,3vw,28px); background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:var(--iv-radius-panel); }
+.iv-root .iv-scratchpad-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.iv-root .iv-scratchpad h3 { font-size:var(--iv-type-section); color:var(--iv-text); margin:5px 0 8px; letter-spacing:-.03em; }
+.iv-root .iv-draft-label { color:var(--iv-world); border:1px solid var(--iv-line); border-radius:999px; padding:6px 12px; font-size:12px; }
+.iv-root .iv-scratchpad > p { color:var(--iv-muted); font-size:13px; line-height:1.6; }
+.iv-root .iv-scratchpad label { display:block; font-size:13px; font-weight:650; margin:20px 0 8px; }
+.iv-root .iv-scratchpad textarea { display:block; width:100%; min-height:210px; padding:16px; border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); background:var(--iv-bg); color:var(--iv-text); font:inherit; font-size:15px; line-height:1.8; resize:vertical; box-sizing:border-box; }
+.iv-root .iv-scratchpad textarea::placeholder { color:var(--iv-muted); opacity:.75; }
+.iv-root .iv-scratchpad textarea:focus-visible { outline:2px solid var(--iv-focus); outline-offset:2px; }
+.iv-root .iv-scratchpad-meta { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; font-size:12px; margin-top:10px; color:var(--iv-muted); }
+.iv-root .iv-scratchpad .iv-scratchpad-note { margin-top:12px; font-size:12px; }
+.iv-root .iv-save-warning { color:var(--iv-text); font-size:13px; margin-bottom:10px; }
+@container (max-width:490px) { .iv-root .iv-resume-action { font-size:11px; } .iv-root .iv-continue-empty a { width:100%; justify-content:center; } }

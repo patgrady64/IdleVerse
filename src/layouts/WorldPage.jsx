@@ -2,7 +2,7 @@ import { useEffect, useId, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import VerseIcon from '../components/VerseIcon.jsx';
 
-export default function WorldPage({ world, overviewHref, activities, number }) {
+export default function WorldPage({ world, overviewHref, activities, number, children }) {
   const headingId = useId();
   const headingRef = useRef(null);
 
@@ -23,6 +23,7 @@ export default function WorldPage({ world, overviewHref, activities, number }) {
         <span className="iv-world-status"><span /> In development</span>
       </div>
     </div>
+    {children}
     <div className="iv-world-roadmap">
       <p className="iv-kicker">THE NEXT FRONTIER</p>
       <h3>What awaits you</h3>
@@ -33,7 +34,7 @@ export default function WorldPage({ world, overviewHref, activities, number }) {
           <h4>{name}</h4><p>Coming in a future update</p>
         </article>)}
       </div>
-      <p className="iv-world-disclaimer">This world has its own page now, but its games and tools are not available yet.</p>
+      <p className="iv-world-disclaimer">{children ? 'More activities are coming in future updates.' : 'This world has its own page now, but its games and tools are not available yet.'}</p>
     </div>
   </section>;
 }

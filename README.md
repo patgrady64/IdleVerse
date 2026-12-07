@@ -1,11 +1,11 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 03, Step 2 — Featured discoveries
+## Current status — Phase 03, Step 3 — Continue where you left off
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
-- Category filters, real world navigation and the random-world button are functional in the supplied source. Activity engines and general progress persistence are not yet implemented.
+- Category filters, real world navigation and the random-world button are functional in the supplied source. The first resumable activity (creative scratchpad) now has local draft persistence; full game and puzzle engines are still planned.
 - Phase 01, Step 2: The owner confirmed the new dashboard renders. Subtle motion, a persistent motion preference, reusable controls and a future loading component are now supplied.
 - Step 2a: Owner confirmed the dashboard and other motion effects look good, but stars were hard to see. Increased star visibility and clarified layer ordering. Owner confirmed the brighter stars now work.
 - Step 3: Shared design tokens, buttons and world cards supplied; local check results were not explicitly reported.
@@ -23,7 +23,9 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 03, Step 1: Dashboard quick access, favorite world buttons and real recent-world history supplied for local verification. The hero and ten activity tiles already exist; the full universal activity selector is planned for Phase 05.
 - Phase 03, Step 1: Owner confirmed all 66 tests pass and all ten manual checks are complete.
 - Phase 03, Step 2: Daily world rotation and personalized world recommendations supplied for local verification.
-- Next: Continue/resume foundations and additional dashboard shortcuts.
+- Phase 03, Step 2: Owner confirmed all 73 tests pass and all nine discovery checks work.
+- Phase 03, Step 3: Continue shelf, versioned activity-session storage and working creative scratchpad supplied for verification.
+- Next: Dashboard customization and shortcuts.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -253,3 +255,13 @@ Next: theme customization and settings.
 - Install from the IdleVerse root after stopping Vite: `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_03_Step_02_Patch.zip -d .` then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 03.02. No new dependencies or changes to package.json, lockfile or PGDevHouse.
 - Run `npm run check` (73 expected tests; seven new tests cover date rotation, ranking, malformed data, fallback, embedded URLs and real navigation/history). Manually verify the new shelf, daily consistency after refresh, recommendations changing after favoriting a world, navigation, and a light and dark theme. The existing favorites, recent history, settings and world pages are preserved.
 - Packaging checks: direct Node assertions, JS/JSX syntax and ZIP integrity. Full React runtime and build still require the local npm environment. Next: continue/resume foundations and additional dashboard shortcuts.
+
+
+## Phase 03, Step 3 — Continue where you left off
+
+- Adds a Continue where you left off shelf after Quick access. It shows only actual unfinished activity records, not world visits or simulated progress. The Workshop now contains a functioning creative scratchpad (one draft, maximum 20,000 UTF-16 code units). Type a story idea or scene; edits save synchronously as you type, and the homepage Resume link returns to the editor. Emptying the text removes the resume entry. The creative scratchpad is an early vertical slice of the future Workshop; the remaining activities are still planned.
+- A dedicated, versioned localStorage key `idleverse:activities:sessions:v1` holds validated records with stable IDs, type, version, last update timestamp and activity payload. The activity registry currently supports only the writing-draft type; each future puzzle/game/art engine needs an explicit validator and integration. Unknown or invalid records are ignored. The app does not overwrite unsupported or corrupt data just by opening it. No server, account, new dependency or package.json/lockfile replacement. Favorites and recent visits remain independent. Resume links use the host-aware route helper.
+- Storage errors keep the current draft in memory and display a warning to copy it before closing or refreshing. This is browser-origin-specific, unencrypted local storage, not a backup or cross-device sync. Multiple tabs are not synchronized; last write wins, so edit the draft in one tab at a time. The 20,000-character limit keeps synchronous writes small. Clearing browser data removes drafts.
+- Install over verified Step 03.02: stop Vite; from the project root run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_03_Step_03_Patch.zip -d .` and `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 03.03.
+- Run `npm run check` (81 expected tests, eight added). Check the empty shelf, write a draft, return to overview, resume, refresh and confirm exact text persists. Erase the draft to verify that the shelf returns to the empty state. Test theme switching and existing navigation. Automated tests also cover malformed data, limits, blocked storage and the embedded route prefix.
+- Packaging checks: direct Node data assertions, JavaScript/JSX syntax, CSS parsing, archive integrity and relative import targets. Full React runtime and production build need local verification. No PGDevHouse changes. Next: Dashboard customization and shortcuts.
