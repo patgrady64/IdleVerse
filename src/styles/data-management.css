@@ -1,0 +1,6 @@
+.iv-root .iv-data-row { display:grid; gap:10px; padding:13px; border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); background:var(--iv-surface); font-size:13px; }
+.iv-root .iv-data-row p, .iv-root .iv-data-confirm p { color:var(--iv-muted); margin-top:5px; line-height:1.55; overflow-wrap:anywhere; }
+.iv-root .iv-data-row input { max-width:100%; color:var(--iv-text); font:inherit; }
+.iv-root .iv-data-row button { justify-self:start; }
+.iv-root .iv-data-confirm { display:grid; gap:10px; padding:14px; border:1px solid #ef777799; border-radius:var(--iv-radius-control); font-size:13px; }
+.iv-root .iv-data-actions { display:flex; gap:8px; flex-wrap:wrap; }

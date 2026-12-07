@@ -67,14 +67,14 @@ describe('Centralized application preferences', () => {
     expect(await result.mirrored).toBe(false);
     expect(store.read(THEME_STORAGE_KEY)).toBe('golden');
   });
-  it('reports session-only changes when localStorage fails without mirroring defaults', async () => {
+  it('reports session-only changes when neither store can save', async () => {
     let calls = 0;
     const store = createPreferenceStore({ getStorage: () => { throw new Error('blocked'); }, getSettings: async () => { calls++; return null; } });
     expect(store.read(THEME_STORAGE_KEY)).toBe('midnight');
     const result = store.write(THEME_STORAGE_KEY, 'crimson');
     expect(result).toMatchObject({ value: 'crimson', durable: false });
     expect(await result.mirrored).toBe(false);
-    expect(calls).toBe(0);
+    expect(calls).toBe(1);
   });
   it('leaves unrelated data untouched and snapshots normalized layout changes', async () => {
     const storage = memoryStorage({ 'idleverse:other': 'keep' });

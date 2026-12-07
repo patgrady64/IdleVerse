@@ -39,6 +39,17 @@ export function createStorageRepositories({ database = getIdleVerseDatabase(), c
     settings: {
       get: async key => (await database.settings.get(identifier(key, 'key'))) ?? null,
       set: async (key, value) => put(database.settings, { key: identifier(key, 'key'), value: requiredValue(value, 'value'), updatedAt: now() }),
+      setIfMissing: async (key, value) => {
+        const id = identifier(key, 'key');
+        requiredValue(value, 'value');
+        return database.transaction('rw', database.settings, async () => {
+          const existing = await database.settings.get(id);
+          if (existing) return { record: existing, created: false };
+          const record = { key: id, value, updatedAt: now() };
+          await database.settings.add(record);
+          return { record, created: true };
+        });
+      },
       remove: async key => { await database.settings.delete(identifier(key, 'key')); },
     },
     activities: {

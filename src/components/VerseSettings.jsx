@@ -3,7 +3,7 @@ import VerseDialog from './VerseDialog.jsx';
 import VerseButton from './VerseButton.jsx';
 import { DEFAULT_THEME, themes } from '../data/themes.js';
 
-export default function VerseSettings({ theme, onThemeChange, motionEnabled, onMotionChange, tracker, onClearStatistics, onClose }) {
+export default function VerseSettings({ theme, onThemeChange, motionEnabled, onMotionChange, tracker, onClearStatistics, onDataManagement, onClose }) {
   const groupId = useId();
   return (
     <VerseDialog title="Personalize your universe" description="Choose an appearance that feels right. Changes are applied immediately and saved on this browser." onClose={onClose}
@@ -29,6 +29,7 @@ export default function VerseSettings({ theme, onThemeChange, motionEnabled, onM
         <VerseButton variant="secondary" aria-label="Cosmic motion in settings" aria-pressed={motionEnabled} onClick={() => onMotionChange(value => !value)}>{motionEnabled ? 'On' : 'Off'}</VerseButton>
       </div>
       {tracker && <div className="iv-settings-motion"><div><strong>Activity statistics</strong><p>Optional local tracking of world visits and visible time. Pausing keeps existing statistics.</p></div><VerseButton variant="secondary" aria-label="Activity tracking in settings" aria-pressed={tracker.statistics.enabled} onClick={() => tracker.setEnabled(!tracker.statistics.enabled)}>{tracker.statistics.enabled ? 'On' : 'Off'}</VerseButton><VerseButton variant="ghost" onClick={onClearStatistics}>Clear statistics</VerseButton></div>}
+      {onDataManagement && <div className="iv-settings-motion"><div><strong>Data management</strong><p>Export, restore or reset locally saved IdleVerse data.</p></div><VerseButton variant="secondary" onClick={onDataManagement}>Manage data</VerseButton></div>}
     </VerseDialog>
   );
 }
