@@ -1,0 +1,44 @@
+/* Search and compact navigation, scoped to the IdleVerse host. */
+.iv-root .iv-search-trigger,.iv-root .iv-collapse-toggle { display:inline-flex; align-items:center; justify-content:center; gap:7px; color:var(--iv-muted); background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:999px; padding:6px 10px; font-size:12px; min-height:32px; }
+.iv-root .iv-search-trigger:hover,.iv-root .iv-collapse-toggle:hover { color:var(--iv-accent); border-color:var(--iv-accent); }
+.iv-root .iv-search-trigger kbd,.iv-root .iv-search-hints kbd { font-family:inherit; font-size:10px; border:1px solid var(--iv-line); padding:2px 5px; border-radius:4px; white-space:nowrap; color:var(--iv-muted); }
+.iv-root .iv-collapse-toggle { border-radius:var(--iv-radius-control); margin: -19px 0 12px; align-self:stretch; justify-content:flex-start; }
+.iv-root .iv-collapse-toggle svg { transform:rotate(180deg); flex:none; }
+.iv-root .iv-search-field { display:flex; align-items:center; gap:10px; color:var(--iv-accent); border:1px solid var(--iv-line); background:var(--iv-surface); padding:11px 12px; border-radius:var(--iv-radius-control); }
+.iv-root .iv-search-field:focus-within { border-color:var(--iv-focus); box-shadow:0 0 0 1px var(--iv-focus); }
+.iv-root .iv-search-field svg { flex:none; }
+.iv-root .iv-search-field input { min-width:0; width:100%; border:0; background:transparent; color:var(--iv-text); font:inherit; outline:none; }
+.iv-root .iv-search-field input::placeholder { color:var(--iv-muted); }
+.iv-root .iv-search-count,.iv-root .iv-search-hints { color:var(--iv-muted); font-size:12px; }
+.iv-root .iv-search-results { list-style:none; padding:3px; margin:0; display:grid; gap:4px; max-height: min(350px,42dvh); overflow:auto; }
+.iv-root .iv-search-result { display:flex; align-items:center; gap:11px; width:100%; min-height:54px; text-align:left; padding:8px 10px; border:1px solid transparent; border-radius:var(--iv-radius-control); background:transparent; color:var(--iv-muted); }
+.iv-root .iv-search-result:hover,.iv-root .iv-search-result:focus-visible { background:var(--iv-surface); border-color:var(--iv-accent); outline-offset:-2px; }
+.iv-root .iv-search-result-icon { flex:none; color:var(--iv-world,var(--iv-accent)); display:grid; place-items:center; width:34px; height:34px; border-radius:9px; background:var(--iv-surface); border:1px solid var(--iv-line); }
+.iv-root .iv-search-result-copy { flex:1; min-width:0; display:grid; gap:2px; }
+.iv-root .iv-search-result-copy strong { color:var(--iv-text); font-size:13px; }
+.iv-root .iv-search-result-copy small { color:var(--iv-muted); font-size:11px; }
+.iv-root .iv-search-empty { padding:22px 10px; display:grid; justify-items:center; text-align:center; gap:8px; color:var(--iv-muted); }
+.iv-root .iv-search-empty svg { color:var(--iv-accent); }
+.iv-root .iv-search-empty strong { color:var(--iv-text); }
+.iv-root .iv-search-hints { display:flex; align-items:center; flex-wrap:wrap; gap:6px; padding-top:5px; }
+@container (min-width:761px) {
+  .iv-root .iv-shell-collapsed { grid-template-columns:76px minmax(0,1fr); }
+  .iv-root .iv-shell-collapsed .iv-sidebar { padding:24px 10px 16px; }
+  .iv-root .iv-shell-collapsed .iv-brand { justify-content:center; margin:0 0 38px; }
+  .iv-root .iv-shell-collapsed .iv-brand svg { width:43px; height:43px; }
+  .iv-root .iv-shell-collapsed :is(.iv-brand-copy,.iv-nav-copy) { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .iv-root .iv-shell-collapsed .iv-nav-label { display:none; }
+  .iv-root .iv-shell-collapsed .iv-nav-item { justify-content:center; padding:10px; }
+  .iv-root .iv-shell-collapsed .iv-collapse-toggle { justify-content:center; }
+  .iv-root .iv-shell-collapsed .iv-collapse-toggle svg { transform:none; }
+  .iv-root .iv-shell-collapsed .iv-collapse-toggle span,.iv-root .iv-shell-collapsed .iv-sidebar-footer > div:last-child { display:none; }
+  .iv-root .iv-shell-collapsed .iv-sidebar-footer { justify-content:center; padding:24px 0 0; }
+}
+@container (max-width:760px) {
+  .iv-root .iv-collapse-toggle { display:none; }
+  .iv-root .iv-search-trigger kbd { display:none; }
+}
+@container (max-width:490px) {
+  .iv-root .iv-topbar { flex-wrap:wrap; }
+  .iv-root .iv-topbar-actions { justify-content:flex-start; }
+}

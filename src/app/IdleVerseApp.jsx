@@ -12,6 +12,7 @@ import VerseTooltip from '../components/VerseTooltip.jsx';
 import VerseToast from '../components/VerseToast.jsx';
 import VerseInfoPanel from '../components/VerseInfoPanel.jsx';
 import VerseSettings from '../components/VerseSettings.jsx';
+import VerseSearch from '../components/VerseSearch.jsx';
 import useVerseTheme from '../hooks/useVerseTheme.js';
 import VerseSectionHeading from '../components/VerseSectionHeading.jsx';
 import useCosmicMotion from '../hooks/useCosmicMotion.js';
@@ -23,12 +24,15 @@ import '../styles/motion.css';
 import '../styles/overlays.css';
 import '../styles/themes.css';
 import '../styles/pages.css';
+import '../styles/search.css';
 
 export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) {
   const titleId = useId();
   const navId = useId();
   const [category, setCategory] = useState('All worlds');
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const rootRef = useRef(null);
   const [dialog, setDialog] = useState(null);
   const [notification, setNotification] = useState(null);
   const [motionEnabled, setMotionEnabled] = useCosmicMotion();
@@ -49,6 +53,25 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
     previousPath.current = pathname;
     pageRef.current?.querySelector('[data-iv-page-heading]')?.focus();
   }, [pathname]);
+
+  useEffect(() => {
+    function handleShortcut(event) {
+      if (event.defaultPrevented || event.repeat || event.altKey || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+      if (embedded && !rootRef.current?.contains(document.activeElement)) return;
+      if (dialog && dialog !== 'search') return;
+      event.preventDefault();
+      setDialog(value => value === 'search' ? null : 'search');
+    }
+    document.addEventListener('keydown', handleShortcut);
+    return () => document.removeEventListener('keydown', handleShortcut);
+  }, [dialog, embedded]);
+
+  function openSearchResult(id) {
+    setDialog(null);
+    if (id === 'overview') setCategory('All worlds');
+    closeMenu();
+    navigate(getRouteHref(id, basePath));
+  }
 
   function closeMenu() { setMenuOpen(false); }
 
@@ -71,21 +94,22 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
   }
 
   return (
-    <Root className="iv-root" data-iv-theme={theme} data-iv-motion={motionEnabled ? 'on' : 'off'} aria-labelledby={titleId}>
-      <div className="iv-shell">
+    <Root ref={rootRef} className="iv-root" data-iv-theme={theme} data-iv-motion={motionEnabled ? 'on' : 'off'} aria-labelledby={titleId}>
+      <div className={`iv-shell${sidebarCollapsed ? ' iv-shell-collapsed' : ''}`}>
         <aside className={`iv-sidebar${menuOpen ? ' iv-sidebar-open' : ''}`}>
-          <div className="iv-brand"><VerseLogo /><div><h1 id={titleId}>Idle<span>Verse</span></h1><p>THE UNIVERSE IS YOURS</p></div></div>
+          <div className="iv-brand"><VerseLogo /><div className="iv-brand-copy"><h1 id={titleId}>Idle<span>Verse</span></h1><p>THE UNIVERSE IS YOURS</p></div></div>
           <button type="button" className="iv-menu-toggle" onClick={() => setMenuOpen(value => !value)} aria-expanded={menuOpen} aria-controls={navId} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}><VerseIcon name={menuOpen ? 'close' : 'menu'} /></button>
+          <button type="button" className="iv-collapse-toggle" aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-expanded={!sidebarCollapsed} aria-controls={navId} onClick={() => setSidebarCollapsed(value => !value)}><VerseIcon name="chevron" size={16} /><span>{sidebarCollapsed ? 'Expand' : 'Collapse'}</span></button>
           <nav id={navId} className="iv-navigation" aria-label="IdleVerse worlds">
             <p className="iv-nav-label">DISCOVER</p>
-            <Link to={overviewHref} className="iv-nav-item" aria-current={isOverview ? 'page' : undefined} onClick={() => { setCategory('All worlds'); closeMenu(); }}><VerseIcon name="home" size={19} /> Overview</Link>
+            <Link to={overviewHref} className="iv-nav-item" aria-current={isOverview ? 'page' : undefined} title="Overview" onClick={() => { setCategory('All worlds'); closeMenu(); }}><VerseIcon name="home" size={19} /><span className="iv-nav-copy">Overview</span></Link>
             <p className="iv-nav-label">YOUR WORLDS</p>
-            {worlds.map(world => <Link to={getRouteHref(world.id, basePath)} key={world.id} className="iv-nav-item" aria-current={route?.id === world.id ? 'page' : undefined} onClick={closeMenu}><span className={`iv-world-color iv-${world.color}`}><VerseIcon name={world.icon} size={19} /></span>{world.name}</Link>)}
+            {worlds.map(world => <Link to={getRouteHref(world.id, basePath)} key={world.id} className="iv-nav-item" aria-current={route?.id === world.id ? 'page' : undefined} title={world.name} onClick={closeMenu}><span className={`iv-world-color iv-${world.color}`}><VerseIcon name={world.icon} size={19} /></span><span className="iv-nav-copy">{world.name}</span></Link>)}
           </nav>
           <div className="iv-sidebar-footer"><div className="iv-footer-mark"><VerseIcon name="spark" size={17} /></div><div><strong>PGDevHouse</strong><p>Navigation preview · Phase 02</p></div></div>
         </aside>
         <div className="iv-main">
-          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Navigation preview · 02.02</span></div></header>
+          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Navigation preview · 02.03</span></div></header>
           <div ref={pageRef}>
           {isOverview ? <>
           <section className="iv-hero" aria-label="Welcome">
@@ -104,9 +128,11 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
           <footer className="iv-footer"><span>A PGDevHouse creation · IdleVerse</span><span>Phase 02 · Project foundation ready</span></footer>
         </div>
       </div>
+      {dialog === 'search' && <VerseSearch onClose={() => setDialog(null)} onSelect={openSearchResult} />}
       {dialog === 'settings' && <VerseSettings theme={theme} onThemeChange={setTheme} motionEnabled={motionEnabled} onMotionChange={setMotionEnabled} onClose={() => setDialog(null)} />}
       {dialog === 'help' && <VerseDialog key="help" title="Welcome to IdleVerse" description="A universe of activities, at your own pace." onClose={() => setDialog(null)} actions={<><VerseButton variant="secondary" onClick={() => setDialog('reset')}>Reset view…</VerseButton><VerseButton variant="primary" data-iv-initial-focus onClick={() => setDialog(null)}>Got it</VerseButton></>}>
         <VerseInfoPanel title="Explore your worlds">Choose an activity card or use a category filter to find a world that interests you.</VerseInfoPanel>
+        <VerseInfoPanel title="Search anywhere">Press Command + K (Mac) or Control + K (Windows/Linux) to find a world by name or interest.</VerseInfoPanel>
         <VerseInfoPanel title="Try the Bored Button">Visit a random world from the current category, or choose All worlds for the full selection.</VerseInfoPanel>
         <VerseInfoPanel title="Your space, your pace">Use the Motion control to enable or disable decorative animations. The actual games and activities are still in development.</VerseInfoPanel>
       </VerseDialog>}
