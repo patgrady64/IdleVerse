@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 01, Step 5 — appearance settings
+## Current status — Phase 02, Step 1 — route manifest
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -12,7 +12,9 @@ A universe of possibilities. A PGDevHouse creation.
 - Step 4: Adds accessible help, confirmation dialog, tooltip, information panels and a dismissible notification.
 - Step 4a: Owner confirmed the recovery patch works and all 23 tests pass.
 - Step 5: Six selectable themes, persistent appearance settings, and synchronized motion controls.
-- Next: Phase 01 design-system checkpoint after verifying the new themes.
+- Phase 01 checkpoint: Owner confirmed Step 5 works, all 29 tests pass, and all nine appearance checklist items are complete. Full formal accessibility audit and CI execution were not independently verified.
+- Phase 02, Step 1: Added a route manifest for the overview and ten worlds, plus six tests. No navigation behavior or dashboard visual changes yet.
+- Next: Install and configure the standalone router, preserving the reusable host boundary.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -171,3 +173,13 @@ Next: theme customization and settings.
 - Run `npm run check` (29 expected tests in five files). Six added tests cover default, all selections, persistence, invalid stored values, restoring default without altering motion/filter, and dialog focus restoration. Manual checks: try every theme, scroll through the cards and open a preview and Help, refresh, restore default, toggle motion in settings and verify the topbar updates, and resize to mobile. Check Tab, radio arrow keys and Escape. Packaging checks do not replace runtime or contrast/accessibility testing.
 - Existing PGDevHouse site remains unchanged. No games, audio controls or account/cloud settings added in this step.
 - Next: Phase 01 completion checkpoint before the application shell and navigation phase.
+
+
+## Phase 01 completion and Phase 02, Step 1 — Route manifest
+
+- Phase 01 complete based on owner confirmation of the 29 passing tests and nine appearance checks. No formal browser accessibility audit or independent CI verification was performed.
+- `src/app/routeManifest.js` derives ten world routes from `src/data/worlds.js`, adds the overview index, and provides ID/path lookups. All paths are relative to the application mount; unknown paths return null. Route entries and arrays are frozen. Activity routes remain planned until the router and feature modules are implemented.
+- No existing UI source, dependencies, lockfile, saved preferences or PGDevHouse files changed. The dashboard still displays 01.05 because the visual application is unchanged.
+- Extract `IdleVerse_Phase_02_Step_01_Patch.zip` into the project root. Run `npm run check` (35 expected tests across six files). Run the dev server on the verified localhost:5180 origin if needed.
+- The route registry was exercised directly with Node.js; the Vitest suite, lint and build need to run locally.
+- Next: Phase 02, Step 2 — standalone router and mount-relative navigation.

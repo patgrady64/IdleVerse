@@ -33,3 +33,7 @@ The Help dialog and reset-view confirmation exercise these components. Reset cha
 ## Appearance themes (Step 5)
 
 `src/data/themes.js` defines theme IDs, names and swatches. `useVerseTheme.js` validates and persists the selection. `themes.css` scopes palette overrides to `.iv-root[data-iv-theme]`; Midnight retains the original dashboard styles. Shared settings use `VerseDialog` and native radio controls. Keep future feature colors derived from `--iv-bg`, `--iv-surface`, `--iv-text`, `--iv-muted`, `--iv-accent`, `--iv-focus`, `--iv-line`, and the button gradient. Starlight intentionally keeps a dark hero. Test new components under every theme, including keyboard focus, reduced motion and text contrast.
+
+## Phase 01 checkpoint
+
+The owner confirmed all 29 tests pass and all nine appearance checks are complete. The visual foundation is accepted; future features must preserve theme and motion support. Formal accessibility auditing and independent CI verification remain outstanding.

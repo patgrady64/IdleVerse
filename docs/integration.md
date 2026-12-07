@@ -31,3 +31,7 @@ If the host route has no main landmark, omit `embedded`. When routing is impleme
 ## Verification
 
 `npm test` covers standalone landmark, embedded landmark and unique headings, plus the two original launch smoke tests. `npm run lint` and `npm run build` verify the standalone source. Full PGDevHouse integration, nested routes, deployed assets and host CSS remain Phase 33 work.
+
+## Phase 02, Step 1 — Route manifest
+
+`src/app/routeManifest.js` defines the index route with an empty relative path and ten world paths derived from the existing catalog. `getRouteById` and `getRouteByPath` return a manifest entry or null. Path lookup accepts relative paths with optional trailing slashes; it does not parse browser URLs, query strings or host prefixes. The router will handle those. No browser router is installed by this patch. The future standalone wrapper owns the router at `/`, while the host can mount the same feature under `/idleverse/*`. Do not create a nested browser router inside `IdleVerseApp`. All world routes are marked planned until implemented.
