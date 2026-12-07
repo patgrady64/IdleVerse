@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 03, Step 1 — Dashboard quick access
+## Current status — Phase 03, Step 2 — Featured discoveries
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -21,7 +21,9 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 02, Step 5: Owner confirmed all 59 tests pass and all nine manual checks are complete.
 - Phase 02 checkpoint: Owner verified world navigation, direct links, search, error recovery, appearance and lazy loading; CI execution not independently verified.
 - Phase 03, Step 1: Dashboard quick access, favorite world buttons and real recent-world history supplied for local verification. The hero and ten activity tiles already exist; the full universal activity selector is planned for Phase 05.
-- Next: Phase 03 dashboard discovery shelves and continue/resume foundations.
+- Phase 03, Step 1: Owner confirmed all 66 tests pass and all ten manual checks are complete.
+- Phase 03, Step 2: Daily world rotation and personalized world recommendations supplied for local verification.
+- Next: Continue/resume foundations and additional dashboard shortcuts.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -242,3 +244,12 @@ Next: theme customization and settings.
 - Run `npm run check` (66 expected tests; seven new tests covering normalization, recency, toggling, empty states, navigation, embedded URLs, persistence and history clearing). Verify favorites, refresh persistence, recent order, clear history, category filters and theme switching manually.
 - Packaging validation: direct Node assertions, JS/JSX syntax and archive integrity; local React runtime and production build still need verification. PGDevHouse remains unchanged.
 - Next: Featured discovery and continue/resume foundations. Full saved activity progress waits for implemented activity engines.
+
+
+## Phase 03, Step 2 — Featured discoveries
+
+- Added Discover something new below the existing ten-world grid so the hero, Quick access and world navigation keep their placement. Daily Discovery rotates through all ten worlds based on the local calendar day, recalculated when the overview renders. Three distinct recommended worlds use favorite categories and recent history, excluding the daily world and favorited destinations where enough alternatives exist. No randomness, fake statistics, server calls or new tracking. Recent history only contains up to six worlds; "Not in your recent worlds" does not mean never visited. Daily rotation is independent of the active category filter and does not change the Bored Button. World previews are labeled as such because activity engines are not implemented yet.
+- Recommendations update when favorites or recent history change. Uses the existing local storage schema and base-path-aware route helper. The shelf uses scoped theme tokens and adapts to smaller containers. The actual website directory and external browser games are deferred to their planned phases; no fabricated links or playable activities are included. A daily pick changes at the next overview render after local midnight, not via a background timer.
+- Install from the IdleVerse root after stopping Vite: `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_03_Step_02_Patch.zip -d .` then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 03.02. No new dependencies or changes to package.json, lockfile or PGDevHouse.
+- Run `npm run check` (73 expected tests; seven new tests cover date rotation, ranking, malformed data, fallback, embedded URLs and real navigation/history). Manually verify the new shelf, daily consistency after refresh, recommendations changing after favoriting a world, navigation, and a light and dark theme. The existing favorites, recent history, settings and world pages are preserved.
+- Packaging checks: direct Node assertions, JS/JSX syntax and ZIP integrity. Full React runtime and build still require the local npm environment. Next: continue/resume foundations and additional dashboard shortcuts.
