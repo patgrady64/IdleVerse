@@ -1,14 +1,18 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 01, Step 2 — cosmic motion (visibility fix)
+## Current status — Phase 01, Step 5 — appearance settings
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
 - The category filters, world preview, navigation preview and random-world button are functional. Activity engines, general progress persistence and real feature routes are not yet implemented.
 - Phase 01, Step 2: The owner confirmed the new dashboard renders. Subtle motion, a persistent motion preference, reusable controls and a future loading component are now supplied.
-- Step 2a: Owner confirmed the dashboard and other motion effects look good, but stars were hard to see. Increased star visibility and clarified layer ordering. Local visual confirmation pending.
-- Next: Verify the starfield, then refine typography, design tokens and the reusable UI library.
+- Step 2a: Owner confirmed the dashboard and other motion effects look good, but stars were hard to see. Increased star visibility and clarified layer ordering. Owner confirmed the brighter stars now work.
+- Step 3: Shared design tokens, buttons and world cards supplied; local check results were not explicitly reported.
+- Step 4: Adds accessible help, confirmation dialog, tooltip, information panels and a dismissible notification.
+- Step 4a: Owner confirmed the recovery patch works and all 23 tests pass.
+- Step 5: Six selectable themes, persistent appearance settings, and synchronized motion controls.
+- Next: Phase 01 design-system checkpoint after verifying the new themes.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -139,3 +143,31 @@ Next: Typography, design tokens and reusable UI components.
 - Packaging checks: JS/JSX parsing and archive integrity; full runtime checks require the installed local dependencies. Existing PGDevHouse files are unchanged.
 
 Next: accessible dialogs, notifications and tooltips, followed by theme customization.
+
+## Phase 01, Step 4 — Dialogs, notifications and tooltips
+
+- Added `VerseDialog`, `VerseTooltip`, `VerseToast`, and `VerseInfoPanel` as reusable React/JavaScript components. Native modal dialogs use `showModal()` for browser-managed modality, focus containment and Escape; cleanup restores previous focus. The DOM-only fallback is for tests, not a full legacy-browser modal. Tooltips can be opened with hover or keyboard focus and dismissed with Escape. Toasts use a mounted polite live region and remain visible until dismissed.
+- The new **Help** button in the top bar opens a practical dashboard guide. Its **Reset view…** action opens a confirmation. Confirming restores All worlds and closes the current preview; it does not reset the saved motion preference or delete data. Cancel leaves the view unchanged. A dismissible notification confirms a successful reset.
+- Scoped overlay CSS preserves the approved dashboard, art, starfield and motion preferences. No new dependencies, routes, package changes or PGDevHouse changes.
+- Extract this changed-files archive over Step 3 in the project root. Run `npm run check` (23 expected tests in four files), then `npm run dev`. Hover and Tab to Help, open the dialog, verify Escape and focus restoration; select Play and a world preview, cancel a reset, then confirm it. Check the toast and dismiss it. Test a narrow window and Motion Off.
+- Packaging checks: source syntax and archive integrity; full React tests/build and real browser focus behavior still need local verification.
+
+Next: theme customization and settings.
+
+## Phase 01, Step 4a — Help visibility recovery
+
+- Cumulative Step 3 and Step 4 patch for an already working Step 2a dashboard. Restores the shared components, overlay styles and Help control; preserves the starfield and motion settings.
+- Added visible `Design preview · 01.04` build marker to identify the updated dashboard.
+- Extract into the existing project root, run `grep -n iv-help-button src/app/IdleVerseApp.jsx`, then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Open http://localhost:5180/. A new port uses a separate browser storage origin; return to the usual localhost port once verified.
+- Run `npm run check` (23 expected tests if previous steps installed). No dependency changes. Archive verified; local runtime checks remain required.
+- Next: theme customization, after Help is verified.
+
+
+## Phase 01, Step 5 — Theme selection and settings
+
+- Added Midnight Cosmic (the original default), Aurora, Crimson Nebula, Deep Ocean, Golden Eclipse and Starlight. Alternate themes change shared surfaces, buttons, accent colors and the hero artwork tint; Starlight retains a dark cosmic banner for readable artwork and star contrast. World identities remain color-coded.
+- New Settings button beside Help, with live theme previews, native radio selection, keyboard focus indicators, a Restore default theme control and synchronized cosmic motion setting. Theme selection saves immediately to localStorage (`idleverse:preferences:theme:v1`); invalid values fall back to Midnight Cosmic and blocked storage does not prevent session use. Restoring the default does not change motion, filters or world previews. Existing Help and reset behavior are preserved.
+- Install over the verified Step 4a recovery patch. From the project root, stop the dev server, run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_01_Step_05_Patch.zip -d .`, then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Open http://localhost:5180/ and confirm the topbar version is 01.05. Using the same port preserves browser-origin preferences; port 5173 has separate storage. No new dependencies or package changes.
+- Run `npm run check` (29 expected tests in five files). Six added tests cover default, all selections, persistence, invalid stored values, restoring default without altering motion/filter, and dialog focus restoration. Manual checks: try every theme, scroll through the cards and open a preview and Help, refresh, restore default, toggle motion in settings and verify the topbar updates, and resize to mobile. Check Tab, radio arrow keys and Escape. Packaging checks do not replace runtime or contrast/accessibility testing.
+- Existing PGDevHouse site remains unchanged. No games, audio controls or account/cloud settings added in this step.
+- Next: Phase 01 completion checkpoint before the application shell and navigation phase.

@@ -4,6 +4,12 @@ import VerseLogo from '../components/VerseLogo.jsx';
 import CosmicAtmosphere from '../components/CosmicAtmosphere.jsx';
 import VerseButton from '../components/VerseButton.jsx';
 import VerseWorldCard from '../components/VerseWorldCard.jsx';
+import VerseDialog from '../components/VerseDialog.jsx';
+import VerseTooltip from '../components/VerseTooltip.jsx';
+import VerseToast from '../components/VerseToast.jsx';
+import VerseInfoPanel from '../components/VerseInfoPanel.jsx';
+import VerseSettings from '../components/VerseSettings.jsx';
+import useVerseTheme from '../hooks/useVerseTheme.js';
 import VerseSectionHeading from '../components/VerseSectionHeading.jsx';
 import useCosmicMotion from '../hooks/useCosmicMotion.js';
 import { categories, worlds } from '../data/worlds.js';
@@ -11,6 +17,8 @@ import '../styles/tokens.css';
 import '../styles/idleverse.css';
 import '../styles/components.css';
 import '../styles/motion.css';
+import '../styles/overlays.css';
+import '../styles/themes.css';
 
 export default function IdleVerseApp({ embedded = false } = {}) {
   const titleId = useId();
@@ -19,7 +27,10 @@ export default function IdleVerseApp({ embedded = false } = {}) {
   const [category, setCategory] = useState('All worlds');
   const [selected, setSelected] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [dialog, setDialog] = useState(null);
+  const [notification, setNotification] = useState(null);
   const [motionEnabled, setMotionEnabled] = useCosmicMotion();
+  const [theme, setTheme] = useVerseTheme();
   const Root = embedded ? 'section' : 'main';
   const visible = worlds.filter(world => category === 'All worlds' || world.category === category);
 
@@ -41,8 +52,14 @@ export default function IdleVerseApp({ embedded = false } = {}) {
     setMenuOpen(false);
   }
 
+  function resetView() {
+    home();
+    setDialog(null);
+    setNotification({ title: 'View reset', description: 'All worlds are visible again. Your motion preference is unchanged.' });
+  }
+
   return (
-    <Root className="iv-root" data-iv-motion={motionEnabled ? 'on' : 'off'} aria-labelledby={titleId}>
+    <Root className="iv-root" data-iv-theme={theme} data-iv-motion={motionEnabled ? 'on' : 'off'} aria-labelledby={titleId}>
       <div className="iv-shell">
         <aside className={`iv-sidebar${menuOpen ? ' iv-sidebar-open' : ''}`}>
           <div className="iv-brand"><VerseLogo /><div><h1 id={titleId}>Idle<span>Verse</span></h1><p>THE UNIVERSE IS YOURS</p></div></div>
@@ -56,7 +73,7 @@ export default function IdleVerseApp({ embedded = false } = {}) {
           <div className="iv-sidebar-footer"><div className="iv-footer-mark"><VerseIcon name="spark" size={17} /></div><div><strong>PGDevHouse</strong><p>Design preview · Phase 01</p></div></div>
         </aside>
         <div className="iv-main">
-          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> Overview</span><div className="iv-topbar-actions"><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><span className="iv-live"><span /> Design preview</span></div></header>
+          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> Overview</span><div className="iv-topbar-actions"><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Design preview · 01.05</span></div></header>
           <section className="iv-hero" aria-label="Welcome">
             <div className="iv-hero-art" aria-hidden="true" />
             <CosmicAtmosphere />
@@ -72,6 +89,14 @@ export default function IdleVerseApp({ embedded = false } = {}) {
           <footer className="iv-footer"><span>A PGDevHouse creation · IdleVerse</span><span>Phase 01 · Project foundation ready</span></footer>
         </div>
       </div>
+      {dialog === 'settings' && <VerseSettings theme={theme} onThemeChange={setTheme} motionEnabled={motionEnabled} onMotionChange={setMotionEnabled} onClose={() => setDialog(null)} />}
+      {dialog === 'help' && <VerseDialog key="help" title="Welcome to IdleVerse" description="A universe of activities, at your own pace." onClose={() => setDialog(null)} actions={<><VerseButton variant="secondary" onClick={() => setDialog('reset')}>Reset view…</VerseButton><VerseButton variant="primary" data-iv-initial-focus onClick={() => setDialog(null)}>Got it</VerseButton></>}>
+        <VerseInfoPanel title="Explore your worlds">Choose an activity card or use a category filter to find a world that interests you.</VerseInfoPanel>
+        <VerseInfoPanel title="Try the Bored Button">Preview a random world from the current category, or choose All worlds for the full selection.</VerseInfoPanel>
+        <VerseInfoPanel title="Your space, your pace">Use the Motion control to enable or disable decorative animations. The actual games and activities are still in development.</VerseInfoPanel>
+      </VerseDialog>}
+      {dialog === 'reset' && <VerseDialog key="reset" title="Reset your current view?" description="This closes the current world preview and restores the All worlds filter. Your motion preference and other saved settings are not changed." onClose={() => setDialog(null)} actions={<><VerseButton variant="secondary" data-iv-initial-focus onClick={() => setDialog(null)}>Cancel</VerseButton><VerseButton variant="primary" onClick={resetView}>Reset view</VerseButton></>} />}
+      <VerseToast message={notification} onDismiss={() => setNotification(null)} />
     </Root>
   );
 }
