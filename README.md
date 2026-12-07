@@ -1,14 +1,12 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 00, Step 5
+## Current status — Phase 01, visual foundation
 
-- Step 1: Standalone scaffold runs locally (confirmed by the project owner).
-- Step 2: Git and GitHub setup completed by the project owner; dependencies excluded from tracking.
-- Step 3: Vitest and React Testing Library smoke tests passed locally (confirmed by the project owner).
-- Step 4: Reusable standalone/embedded root and all five tests passed locally (confirmed by the project owner).
-- Step 5: Combined development check and GitHub Actions workflow supplied; local and CI checks pending verification.
-- Next: Phase 00 completion checkpoint.
+- Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
+- Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
+- The category filters, world preview, navigation preview and random-world button are functional. Activity engines, persistence and real feature routes are not yet implemented.
+- Next: Verify this visual foundation, then refine palette, typography and reusable UI components.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -27,7 +25,7 @@ npm run lint
 npm run build
 ```
 
-The initial npm install creates package-lock.json; keep it in version control. No dependencies or lockfile are bundled because installation could not be performed in the packaging environment. Phase 00 adds Git, the test harness and development checks. The `.gitkeep` files are placeholders so the future folder layout can be tracked in Git. No activity features are implemented yet. The launch screen is covered by smoke tests.
+The initial npm install creates package-lock.json; keep it in version control. No dependencies or lockfile are bundled because installation could not be performed in the packaging environment. Phase 00 adds Git, the test harness and development checks. The `.gitkeep` files are placeholders so the future folder layout can be tracked in Git. No full activity engines are implemented yet. The dashboard preview is covered by smoke and interaction tests.
 
 ## Automated testing (Phase 00, Step 3)
 
@@ -47,7 +45,7 @@ npm run lint
 npm run build
 ```
 
-`vitest.config.js` reuses the Vite React configuration and enables jsdom for component tests. `tests/setup.js` adds DOM assertions and cleans up rendered components. `tests/IdleVerseApp.test.jsx` checks the accessible heading, tagline and foundation status. Five tests are now expected: two launch-screen tests and three integration-boundary tests. All five tests passed on the owner’s Mac after Step 4. This is not full browser or feature coverage. Jest DOM 6.9.1 is pinned to avoid the reported peer conflict between Jest DOM 8 and Vitest 4.
+`vitest.config.js` reuses the Vite React configuration and enables jsdom for component tests. `tests/setup.js` adds DOM assertions and cleans up rendered components. `tests/IdleVerseApp.test.jsx` checks the accessible heading, tagline and foundation status. Phase 01 now expects nine tests: two dashboard smoke tests, three integration-boundary tests and four preview interaction tests. All five tests passed on the owner’s Mac after Step 4. This is not full browser or feature coverage. Jest DOM 6.9.1 is pinned to avoid the reported peer conflict between Jest DOM 8 and Vitest 4.
 
 ## Development checks (Phase 00, Step 5)
 
@@ -62,12 +60,12 @@ The check stops if any command fails. Commit package.json, package-lock.json (if
 
 `.github/workflows/ci.yml` runs on pushes and pull requests targeting main, and can be launched manually from the Actions tab. It uses a GitHub-hosted Ubuntu runner, Node.js 24, npm cache and read-only repository permissions. It installs locked dependencies and executes `npm run check`. No deployment, secrets or external backend are needed. The workflow is limited to ten minutes per run. GitHub-hosted CI usage may count toward the account's included minutes; inspect usage settings if necessary.
 
-After pushing, open the repository's Actions tab and inspect the IdleVerse CI run. A green check confirms lint, tests and production build succeeded on the runner. The workflow file and archive have been structurally checked, but the application checks and GitHub-hosted execution have not been run in the packaging environment. The next task is the Phase 00 checkpoint after verification.
+After pushing, open the repository's Actions tab and inspect the IdleVerse CI run. A green check confirms lint, tests and production build succeeded on the runner. The workflow file and archive have been structurally checked, but the application checks and GitHub-hosted execution have not been run in the packaging environment. The Phase 00 checkpoint precedes the Phase 01 visual foundation.
 
 ## Future integration
-The reusable entry is `src/app/IdleVerseApp.jsx`. Only `src/main.jsx` creates a React root and imports the standalone body style. The default root uses a main landmark; `<IdleVerseApp embedded />` uses a named section for a host with its own main. React generates unique heading IDs. No new dependencies or visual changes are required for Step 4. See `docs/integration.md` for routing, CSS, storage and asset conventions. Keep this project separate from the existing PGDevHouse repository until integration phase 33.
+The reusable entry is `src/app/IdleVerseApp.jsx`. Only `src/main.jsx` creates a React root and imports the standalone body style. The default root uses a main landmark; `<IdleVerseApp embedded />` uses a named section for a host with its own main. React generates unique heading IDs. Step 4 required no new dependencies or visual changes; Phase 01 now introduces the dashboard. See `docs/integration.md` for routing, CSS, storage and asset conventions. Keep this project separate from the existing PGDevHouse repository until integration phase 33.
 
-To apply Step 4, extract the changed-files ZIP into the existing project root, replacing matching files. Run `npm test`, `npm run lint`, and `npm run build`; open the dev server and verify the launch screen remains unchanged. Commit after local verification.
+To apply Step 4, extract the changed-files ZIP into the existing project root, replacing matching files. Run `npm test`, `npm run lint`, and `npm run build`; open the dev server and verify the app still renders. Commit after local verification.
 
 ## Version control
 The root `.gitignore` excludes installed dependencies, generated builds, coverage, logs and local environment files. Keep `package-lock.json` tracked. On macOS, use `ls -la` or Command+Shift+Period in Finder to view hidden files.
@@ -96,3 +94,11 @@ Every project update must include an updated `README.md` describing changes, set
 - Phase 00, Step 4: Added embedded root option, unique accessible heading IDs, three integration smoke tests and documented the host contract. No new dependencies or intended visual changes.
 
 - Phase 00, Step 5: Added GitHub Actions continuous integration and documented the combined npm check script; no new dependencies or UI changes.
+
+- Phase 01, Step 1: Original logo, favicon and SVG space artwork; scoped responsive dashboard CSS; world metadata, local preview interactions and four new tests. No new dependencies.
+
+## Phase 01 visual foundation
+
+Apply the changed-files ZIP to the existing project root, replacing matching files. Keep your current package.json, package-lock.json and installed dependencies. No install step is needed for this patch. Run `npm run check` (nine expected tests) and `npm run dev`. Check the desktop and narrow/mobile layouts, filters, random preview button and navigation. See `docs/design-system.md` for the design contract.
+
+The original artwork is local SVG. The site remains standalone and keeps its embedded root contract. The Bored Button currently previews worlds, not real activities; game/puzzle/coloring engines, routing and persistence are future steps. Browser runtime and automated checks must be verified locally if the packaging environment cannot install dependencies.

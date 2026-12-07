@@ -1,0 +1,23 @@
+const paths = {
+  home: 'M3 10 12 3l9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1Z',
+  orbit: 'M20 4c2 2-1 8-6 13s-11 8-13 6M4 20C2 18 5 12 10 7s11-8 13-6M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z',
+  gamepad: 'M7 6h10c3 0 4 3 5 8s-2 6-4 4l-3-3H9l-3 3c-2 2-5 1-4-4s2-8 5-8ZM7 9v5M4.5 11.5h5M16 10h.01M19 13h.01',
+  puzzle: 'M3 3h7v3a2 2 0 1 0 4 0V3h7v7h-3a2 2 0 1 0 0 4h3v7h-7v-3a2 2 0 1 0-4 0v3H3v-7h3a2 2 0 1 0 0-4H3Z',
+  palette: 'M12 3a9 9 0 1 0 0 18h1a2 2 0 0 0 1-3.7 1.8 1.8 0 0 1 1-3.3h3a3 3 0 0 0 3-3c0-4-4-8-9-8ZM7 10h.01M10 6h.01M15 6h.01M18 9h.01',
+  swords: 'm3 3 5 1 12 12-4 4L4 8ZM21 3l-5 1-4 4M12 16l-4 4-4-4 4-4M17 13l5 5M13 17l5 5M2 18l4 4M2 14l8 8',
+  telescope: 'm3 10 15-7 3 6-15 7ZM10 14l2 7M12 13l6 8M6 16l-2 4',
+  code: 'm8 5-6 7 6 7m8-14 6 7-6 7M14 3l-4 18',
+  search: 'M10.5 3a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15ZM16 16l5 5M8 10h5M10.5 7.5v5',
+  pen: 'm15 4 5 5M4 20l5-1L21 7l-5-5L4 14ZM4 14l5 5M12 21h9',
+  moon: 'M20.5 14A9 9 0 0 1 10 3.5 9 9 0 1 0 20.5 14ZM18 2v6M15 5h6',
+  spark: 'M12 2l2.6 7.4L22 12l-7.4 2.6L12 22l-2.6-7.4L2 12l7.4-2.6ZM20 2v4M18 4h4',
+  arrow: 'M4 12h15m-6-6 6 6-6 6',
+  chevron: 'm9 5 7 7-7 7',
+  menu: 'M4 6h16M4 12h16M4 18h16',
+  close: 'm6 6 12 12M18 6 6 18',
+  shuffle: 'M3 5h2c6 0 8 14 14 14h2m-4-4 4 4-4 4M3 19h2c2 0 4-2 6-5m2-4c2-3 4-5 6-5h2m-4-4 4 4-4 4',
+};
+
+export default function VerseIcon({ name, size = 24 }) {
+  return <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round"><path d={paths[name] || paths.spark} /></svg>;
+}

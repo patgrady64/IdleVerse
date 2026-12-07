@@ -1,27 +1,103 @@
-/* All feature styles stay under .iv-root to avoid host-site collisions. */
+/* Feature styles remain scoped to .iv-root. No host reset or global styles. */
 .iv-root {
-  --iv-bg: #090d1b;
-  --iv-accent: #a78bfa;
-  color: #f8fafc;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  min-height: 100vh;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 32px 20px;
-  box-sizing: border-box;
-  background: radial-gradient(ellipse at 50% 32%, #241840 0%, var(--iv-bg) 58%);
+  --iv-bg: #080b17; --iv-surface: #101426; --iv-line: #ffffff12; --iv-text: #f3f2fc;
+  --iv-muted: #a8adc6; --iv-accent: #b9a6ff;
+  min-height: 100vh; min-height: 100svh; color: var(--iv-text); background: var(--iv-bg);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-size: 14px; line-height: 1.5; isolation: isolate; text-align: left;
 }
 .iv-root *, .iv-root *::before, .iv-root *::after { box-sizing: border-box; }
-.iv-root .iv-welcome { text-align: center; max-width: 640px; width: 100%; margin: auto; }
-.iv-root .iv-mark { color: var(--iv-accent); margin: 0 auto 22px; width: 112px; height: 112px; display: grid; place-items: center; border: 1px solid #a78bfa44; border-radius: 30px; background: #a78bfa0d; box-shadow: 0 0 56px #8b5cf633; }
-.iv-root .iv-eyebrow { font-size: 11px; letter-spacing: .2em; color: #a5b4cf; font-weight: 650; margin: 0 0 12px; }
-.iv-root h1 { font-size: clamp(56px, 12vw, 100px); letter-spacing: -.07em; line-height: 1.02; font-weight: 750; margin: 0; }
-.iv-root h1 span { color: var(--iv-accent); }
-.iv-root .iv-tagline { font-size: clamp(17px, 3vw, 23px); margin: 16px 0 28px; color: #d6d6eb; }
-.iv-root .iv-status { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #34d39940; background: #34d3990b; border-radius: 999px; padding: 10px 15px; font-size: 13px; color: #a7f3d0; }
-.iv-root .iv-status span { background: #34d399; border-radius: 50%; width: 8px; height: 8px; }
-.iv-root .iv-note { color: #a5b4cf; font-size: 14px; margin: 24px 0 0; }
-.iv-root .iv-footer { color: #a5b4cf; font-size: 12px; margin: 32px 0 0; text-align: center; }
+.iv-root button { font: inherit; color: inherit; cursor: pointer; }
+.iv-root button:focus-visible { outline: 2px solid #c4b5fd; outline-offset: 3px; }
+.iv-root button:disabled { cursor: default; }
+.iv-root h1, .iv-root h2, .iv-root p { margin: 0; }
+.iv-root .iv-shell { display: grid; grid-template-columns: 238px minmax(0,1fr); min-height: inherit; max-width: 1920px; margin: auto; }
+.iv-root .iv-sidebar { display: flex; flex-direction: column; align-self: start; min-height: 100vh; position: sticky; top: 0; padding: 28px 16px 20px; background: linear-gradient(180deg,#111326,#0b0e1c); border-right: 1px solid var(--iv-line); }
+.iv-root .iv-brand { display: flex; align-items: center; gap: 11px; margin: 0 4px 38px; }
+.iv-root .iv-brand svg { flex: none; }
+.iv-root .iv-brand h1 { font-size: 26px; letter-spacing: -.055em; line-height: 1.05; font-weight: 780; white-space: nowrap; color: #f3f2fc; }
+.iv-root .iv-brand h1 span { color: var(--iv-accent); }
+.iv-root .iv-brand p { color: #a4a8c3; font-size: 8px; letter-spacing: .13em; margin-top: 5px; }
+.iv-root .iv-navigation { display: grid; gap: 3px; }
+.iv-root .iv-nav-label { font-size: 10px; font-weight: 650; letter-spacing: .13em; color: #8f95b1; padding: 9px 12px 4px; }
+.iv-root .iv-nav-item { display: flex; align-items: center; gap: 12px; text-align: left; border: 1px solid transparent; background: transparent; color: #b8bdd4; border-radius: 9px; padding: 10px 11px; min-height: 42px; font-size: 13px; white-space: nowrap; }
+.iv-root .iv-nav-item:hover { background: #ffffff09; color: #fff; }
+.iv-root .iv-nav-item[aria-current] { color: #e7ddff; background: #9d80ff17; border-color: #a98aff26; box-shadow: inset 2px 0 #a78bfa; }
+.iv-root .iv-world-color { color: var(--iv-world); display: inline-flex; }
+.iv-root .iv-sidebar-footer { margin-top: auto; padding: 24px 6px 0; display: flex; align-items: center; gap: 9px; color: #c9cbe0; font-size: 12px; }
+.iv-root .iv-sidebar-footer p { color: #9298b5; font-size: 10px; }
+.iv-root .iv-footer-mark { display: grid; place-items: center; width: 33px; height: 33px; border: 1px solid #a78bfa30; border-radius: 10px; color: #c4b5fd; background: #a78bfa12; }
+.iv-root .iv-menu-toggle { display: none; }
+.iv-root .iv-main { min-width: 0; padding: 24px clamp(20px,3vw,50px) 24px; background: radial-gradient(ellipse at 70% 0%,#21183b50,transparent 48%); }
+.iv-root .iv-topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 22px; gap: 12px; color: #a8adc6; }
+.iv-root .iv-breadcrumb { display: flex; align-items: center; gap: 8px; font-size: 12px; }
+.iv-root .iv-live { display: inline-flex; align-items: center; gap: 7px; font-size: 11px; color: #b1e3d9; border: 1px solid #78d4c328; padding: 6px 11px; border-radius: 999px; background: #78d4c30b; white-space: nowrap; }
+.iv-root .iv-live > span { width: 7px; height: 7px; border-radius: 50%; background: #79dbc4; box-shadow: 0 0 10px #79dbc488; }
+.iv-root .iv-hero { position: relative; isolation: isolate; min-height: 338px; overflow: hidden; padding: clamp(28px,4vw,52px); border: 1px solid #a98aff38; border-radius: 22px; background: linear-gradient(115deg,#17152c 0%,#211a40 52%,#12152b 100%); box-shadow: 0 15px 50px #0003; }
+.iv-root .iv-hero-art { position: absolute; z-index: -1; inset: 0 0 0 23%; background: url('../assets/cosmic-horizon.svg') center right / cover no-repeat; mask-image: linear-gradient(90deg,transparent 0%,#000 32%); }
+.iv-root .iv-hero-content { position: relative; max-width: 630px; }
+.iv-root .iv-kicker { display: flex; align-items: center; gap: 7px; color: #b8a6fb; font-size: 10px; letter-spacing: .15em; font-weight: 700; }
+.iv-root .iv-hero h2 { margin: 14px 0 12px; font-size: clamp(34px,3.65vw,54px); line-height: 1.05; letter-spacing: -.055em; font-weight: 760; color: #f7f4ff; }
+.iv-root .iv-hero h2 span { color: #c3b0ff; }
+.iv-root .iv-tagline { color: #e1d9f7; font-size: 17px; font-weight: 600; }
+.iv-root .iv-intro { color: #b9bdd2; margin-top: 6px; font-size: 13px; line-height: 1.7; }
+.iv-root .iv-primary { margin-top: 25px; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 17px; min-height: 48px; border: 1px solid #d0b7ff66; border-radius: 11px; background: linear-gradient(120deg,#7751ce,#5c3db4); color: white; font-weight: 720; box-shadow: 0 5px 25px #7c52db55; transition: transform .2s, box-shadow .2s; }
+.iv-root .iv-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px #9b72ff77; }
+.iv-root .iv-primary svg:last-child { margin-left: 9px; }
+.iv-root .iv-hero-note { margin-left: 13px; color: #a9a4c5; font-size: 11px; }
+.iv-root .iv-coordinate { position: absolute; right: 20px; bottom: 14px; color: #a5a1c4; font-size: 9px; letter-spacing: .13em; }
+.iv-root .iv-coordinate span { color: #7ee5e0; }
+.iv-root .iv-worlds { margin-top: 35px; }
+.iv-root .iv-section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
+.iv-root .iv-section-head h2 { font-size: clamp(23px,2.4vw,32px); letter-spacing: -.035em; font-weight: 720; line-height: 1.2; margin-top: 6px; }
+.iv-root .iv-count { color: #a0a5c0; font-size: 12px; }
+.iv-root .iv-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 20px; }
+.iv-root .iv-filters button { border: 1px solid #ffffff13; border-radius: 9px; background: #111526; color: #b7bdd3; font-size: 12px; padding: 8px 14px; min-height: 36px; }
+.iv-root .iv-filters button:hover { border-color: #aa91fd65; }
+.iv-root .iv-filters button[aria-pressed=true] { background: #a78bfa20; color: #e3d8ff; border-color: #a78bfa50; }
+.iv-root .iv-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 15px; }
+.iv-root .iv-violet { --iv-world: #b6a1ff; --iv-rgb: 153,120,248; }
+.iv-root .iv-blue { --iv-world: #8ebcff; --iv-rgb: 93,149,243; }
+.iv-root .iv-teal { --iv-world: #75e0cc; --iv-rgb: 51,199,178; }
+.iv-root .iv-pink { --iv-world: #f4a4da; --iv-rgb: 221,100,178; }
+.iv-root .iv-amber { --iv-world: #f4cc83; --iv-rgb: 220,162,71; }
+.iv-root .iv-indigo { --iv-world: #acaeff; --iv-rgb: 118,119,248; }
+.iv-root .iv-green { --iv-world: #9ae8ae; --iv-rgb: 92,196,119; }
+.iv-root .iv-rose { --iv-world: #ffa2ad; --iv-rgb: 225,98,116; }
+.iv-root .iv-orange { --iv-world: #ffbd98; --iv-rgb: 227,133,86; }
+.iv-root .iv-cyan { --iv-world: #8cddeb; --iv-rgb: 76,184,212; }
+.iv-root .iv-world-card { position: relative; isolation: isolate; overflow: hidden; min-width: 0; min-height: 181px; display: flex; flex-direction: column; align-items: stretch; text-align: left; border: 1px solid rgba(var(--iv-rgb),.20); border-radius: 15px; padding: 17px; background: radial-gradient(ellipse at 96% 0%,rgba(var(--iv-rgb),.15),transparent 66%),linear-gradient(145deg,#15182b,#101324); transition: transform .2s,border-color .2s,box-shadow .2s; }
+.iv-root .iv-world-card:hover { transform: translateY(-3px); border-color: rgba(var(--iv-rgb),.7); box-shadow: 0 10px 30px rgba(var(--iv-rgb),.12); }
+.iv-root .iv-card-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 17px; }
+.iv-root .iv-card-icon { display: grid; place-items: center; width: 49px; height: 49px; color: var(--iv-world); background: rgba(var(--iv-rgb),.13); border: 1px solid rgba(var(--iv-rgb),.25); border-radius: 13px; }
+.iv-root .iv-card-index { color: #a5a8c2; font-size: 9px; letter-spacing: .1em; }
+.iv-root .iv-card-orbits { position: absolute; z-index: -1; width: 140px; height: 70px; right: -22px; top: 15px; transform: rotate(var(--iv-angle)); border: 1px solid rgba(var(--iv-rgb),.20); border-radius: 50%; box-shadow: 0 0 0 10px rgba(var(--iv-rgb),.035),0 0 0 23px rgba(var(--iv-rgb),.025); }
+.iv-root .iv-card-name { font-size: 17px; line-height: 1.25; font-weight: 700; color: #f2f1fa; letter-spacing: -.025em; }
+.iv-root .iv-card-desc { font-size: 12px; line-height: 1.55; color: #aeb4cb; margin-top: 7px; margin-bottom: 16px; }
+.iv-root .iv-card-bottom { display: flex; align-items: center; justify-content: space-between; color: var(--iv-world); font-size: 11px; font-weight: 620; margin-top: auto; }
+.iv-root .iv-card-bottom > span { background: rgba(var(--iv-rgb),.11); padding: 4px 9px; border-radius: 6px; }
+.iv-root .iv-detail { display: flex; align-items: flex-start; gap: 17px; margin-top: 17px; padding: 20px; border: 1px solid rgba(var(--iv-rgb),.4); border-radius: 15px; background: linear-gradient(110deg,rgba(var(--iv-rgb),.12),#13172a); }
+.iv-root .iv-detail-icon { display: grid; place-items: center; flex: none; width: 52px; height: 52px; border-radius: 13px; background: rgba(var(--iv-rgb),.15); color: var(--iv-world); }
+.iv-root .iv-detail-copy { flex: 1; min-width: 0; }
+.iv-root .iv-detail h2 { font-size: 20px; margin: 4px 0; }
+.iv-root .iv-detail-copy > p:not(.iv-kicker) { color: #c1c5d9; font-size: 13px; }
+.iv-root .iv-detail-copy .iv-detail-note { margin-top: 8px; color: #a8adc6; font-size: 12px; }
+.iv-root .iv-icon-button { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid #ffffff20; border-radius: 9px; background: #ffffff08; }
+.iv-root .iv-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--iv-line); color: #959bb8; font-size: 11px; }
+.iv-root:has(.iv-shell) { container-type: inline-size; }
+@container (max-width: 1100px) { .iv-root .iv-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@container (max-width: 760px) {
+  .iv-root .iv-shell { grid-template-columns: minmax(0,1fr); }
+  .iv-root .iv-sidebar { position: relative; min-height: auto; padding: 14px 18px; border-right: 0; border-bottom: 1px solid var(--iv-line); }
+  .iv-root .iv-brand { margin: 0; }
+  .iv-root .iv-brand svg { width: 40px; height: 40px; }
+  .iv-root .iv-menu-toggle { position: absolute; right: 18px; top: 17px; display: grid; place-items: center; border: 1px solid #ffffff20; border-radius: 9px; background: #ffffff08; width: 38px; height: 36px; }
+  .iv-root .iv-navigation, .iv-root .iv-sidebar-footer { display: none; }
+  .iv-root .iv-sidebar-open .iv-navigation { display: grid; margin-top: 12px; }
+  .iv-root .iv-main { padding: 18px; }
+  .iv-root .iv-hero { min-height: 310px; padding: 24px; }
+  .iv-root .iv-hero-art { inset: 0 0 0 12%; opacity: .57; mask-image: linear-gradient(90deg,transparent,#000 60%); }
+  .iv-root .iv-coordinate { display: none; }
+}
+@container (max-width: 490px) { .iv-root .iv-grid { grid-template-columns: minmax(0,1fr); } .iv-root .iv-hero-note { display: block; margin: 9px 0 0; } .iv-root .iv-detail { gap: 10px; padding: 13px; } .iv-root .iv-detail-icon { display: none; } .iv-root .iv-hero h2 { font-size: 35px; } }
+@media (prefers-reduced-motion: reduce) { .iv-root *, .iv-root *::before, .iv-root *::after { animation: none !important; transition: none !important; } }
