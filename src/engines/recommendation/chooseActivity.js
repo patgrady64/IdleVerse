@@ -1,4 +1,5 @@
 import { activityCatalog } from '../../data/activityCatalog.js';
+import { excludeBlockedActivities } from '../../data/activityRecommendation.js';
 import { worlds } from '../../data/worlds.js';
 
 // Recency is measured in suggestions, not elapsed time or activity completion.
@@ -16,10 +17,11 @@ export function activityWeights(catalog, { recent = [], favoriteWorlds = [], use
 }
 
 // Random mode ignores ranking but still prevents an immediate repeat.
-export function chooseActivity({ catalog = activityCatalog, previousId = null, random = Math.random, mode = 'random', recent = [], favoriteWorlds = [], useFavorites = true, referenceCatalog = activityCatalog } = {}) {
-  if (!catalog.length) return null;
-  const alternatives = catalog.filter(activity => activity.id !== previousId);
-  const pool = alternatives.length ? alternatives : catalog;
+export function chooseActivity({ catalog = activityCatalog, previousId = null, random = Math.random, mode = 'random', recent = [], favoriteWorlds = [], useFavorites = true, referenceCatalog = activityCatalog, blockedIds = [] } = {}) {
+  const allowed = excludeBlockedActivities(catalog, blockedIds);
+  if (!allowed.length) return null;
+  const alternatives = allowed.filter(activity => activity.id !== previousId);
+  const pool = alternatives.length ? alternatives : allowed;
   const value = random();
   if (!Number.isFinite(value) || value < 0 || value >= 1) throw new RangeError('Random source must return a number in [0, 1)');
   if (mode !== 'smart') return pool[Math.floor(value * pool.length)];

@@ -122,3 +122,57 @@ describe('Activity recommendation preferences', () => {
     expect(loadActivityRecommendation().recent).toHaveLength(2);
   });
 });
+
+
+describe('Activity thumbs-down and restoration', () => {
+  const dislike = () => fireEvent.click(screen.getByRole('button', { name: /Never suggest again/ }));
+  it('blocks the current activity immediately and excludes it from random and Surprise me', () => {
+    renderTrial({ catalog: [native, website] });
+    dislike();
+    expect(screen.getByRole('heading', { name: website.title })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: native.title })).not.toBeInTheDocument();
+    expect(screen.getByText('1 of 2 matching activities')).toBeInTheDocument();
+    expect(loadActivityRecommendation().blockedIds).toEqual([native.id]);
+    fireEvent.change(screen.getByLabelText('Selection mode'), { target: { value: 'random' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Surprise me' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(screen.getByRole('heading', { name: website.title })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Try another' })).toBeDisabled();
+  });
+  it('keeps exclusions after reopening and restores only the requested activity', () => {
+    const props = { catalog: [native, website], onClose: vi.fn(), random: () => 0 };
+    const result = render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
+    dislike();
+    result.unmount();
+    render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
+    expect(screen.getByRole('heading', { name: website.title })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Blocked activities (1)' }));
+    fireEvent.click(screen.getByRole('button', { name: `Restore ${native.title}` }));
+    expect(loadActivityRecommendation().blockedIds).toEqual([]);
+    expect(screen.getByText('2 of 2 matching activities')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Try another' }));
+    expect(screen.getByRole('heading', { name: native.title })).toBeInTheDocument();
+  });
+  it('allows blocking every activity without ever offering a blocked launch', () => {
+    renderTrial({ catalog: [native, website] });
+    dislike();
+    dislike();
+    expect(screen.getByRole('status')).toHaveTextContent('All activities are blocked');
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Surprise me' }));
+    expect(screen.getByRole('status')).toHaveTextContent('All activities are blocked');
+    fireEvent.click(screen.getByRole('button', { name: `Restore ${website.title}` }));
+    expect(screen.getByRole('heading', { name: website.title })).toBeInTheDocument();
+    expect(loadActivityRecommendation().blockedIds).toEqual([native.id]);
+  });
+  it('does not bypass filters when restoring an activity', () => {
+    renderTrial({ catalog: [native, website] });
+    dislike();
+    fireEvent.change(screen.getByLabelText('Destination'), { target: { value: 'internal' } });
+    expect(screen.getByRole('status')).toHaveTextContent('No activities match');
+    fireEvent.click(screen.getByRole('button', { name: 'Blocked activities (1)' }));
+    fireEvent.click(screen.getByRole('button', { name: `Restore ${native.title}` }));
+    expect(screen.getByRole('heading', { name: native.title })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Start activity' })).toBeInTheDocument();
+  });
+});

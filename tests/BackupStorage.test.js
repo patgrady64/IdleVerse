@@ -105,6 +105,21 @@ describe('IdleVerse backup and reset', () => {
     invalid.local[ACTIVITY_RECOMMENDATION_KEY] = JSON.stringify({ mode: 'smart', useFavorites: true, recent: [5] });
     expect(() => parseBackup(JSON.stringify(invalid))).toThrow('Invalid activity recommendation');
   }));
+  it('backs up permanent exclusions, supports older backups and rejects malformed exclusions', async () => fixture(async ({ service, storage }) => {
+    const state = { mode: 'smart', useFavorites: true, recent: [], blockedIds: ['useless-web', 'sandspiel'] };
+    const raw = JSON.stringify(state);
+    storage.setItem(ACTIVITY_RECOMMENDATION_KEY, raw);
+    const text = await service.exportBackup();
+    await service.reset();
+    expect(storage.getItem(ACTIVITY_RECOMMENDATION_KEY)).toBeNull();
+    await service.restore(text);
+    expect(storage.getItem(ACTIVITY_RECOMMENDATION_KEY)).toBe(raw);
+    const old = JSON.parse(text);
+    old.local[ACTIVITY_RECOMMENDATION_KEY] = JSON.stringify({ mode: 'smart', useFavorites: true, recent: [] });
+    expect(() => parseBackup(JSON.stringify(old))).not.toThrow();
+    old.local[ACTIVITY_RECOMMENDATION_KEY] = JSON.stringify({ ...state, blockedIds: [false] });
+    expect(() => parseBackup(JSON.stringify(old))).toThrow('Invalid activity recommendation');
+  }));
   it('reports actual record counts and waits for pending writes', async () => fixture(async ({ database, repo, storage }) => {
     let flushed = false;
     const service = createBackupService({ database, storage, flush: async () => { await repo.settings.set(THEME,'ocean'); flushed = true; } });

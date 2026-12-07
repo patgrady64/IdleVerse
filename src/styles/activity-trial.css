@@ -32,3 +32,25 @@
 .iv-root .iv-activity-favorite-option input:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 3px; }
 .iv-root .iv-activity-favorite-option:has(input:disabled) { opacity: .65; }
 .iv-root .iv-activity-recommendation p { margin: 0; }
+
+/* Result reveal and permanent activity exclusions. No artificial selection delay. */
+.iv-root .iv-activity-reveal { display: grid; gap: 10px; }
+.iv-root .iv-roulette-orbit { position: relative; width: 100%; height: 94px; display: grid; place-items: center; overflow: hidden; border-radius: 10px; color: var(--iv-accent); background: radial-gradient(ellipse at center, rgba(var(--iv-rgb, 153,120,248),.24), transparent 72%); }
+.iv-root .iv-roulette-orbit > span { position: absolute; width: 112px; height: 42px; border: 1px solid var(--iv-accent); opacity: .55; border-radius: 50%; transform: rotate(-28deg); }
+.iv-root .iv-roulette-orbit > span:nth-child(2) { transform: rotate(28deg); opacity: .28; }
+.iv-root .iv-roulette-orbit > svg { filter: drop-shadow(0 0 10px var(--iv-accent)); }
+.iv-root .iv-activity-dislike { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-size: 12px; }
+.iv-root .iv-activity-dislike:hover { border-color: var(--iv-accent); color: var(--iv-text); }
+.iv-root .iv-activity-blocklist { border: 1px solid var(--iv-line); border-radius: 10px; padding: 8px; }
+.iv-root .iv-activity-blocklist > button { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+.iv-root .iv-activity-blocklist > button[aria-expanded=true] svg { transform: rotate(90deg); }
+.iv-root .iv-activity-blocklist-body { padding: 8px; }
+.iv-root .iv-activity-blocklist-body ul { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 6px; max-height: 220px; overflow: auto; }
+.iv-root .iv-activity-blocklist-body li { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 6px; border-top: 1px solid var(--iv-line); color: var(--iv-text); font-size: 13px; overflow-wrap: anywhere; }
+.iv-root .iv-activity-feedback { margin: 8px; color: var(--iv-accent); font-size: 12px; }
+@keyframes iv-roulette-reveal-v1 { from { opacity: .4; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes iv-roulette-ring-v1 { from { transform: rotate(-130deg) scale(.75); opacity: .1; } to { transform: rotate(-28deg) scale(1); opacity: .55; } }
+@media (prefers-reduced-motion: no-preference) {
+  .iv-root[data-iv-motion=on] .iv-activity-reveal { animation: iv-roulette-reveal-v1 .3s ease-out both; }
+  .iv-root[data-iv-motion=on] .iv-roulette-orbit > span:first-child { animation: iv-roulette-ring-v1 .45s ease-out both; }
+}

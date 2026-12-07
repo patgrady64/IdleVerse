@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import VerseDialog from './VerseDialog.jsx';
 import VerseButton from './VerseButton.jsx';
@@ -6,7 +6,7 @@ import VerseIcon from './VerseIcon.jsx';
 import { activityCatalog } from '../data/activityCatalog.js';
 import { activityCategories, defaultActivityFilters, filterActivities, loadActivityFilters, normalizeActivityFilters, saveActivityFilters, timeOptions } from '../data/activityFilters.js';
 import { chooseActivity } from '../engines/recommendation/chooseActivity.js';
-import { loadActivityRecommendation, rememberRecommendation, saveActivityRecommendation } from '../data/activityRecommendation.js';
+import { blockActivity, excludeBlockedActivities, loadActivityRecommendation, rememberRecommendation, saveActivityRecommendation, unblockActivity } from '../data/activityRecommendation.js';
 import { getRouteHref } from '../app/routeNavigation.js';
 
 export default function VerseActivityTrial({ basePath = '/', onClose, catalog = activityCatalog, random = Math.random, favoriteWorlds = [] }) {
@@ -20,20 +20,40 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
   const [recommendationSaved, setRecommendationSaved] = useState(true);
   useEffect(() => { setRecommendationSaved(saveActivityRecommendation(preferences)); }, [preferences]);
   const [saved, setSaved] = useState(true);
-  const eligible = filterActivities(catalog, filters);
+  const [showBlocked, setShowBlocked] = useState(false);
+  const [feedback, setFeedback] = useState('');
+  const blockedToggle = useRef(null);
+  const allowed = excludeBlockedActivities(catalog, preferences.blockedIds);
+  const eligible = filterActivities(allowed, filters);
   const current = eligible.find(activity => activity.id === selected?.id) ?? null;
   const external = current?.launch.kind === 'external';
 
-  function pick(pool, mode = preferences.mode) {
-    const next = chooseActivity({ catalog: pool, previousId: current?.id ?? preferences.recent[0], random, ...preferences, mode, favoriteWorlds, referenceCatalog: catalog });
-    setSelection({ selected: next, preferences: rememberRecommendation(preferences, next?.id) });
+  function pick(pool, mode = preferences.mode, nextPreferences = preferences) {
+    const next = chooseActivity({ catalog: pool, previousId: current?.id ?? nextPreferences.recent[0], random, ...nextPreferences, mode, favoriteWorlds, referenceCatalog: catalog });
+    setSelection({ selected: next, preferences: rememberRecommendation(nextPreferences, next?.id) });
+    return next;
+  }
+  function dislikeCurrent() {
+    if (!current) return;
+    const nextPreferences = blockActivity(preferences, current.id);
+    const next = pick(eligible, preferences.mode, nextPreferences);
+    setFeedback(`${current.title} blocked from roulette.`);
+    if (!next) { setShowBlocked(true); blockedToggle.current?.focus(); }
+  }
+  function restoreActivity(id) {
+    const nextPreferences = unblockActivity(preferences, id);
+    setFeedback(`${catalog.find(activity => activity.id === id)?.title ?? id} is eligible for roulette again.`);
+    if (current) setSelection({ selected, preferences: nextPreferences });
+    else pick(filterActivities(catalog, filters), preferences.mode, nextPreferences);
+    // Keep focus on a stable control when the restore button disappears.
+    blockedToggle.current?.focus();
   }
   function changeRecommendation(patch) {
     setSelection({ selected, preferences: { ...preferences, ...patch } });
   }
   function changeFilters(next, reroll = false) {
     const normalized = normalizeActivityFilters(next);
-    const pool = filterActivities(catalog, normalized);
+    const pool = filterActivities(allowed, normalized);
     setFilters(normalized);
     setSaved(saveActivityFilters(normalized));
     if (reroll || !pool.some(activity => activity.id === current?.id)) pick(pool, reroll ? 'random' : preferences.mode);
@@ -62,17 +82,32 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
         {!recommendationSaved && <p role="alert" className="iv-activity-external">Recommendation preferences could not be saved.</p>}
       </div>
       <div className="iv-activity-filter-actions"><VerseButton variant="ghost" onClick={() => changeFilters(defaultActivityFilters)}>Reset filters</VerseButton><VerseButton variant="secondary" onClick={() => changeFilters(defaultActivityFilters, true)}><VerseIcon name="shuffle" size={15} /> Surprise me</VerseButton></div>
-      <p className="iv-activity-external">Time and energy are suggested minimums. Surprise me clears filters and makes one random selection without changing your selection mode.</p>
+      <p className="iv-activity-external">Time and energy are suggested minimums. Surprise me clears filters and makes one random selection without changing your selection mode. Blocked activities are never eligible.</p>
       {!saved && <p className="iv-activity-external" role="alert">Filters could not be saved. They will apply while this dialog is open.</p>}
     </div>
     <p className="iv-activity-match" aria-live="polite">{eligible.length} of {catalog.length} matching {catalog.length === 1 ? 'activity' : 'activities'}</p>
-    {current ? <div className="iv-activity-preview" aria-live="polite">
+    {current ? <div className="iv-activity-preview">
+      <div className="iv-activity-reveal" key={current.id} aria-live="polite">
+      <div className="iv-roulette-orbit" aria-hidden="true"><span /><span /><VerseIcon name="spark" size={32} /></div>
       <p className="iv-activity-kicker"><VerseIcon name={external ? 'orbit' : 'pen'} size={18} /> {external ? 'External destination' : 'Inside IdleVerse'}</p>
       <h3>{current.title}</h3>
       <p>{current.description}</p>
       <div className="iv-activity-tags"><span>{current.category}</span><span>Try for {current.minMinutes}+ min</span><span>{current.energy} energy</span></div>
       {external && <p className="iv-activity-external">Opens {new URL(current.launch.url).hostname} in a new tab. External sites have their own content, privacy practices and availability.</p>}
-    </div> : <p role="status">{catalog.length ? 'No activities match your filters. Change the filters or choose Surprise me.' : 'No activities are available yet. Return to your worlds to explore.'}</p>}
+      </div>
+      <VerseButton className="iv-activity-dislike" variant="secondary" onClick={dislikeCurrent}><VerseIcon name="thumbs-down" size={17} /> Not interested · Never suggest again</VerseButton>
+    </div> : <p role="status">{!catalog.length ? 'No activities are available yet. Return to your worlds to explore.' : !allowed.length ? 'All activities are blocked. Restore an activity below to use roulette again.' : 'No activities match your filters. Change the filters or choose Surprise me. Blocked activities will remain excluded.'}</p>}
+    <div className="iv-activity-blocklist">
+      <VerseButton ref={blockedToggle} variant="ghost" aria-expanded={showBlocked} onClick={() => setShowBlocked(value => !value)}>Blocked activities ({preferences.blockedIds.length}) <VerseIcon name="chevron" size={15} /></VerseButton>
+      {showBlocked && <div className="iv-activity-blocklist-body">
+        <p className="iv-activity-external">Excluded from Smart roulette, Random roulette and Surprise me until restored.</p>
+        {preferences.blockedIds.length ? <ul>{preferences.blockedIds.map(id => {
+          const title = catalog.find(activity => activity.id === id)?.title ?? id;
+          return <li key={id}><span>{title}</span><VerseButton variant="secondary" aria-label={`Restore ${title}`} onClick={() => restoreActivity(id)}>Restore</VerseButton></li>;
+        })}</ul> : <p className="iv-activity-external">No blocked activities.</p>}
+      </div>}
+      {feedback && <p className="iv-activity-feedback" aria-live="polite">{feedback}</p>}
+    </div>
     <p className="iv-activity-external">{catalog.length} starter activities · Your filters are saved locally when storage is available.</p>
   </VerseDialog>;
 }

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { activityCatalog } from '../src/data/activityCatalog.js';
 import { activityWeights, chooseActivity } from '../src/engines/recommendation/chooseActivity.js';
-import { ACTIVITY_RECOMMENDATION_KEY, RECOMMENDATION_LIMIT, loadActivityRecommendation, saveActivityRecommendation, rememberRecommendation, normalizeActivityRecommendation, isActivityRecommendation } from '../src/data/activityRecommendation.js';
+import { ACTIVITY_RECOMMENDATION_KEY, RECOMMENDATION_LIMIT, loadActivityRecommendation, saveActivityRecommendation, rememberRecommendation, normalizeActivityRecommendation, isActivityRecommendation, blockActivity, unblockActivity } from '../src/data/activityRecommendation.js';
 
 const [native, website] = activityCatalog;
 const pool = [native, website];
@@ -51,7 +51,7 @@ describe('Weighted activity recommendations', () => {
     const storage = { getItem: key => values.get(key) ?? null, setItem: (key,value) => values.set(key,value) };
     const state = { mode: 'random', useFavorites: false, recent: [native.id] };
     expect(saveActivityRecommendation(state, storage)).toBe(true);
-    expect(loadActivityRecommendation(storage)).toEqual(state);
+    expect(loadActivityRecommendation(storage)).toEqual({ ...state, blockedIds: [] });
     storage.setItem(ACTIVITY_RECOMMENDATION_KEY, '{bad');
     expect(loadActivityRecommendation(storage)).toEqual(normalizeActivityRecommendation(null));
     expect(isActivityRecommendation({ ...state, recent: ['invalid id'] })).toBe(false);
@@ -59,5 +59,46 @@ describe('Weighted activity recommendations', () => {
     const blocked = { getItem() { throw Error('blocked'); }, setItem() { throw Error('blocked'); } };
     expect(loadActivityRecommendation(blocked)).toEqual(normalizeActivityRecommendation(null));
     expect(saveActivityRecommendation(state, blocked)).toBe(false);
+  });
+});
+
+
+describe('Permanent activity exclusions', () => {
+  it('never selects an excluded activity in either mode, even with favorite weights', () => {
+    for (const mode of ['smart', 'random']) {
+      for (const value of [0, .2, .5, .999999]) {
+        expect(chooseActivity({ catalog: pool, mode, blockedIds: [native.id], previousId: website.id, favoriteWorlds: ['workshop'], random: () => value })).toBe(website);
+      }
+    }
+  });
+  it('returns null rather than falling back to blocked activities', () => {
+    const random = () => { throw Error('Must not draw from an empty pool'); };
+    expect(chooseActivity({ catalog: pool, blockedIds: pool.map(item => item.id), random })).toBeNull();
+    expect(chooseActivity({ catalog: [native], blockedIds: [native.id], random })).toBeNull();
+  });
+  it('preserves exclusions beyond the history limit and permits explicit restoration', () => {
+    const state = blockActivity(normalizeActivityRecommendation(null), native.id);
+    expect(blockActivity(state, native.id)).toBe(state);
+    expect(blockActivity(state, 'invalid id')).toBe(state);
+    let next = state;
+    for (let i = 0; i < 65; i++) next = rememberRecommendation(next, `activity-${i}`);
+    expect(next.blockedIds).toEqual([native.id]);
+    expect(next.recent).toHaveLength(RECOMMENDATION_LIMIT);
+    expect(unblockActivity(next, native.id).blockedIds).toEqual([]);
+    expect(unblockActivity(next, website.id)).toBe(next);
+  });
+  it('reads older records and persists a validated exclusion list', () => {
+    const values = new Map();
+    const storage = { getItem: key => values.get(key) ?? null, setItem: (key,value) => values.set(key,value) };
+    const old = { mode: 'random', useFavorites: false, recent: [website.id] };
+    storage.setItem(ACTIVITY_RECOMMENDATION_KEY, JSON.stringify(old));
+    const state = loadActivityRecommendation(storage);
+    expect(state).toEqual({ ...old, blockedIds: [] });
+    const blocked = blockActivity(state, website.id);
+    expect(saveActivityRecommendation(blocked, storage)).toBe(true);
+    expect(loadActivityRecommendation(storage)).toEqual(blocked);
+    expect(isActivityRecommendation({ ...old, blockedIds: [website.id, website.id] })).toBe(false);
+    expect(isActivityRecommendation({ ...old, blockedIds: [42] })).toBe(false);
+    expect(isActivityRecommendation({ ...old, blockedIds: 'useless-web' })).toBe(false);
   });
 });
