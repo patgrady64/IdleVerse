@@ -2,16 +2,21 @@ export const ACTIVITY_RECOMMENDATION_KEY = 'idleverse:activity-recommendation:v1
 export const RECOMMENDATION_LIMIT = 50;
 const validId = id => typeof id === 'string' && id.length <= 256 && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id);
 
+const uniqueIds = ids => Array.isArray(ids) && ids.every(validId) && new Set(ids).size === ids.length;
+
 export function isActivityRecommendation(value) {
   return !!value && typeof value === 'object' && ['smart', 'random'].includes(value.mode)
     && typeof value.useFavorites === 'boolean' && Array.isArray(value.recent)
     && value.recent.length <= RECOMMENDATION_LIMIT && value.recent.every(validId)
-    && (!Object.hasOwn(value, 'blockedIds') || (Array.isArray(value.blockedIds)
-      && value.blockedIds.every(validId) && new Set(value.blockedIds).size === value.blockedIds.length));
+    && (!Object.hasOwn(value, 'blockedIds') || uniqueIds(value.blockedIds))
+    && (!Object.hasOwn(value, 'likedIds') || (uniqueIds(value.likedIds)
+      && value.likedIds.every(id => !(value.blockedIds ?? []).includes(id))))
+    && (!Object.hasOwn(value, 'launched') || (Array.isArray(value.launched)
+      && value.launched.length <= RECOMMENDATION_LIMIT && value.launched.every(validId)));
 }
 export function normalizeActivityRecommendation(value) {
-  if (!isActivityRecommendation(value)) return { mode: 'smart', useFavorites: true, recent: [], blockedIds: [] };
-  return { mode: value.mode, useFavorites: value.useFavorites, recent: [...value.recent], blockedIds: [...(value.blockedIds ?? [])] };
+  if (!isActivityRecommendation(value)) return { mode: 'smart', useFavorites: true, recent: [], blockedIds: [], likedIds: [], launched: [] };
+  return { mode: value.mode, useFavorites: value.useFavorites, recent: [...value.recent], blockedIds: [...(value.blockedIds ?? [])], likedIds: [...(value.likedIds ?? [])], launched: [...(value.launched ?? [])] };
 }
 export function loadActivityRecommendation(storage) {
   try { return normalizeActivityRecommendation(JSON.parse((storage ?? globalThis.localStorage).getItem(ACTIVITY_RECOMMENDATION_KEY))); }
@@ -34,10 +39,29 @@ export function excludeBlockedActivities(catalog, blockedIds = []) {
 export function blockActivity(state, id) {
   const blockedIds = state.blockedIds ?? [];
   if (!validId(id) || blockedIds.includes(id)) return state;
-  return { ...state, blockedIds: [...blockedIds, id] };
+  return { ...state, blockedIds: [...blockedIds, id], likedIds: (state.likedIds ?? []).filter(item => item !== id) };
 }
 export function unblockActivity(state, id) {
   const blockedIds = state.blockedIds ?? [];
   if (!blockedIds.includes(id)) return state;
   return { ...state, blockedIds: blockedIds.filter(item => item !== id) };
+}
+
+// Likes influence Smart mode only and never override an exclusion.
+export function toggleActivityLike(state, id) {
+  if (!validId(id) || (state.blockedIds ?? []).includes(id)) return state;
+  const likedIds = state.likedIds ?? [];
+  return { ...state, likedIds: likedIds.includes(id) ? likedIds.filter(item => item !== id) : [...likedIds, id] };
+}
+
+// A launch means an explicit click, not proof that an external site loaded or an activity was completed.
+export function rememberActivityLaunch(state, id) {
+  if (!validId(id) || (state.blockedIds ?? []).includes(id)) return state;
+  return { ...state, launched: [id, ...(state.launched ?? [])].slice(0, RECOMMENDATION_LIMIT) };
+}
+
+export function clearActivityHistory(state, kind) {
+  if (kind === 'suggestions') return { ...state, recent: [] };
+  if (kind === 'launches') return { ...state, launched: [] };
+  return state;
 }

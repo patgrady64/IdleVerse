@@ -6,7 +6,7 @@ import VerseIcon from './VerseIcon.jsx';
 import { activityCatalog } from '../data/activityCatalog.js';
 import { activityCategories, defaultActivityFilters, filterActivities, loadActivityFilters, normalizeActivityFilters, saveActivityFilters, timeOptions } from '../data/activityFilters.js';
 import { chooseActivity } from '../engines/recommendation/chooseActivity.js';
-import { blockActivity, excludeBlockedActivities, loadActivityRecommendation, rememberRecommendation, saveActivityRecommendation, unblockActivity } from '../data/activityRecommendation.js';
+import { blockActivity, clearActivityHistory, excludeBlockedActivities, loadActivityRecommendation, rememberActivityLaunch, rememberRecommendation, saveActivityRecommendation, toggleActivityLike, unblockActivity } from '../data/activityRecommendation.js';
 import { getRouteHref } from '../app/routeNavigation.js';
 
 export default function VerseActivityTrial({ basePath = '/', onClose, catalog = activityCatalog, random = Math.random, favoriteWorlds = [] }) {
@@ -21,6 +21,9 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
   useEffect(() => { setRecommendationSaved(saveActivityRecommendation(preferences)); }, [preferences]);
   const [saved, setSaved] = useState(true);
   const [showBlocked, setShowBlocked] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [showLiked, setShowLiked] = useState(false);
+  const likedToggle = useRef(null);
   const [feedback, setFeedback] = useState('');
   const blockedToggle = useRef(null);
   const allowed = excludeBlockedActivities(catalog, preferences.blockedIds);
@@ -48,6 +51,34 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
     // Keep focus on a stable control when the restore button disappears.
     blockedToggle.current?.focus();
   }
+  function recordLaunch(id) {
+    const nextPreferences = rememberActivityLaunch(preferences, id);
+    // Persist before a native navigation can unmount the dialog.
+    setRecommendationSaved(saveActivityRecommendation(nextPreferences));
+    setSelection({ selected, preferences: nextPreferences });
+  }
+  function toggleLike(id) {
+    const nextPreferences = toggleActivityLike(preferences, id);
+    setSelection({ selected, preferences: nextPreferences });
+    const title = catalog.find(activity => activity.id === id)?.title ?? id;
+    setFeedback(nextPreferences.likedIds.includes(id) ? `${title} liked.` : `${title} removed from liked activities.`);
+  }
+  function clearHistory(kind) {
+    setSelection({ selected, preferences: clearActivityHistory(preferences, kind) });
+    setFeedback(kind === 'suggestions' ? 'Suggestion history cleared.' : 'Launch history cleared.');
+  }
+  function historyList(ids, label) {
+    if (!ids.length) return <p className="iv-activity-external">No {label} yet.</p>;
+    return <ul aria-label={label}>{ids.map((id, index) => {
+      const activity = catalog.find(item => item.id === id);
+      const blocked = preferences.blockedIds.includes(id);
+      return <li key={`${id}-${index}`}><span>{activity?.title ?? id}</span>
+        {blocked ? <span className="iv-activity-external">Blocked</span> : !activity ? <span className="iv-activity-external">Unavailable</span> : activity.launch.kind === 'external'
+          ? <a className="iv-button iv-button--secondary" href={activity.launch.url} target="_blank" rel="noopener noreferrer" aria-label={`Open ${activity.title}`} onClick={() => recordLaunch(id)}>Open ↗</a>
+          : <Link className="iv-button iv-button--secondary" to={getRouteHref(activity.launch.worldId, basePath)} aria-label={`Open ${activity.title}`} onClick={() => { recordLaunch(id); onClose(); }}>Open</Link>}
+      </li>;
+    })}</ul>;
+  }
   function changeRecommendation(patch) {
     setSelection({ selected, preferences: { ...preferences, ...patch } });
   }
@@ -63,7 +94,7 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
   }
   const actions = <>
     {current && <VerseButton variant="secondary" disabled={eligible.length < 2} onClick={() => pick(eligible)}><VerseIcon name="shuffle" size={17} /> Try another</VerseButton>}
-    {current && (external ? <a className="iv-button iv-button--primary iv-activity-launch" href={current.launch.url} target="_blank" rel="noopener noreferrer">Open website <span aria-hidden="true">↗</span></a> : <Link className="iv-button iv-button--primary iv-activity-launch" to={getRouteHref(current.launch.worldId, basePath)} onClick={onClose}>Start activity <VerseIcon name="arrow" size={17} /></Link>)}
+    {current && (external ? <a className="iv-button iv-button--primary iv-activity-launch" href={current.launch.url} target="_blank" rel="noopener noreferrer" onClick={() => recordLaunch(current.id)}>Open website <span aria-hidden="true">↗</span></a> : <Link className="iv-button iv-button--primary iv-activity-launch" to={getRouteHref(current.launch.worldId, basePath)} onClick={() => { recordLaunch(current.id); onClose(); }}>Start activity <VerseIcon name="arrow" size={17} /></Link>)}
     {!current && <VerseButton variant="secondary" onClick={onClose}>Close</VerseButton>}
   </>;
   return <VerseDialog title="Try an activity" description="Find something to do that fits your time, energy and interests." actions={actions} onClose={onClose}>
@@ -77,7 +108,7 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
       <div className="iv-activity-recommendation">
         <label>Selection mode<select value={preferences.mode} onChange={event => changeRecommendation({ mode: event.target.value })}><option value="smart">Smart roulette</option><option value="random">Random roulette</option></select></label>
         <label className="iv-activity-favorite-option"><input type="checkbox" checked={preferences.useFavorites} disabled={preferences.mode === 'random'} onChange={event => changeRecommendation({ useFavorites: event.target.checked })} /> Prioritize favorite worlds and categories</label>
-        <p className="iv-activity-external">{preferences.mode === 'smart' ? 'Smart mode favors less recently suggested activities and balances categories.' : 'Random mode gives every matching alternative an equal chance.'} Changes apply to the next selection. Both modes avoid immediate repeats when possible.</p>
+        <p className="iv-activity-external">{preferences.mode === 'smart' ? 'Smart mode favors less recently suggested activities, liked activities and category variety.' : 'Random mode gives every matching alternative an equal chance.'} Changes apply to the next selection. Both modes avoid immediate repeats when possible.</p>
         <p className="iv-activity-external">The last 50 suggestions are saved locally for Smart mode, not counted as completed activities.</p>
         {!recommendationSaved && <p role="alert" className="iv-activity-external">Recommendation preferences could not be saved.</p>}
       </div>
@@ -95,6 +126,7 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
       <div className="iv-activity-tags"><span>{current.category}</span><span>Try for {current.minMinutes}+ min</span><span>{current.energy} energy</span></div>
       {external && <p className="iv-activity-external">Opens {new URL(current.launch.url).hostname} in a new tab. External sites have their own content, privacy practices and availability.</p>}
       </div>
+      <VerseButton className="iv-activity-like" variant="secondary" aria-label="Like activity" aria-pressed={preferences.likedIds.includes(current.id)} onClick={() => toggleLike(current.id)}><VerseIcon name="thumbs-up" size={17} /> {preferences.likedIds.includes(current.id) ? 'Liked · Remove like' : 'Like activity'}</VerseButton>
       <VerseButton className="iv-activity-dislike" variant="secondary" onClick={dislikeCurrent}><VerseIcon name="thumbs-down" size={17} /> Not interested · Never suggest again</VerseButton>
     </div> : <p role="status">{!catalog.length ? 'No activities are available yet. Return to your worlds to explore.' : !allowed.length ? 'All activities are blocked. Restore an activity below to use roulette again.' : 'No activities match your filters. Change the filters or choose Surprise me. Blocked activities will remain excluded.'}</p>}
     <div className="iv-activity-blocklist">
@@ -107,6 +139,24 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
         })}</ul> : <p className="iv-activity-external">No blocked activities.</p>}
       </div>}
       {feedback && <p className="iv-activity-feedback" aria-live="polite">{feedback}</p>}
+    </div>
+    <div className="iv-activity-blocklist">
+      <VerseButton ref={likedToggle} variant="ghost" aria-expanded={showLiked} onClick={() => setShowLiked(value => !value)}>Liked activities ({preferences.likedIds.length}) <VerseIcon name="chevron" size={15} /></VerseButton>
+      {showLiked && <div className="iv-activity-blocklist-body">
+        <p className="iv-activity-external">Likes double an activity's Smart roulette weight. Random roulette ignores likes.</p>
+        {preferences.likedIds.length ? <ul>{preferences.likedIds.map(id => {
+          const title = catalog.find(activity => activity.id === id)?.title ?? id;
+          return <li key={id}><span>{title}</span><VerseButton variant="secondary" aria-label={`Remove like for ${title}`} onClick={() => { toggleLike(id); likedToggle.current?.focus(); }}>Remove like</VerseButton></li>;
+        })}</ul> : <p className="iv-activity-external">No liked activities.</p>}
+      </div>}
+    </div>
+    <div className="iv-activity-blocklist">
+      <VerseButton variant="ghost" aria-expanded={showHistory} onClick={() => setShowHistory(value => !value)}>Activity history <VerseIcon name="chevron" size={15} /></VerseButton>
+      {showHistory && <div className="iv-activity-blocklist-body iv-activity-history">
+        <p className="iv-activity-external">Up to 50 entries per list, newest first. Open directly from history regardless of filters; blocked activities cannot be opened here. Launches are clicks, not completed activities.</p>
+        <section aria-label="Suggestion history"><div className="iv-activity-history-heading"><h3>Recently suggested ({preferences.recent.length})</h3><VerseButton variant="ghost" disabled={!preferences.recent.length} onClick={() => clearHistory('suggestions')}>Clear suggestions</VerseButton></div>{historyList(preferences.recent, 'suggestions')}</section>
+        <section aria-label="Launch history"><div className="iv-activity-history-heading"><h3>Recently launched ({preferences.launched.length})</h3><VerseButton variant="ghost" disabled={!preferences.launched.length} onClick={() => clearHistory('launches')}>Clear launches</VerseButton></div>{historyList(preferences.launched, 'launches')}</section>
+      </div>}
     </div>
     <p className="iv-activity-external">{catalog.length} starter activities · Your filters are saved locally when storage is available.</p>
   </VerseDialog>;

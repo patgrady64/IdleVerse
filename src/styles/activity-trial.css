@@ -54,3 +54,13 @@
   .iv-root[data-iv-motion=on] .iv-activity-reveal { animation: iv-roulette-reveal-v1 .3s ease-out both; }
   .iv-root[data-iv-motion=on] .iv-roulette-orbit > span:first-child { animation: iv-roulette-ring-v1 .45s ease-out both; }
 }
+
+/* Explicit likes and separate suggestion / launch history. */
+.iv-root .iv-activity-like { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-size: 13px; }
+.iv-root .iv-activity-like[aria-pressed=true] { border-color: var(--iv-accent); color: var(--iv-accent); background: rgba(var(--iv-rgb, 153,120,248), .12); }
+.iv-root .iv-activity-history { display: grid; gap: 14px; }
+.iv-root .iv-activity-history section { min-width: 0; }
+.iv-root .iv-activity-history-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }
+.iv-root .iv-activity-history-heading h3 { color: var(--iv-text); font-size: 13px; margin: 0; }
+.iv-root .iv-activity-history a { text-decoration: none; flex: none; }
+.iv-root .iv-activity-history a:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 3px; }

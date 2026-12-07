@@ -176,3 +176,57 @@ describe('Activity thumbs-down and restoration', () => {
     expect(screen.getByRole('link', { name: 'Start activity' })).toBeInTheDocument();
   });
 });
+
+
+describe('Activity likes and history', () => {
+  const openHistory = () => fireEvent.click(screen.getByRole('button', { name: 'Activity history' }));
+  const like = () => fireEvent.click(screen.getByRole('button', { name: 'Like activity' }));
+  it('persists likes on reopening and permits removing them from the manager', () => {
+    const props = { catalog: [native], onClose: vi.fn(), random: () => 0 };
+    const result = render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
+    like();
+    expect(screen.getByRole('button', { name: 'Like activity' })).toHaveAttribute('aria-pressed', 'true');
+    result.unmount();
+    render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
+    expect(screen.getByRole('button', { name: 'Like activity' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.click(screen.getByRole('button', { name: 'Liked activities (1)' }));
+    fireEvent.click(screen.getByRole('button', { name: `Remove like for ${native.title}` }));
+    expect(loadActivityRecommendation().likedIds).toEqual([]);
+  });
+  it('counts explicit internal launches before closing and can reopen them from history', () => {
+    const onClose = renderTrial({ catalog: [native], basePath: '/idleverse' });
+    expect(loadActivityRecommendation().launched).toEqual([]);
+    fireEvent.click(screen.getByRole('link', { name: 'Start activity' }));
+    expect(onClose).toHaveBeenCalledOnce();
+    expect(loadActivityRecommendation().launched).toEqual([native.id]);
+    openHistory();
+    const history = within(screen.getByRole('region', { name: 'Launch history' }));
+    const link = history.getByRole('link', { name: `Open ${native.title}` });
+    expect(link).toHaveAttribute('href', '/idleverse/workshop');
+    fireEvent.click(link);
+    expect(loadActivityRecommendation().launched).toEqual([native.id, native.id]);
+    expect(onClose).toHaveBeenCalledTimes(2);
+  });
+  it('keeps suggestion history separate and never offers a blocked history link', () => {
+    renderTrial({ catalog: [native, website] });
+    like();
+    fireEvent.click(screen.getByRole('button', { name: /Never suggest again/ }));
+    expect(loadActivityRecommendation().likedIds).toEqual([]);
+    openHistory();
+    const history = within(screen.getByRole('region', { name: 'Suggestion history' }));
+    expect(history.getByText('Blocked')).toBeInTheDocument();
+    expect(history.queryByRole('link', { name: `Open ${native.title}` })).not.toBeInTheDocument();
+    expect(history.getByRole('link', { name: `Open ${website.title}` })).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(loadActivityRecommendation().launched).toEqual([]);
+  });
+  it('clears launch and suggestion histories independently while retaining likes and blocks', () => {
+    localStorage.setItem(ACTIVITY_RECOMMENDATION_KEY, JSON.stringify({ mode: 'smart', useFavorites: true, recent: [website.id], launched: [native.id], likedIds: [native.id], blockedIds: [website.id] }));
+    renderTrial({ catalog: [native, website] });
+    openHistory();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear suggestions' }));
+    expect(loadActivityRecommendation()).toMatchObject({ recent: [], launched: [native.id], likedIds: [native.id], blockedIds: [website.id] });
+    fireEvent.click(screen.getByRole('button', { name: 'Clear launches' }));
+    expect(loadActivityRecommendation()).toMatchObject({ recent: [], launched: [], likedIds: [native.id], blockedIds: [website.id] });
+    expect(screen.getByRole('button', { name: 'Clear launches' })).toBeDisabled();
+  });
+});

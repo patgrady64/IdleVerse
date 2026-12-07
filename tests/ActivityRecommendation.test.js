@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { activityCatalog } from '../src/data/activityCatalog.js';
 import { activityWeights, chooseActivity } from '../src/engines/recommendation/chooseActivity.js';
-import { ACTIVITY_RECOMMENDATION_KEY, RECOMMENDATION_LIMIT, loadActivityRecommendation, saveActivityRecommendation, rememberRecommendation, normalizeActivityRecommendation, isActivityRecommendation, blockActivity, unblockActivity } from '../src/data/activityRecommendation.js';
+import { ACTIVITY_RECOMMENDATION_KEY, RECOMMENDATION_LIMIT, loadActivityRecommendation, saveActivityRecommendation, rememberRecommendation, normalizeActivityRecommendation, isActivityRecommendation, blockActivity, unblockActivity, toggleActivityLike, rememberActivityLaunch, clearActivityHistory } from '../src/data/activityRecommendation.js';
 
 const [native, website] = activityCatalog;
 const pool = [native, website];
@@ -51,7 +51,7 @@ describe('Weighted activity recommendations', () => {
     const storage = { getItem: key => values.get(key) ?? null, setItem: (key,value) => values.set(key,value) };
     const state = { mode: 'random', useFavorites: false, recent: [native.id] };
     expect(saveActivityRecommendation(state, storage)).toBe(true);
-    expect(loadActivityRecommendation(storage)).toEqual({ ...state, blockedIds: [] });
+    expect(loadActivityRecommendation(storage)).toEqual({ ...state, blockedIds: [], likedIds: [], launched: [] });
     storage.setItem(ACTIVITY_RECOMMENDATION_KEY, '{bad');
     expect(loadActivityRecommendation(storage)).toEqual(normalizeActivityRecommendation(null));
     expect(isActivityRecommendation({ ...state, recent: ['invalid id'] })).toBe(false);
@@ -93,12 +93,54 @@ describe('Permanent activity exclusions', () => {
     const old = { mode: 'random', useFavorites: false, recent: [website.id] };
     storage.setItem(ACTIVITY_RECOMMENDATION_KEY, JSON.stringify(old));
     const state = loadActivityRecommendation(storage);
-    expect(state).toEqual({ ...old, blockedIds: [] });
+    expect(state).toEqual({ ...old, blockedIds: [], likedIds: [], launched: [] });
     const blocked = blockActivity(state, website.id);
     expect(saveActivityRecommendation(blocked, storage)).toBe(true);
     expect(loadActivityRecommendation(storage)).toEqual(blocked);
     expect(isActivityRecommendation({ ...old, blockedIds: [website.id, website.id] })).toBe(false);
     expect(isActivityRecommendation({ ...old, blockedIds: [42] })).toBe(false);
     expect(isActivityRecommendation({ ...old, blockedIds: 'useless-web' })).toBe(false);
+  });
+});
+
+
+describe('Activity feedback and independent histories', () => {
+  it('doubles only the liked activity weight in Smart mode', () => {
+    const likedIds = [native.id];
+    expect(activityWeights(pool, { likedIds })).toEqual([8, 4]);
+    expect(chooseActivity({ ...options, likedIds, random: () => .6 })).toBe(native);
+    expect(chooseActivity({ ...options, likedIds, mode: 'random', random: () => .6 })).toBe(website);
+    expect(chooseActivity({ ...options, likedIds, blockedIds: likedIds, random: () => 0 })).toBe(website);
+  });
+  it('toggles likes and removes a like when an activity is blocked', () => {
+    const initial = normalizeActivityRecommendation(null);
+    const liked = toggleActivityLike(initial, native.id);
+    expect(liked.likedIds).toEqual([native.id]);
+    expect(toggleActivityLike(liked, native.id).likedIds).toEqual([]);
+    const blocked = blockActivity(liked, native.id);
+    expect(blocked.likedIds).toEqual([]);
+    expect(toggleActivityLike(blocked, native.id)).toBe(blocked);
+    expect(rememberActivityLaunch(blocked, native.id)).toBe(blocked);
+    expect(unblockActivity(blocked, native.id).likedIds).toEqual([]);
+  });
+  it('records explicit launches independently, including repeated clicks and a 50-entry limit', () => {
+    let state = rememberRecommendation(normalizeActivityRecommendation(null), native.id);
+    for (let i = 0; i < 51; i++) state = rememberActivityLaunch(state, website.id);
+    expect(state.launched).toEqual(Array(50).fill(website.id));
+    expect(state.recent).toEqual([native.id]);
+    expect(rememberActivityLaunch(state, null)).toBe(state);
+  });
+  it('clears each history without altering ratings or settings', () => {
+    const state = { mode: 'random', useFavorites: false, recent: [native.id], launched: [native.id], likedIds: [native.id], blockedIds: [website.id] };
+    expect(clearActivityHistory(state, 'suggestions')).toEqual({ ...state, recent: [] });
+    expect(clearActivityHistory(state, 'launches')).toEqual({ ...state, launched: [] });
+  });
+  it('accepts old exclusions and rejects invalid new history or overlapping ratings', () => {
+    const old = { mode: 'smart', useFavorites: true, recent: [], blockedIds: [website.id] };
+    expect(normalizeActivityRecommendation(old)).toEqual({ ...old, likedIds: [], launched: [] });
+    expect(isActivityRecommendation({ ...old, likedIds: [website.id] })).toBe(false);
+    expect(isActivityRecommendation({ ...old, likedIds: [native.id, native.id] })).toBe(false);
+    expect(isActivityRecommendation({ ...old, launched: [null] })).toBe(false);
+    expect(isActivityRecommendation({ ...old, launched: Array(51).fill(native.id) })).toBe(false);
   });
 });
