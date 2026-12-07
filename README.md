@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 05, Step 1 — Activity discovery registry
+## Current status — Phase 05, Step 2 — Activity discovery filters
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -30,7 +30,8 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 03 checkpoint: Owner reported 15/15 test files and 95/95 passing tests; all ten statistics checklist items were checked. Lint, build and CI were not separately reported.
 - Phase 04, Step 1: Versioned Dexie schema and isolated database tests supplied for local verification. Existing browser storage remains intact.
 - Phase 04.05: Owner reported 139/139 passing tests across 22 files. Nine of ten manual backup checks were marked complete; verification of restored sample contents remains unconfirmed. Lint, build and CI were not separately reported.
-- Phase 05.01: Starter activity catalog and optional real-activity preview added. Next: Time, energy and category filters.
+- Phase 05.01a: Owner confirmed all 151 tests pass after the dashboard smoke-test correction.
+- Phase 05.02: Persistent time, energy, multi-category and destination filters added to Try an activity. Next: weighted activity selection.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -350,3 +351,21 @@ Next: theme customization and settings.
 - Install over 04.05: stop Vite; `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_05_Step_01_Patch.zip -d .` from the project root; restart `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 05.01. No new dependencies or package/lockfile changes. No changes to PGDevHouse, local data or schema.
 - Run `npm run check` (151 expected tests across 24 files: eight catalog/selection tests and four dialog tests). Manually open Try an activity, reroll, launch an external destination, confirm IdleVerse remains open, try the native scratchpad, close the dialog and check the original Bored Button.
 - Packaging checks: direct Node catalog assertions and ZIP integrity; React runtime, lint and production build need local verification. Next: Phase 05.02 time, energy, category and accessibility-aware filtering, followed by weighted selection and feedback.
+
+
+## Phase 05, Step 1a — Dashboard smoke-test correction
+
+- Local result for 05.01: lint completed; 150 of 151 tests passed across 24 test files, with one outdated dashboard assertion failing. All nine manual activity-preview checks were marked complete. The Recovery tests intentionally log render failures and passed. The build was skipped because the test command failed.
+- Updated `tests/IdleVerseApp.test.jsx` to assert both current discovery buttons rather than the retired Project foundation ready label. The tagline and ten-world assertions remain unchanged. No production code, dependencies or browser data changed.
+- Apply with `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_05_Step_01a_Test_Fix.zip -d .` from the project root. Run `npm run check` (151 tests across 24 files expected). The development server can remain running.
+- Verified the new button queries match the current application and the already-passing ActivityTrial test. Full runtime checks remain to be verified locally. Next: Phase 05.02, activity filters.
+
+
+## Phase 05, Step 2 — Persistent activity filters
+
+- Phase 05.01a verified by the owner: all 151 tests passed. Lint/build/CI were not independently reported.
+- Try an activity now has inclusive time ceilings (5, 15, 30, 60 minutes or unlimited), energy ceilings (low, medium, high or any), multi-select categories and destination filters (anywhere, inside IdleVerse or external websites). Categories combine with OR; other constraints combine with AND. All categories start selected. An empty category selection is valid and returns zero matches. Time and energy metadata are estimates for getting started, not guarantees of completion time.
+- The preview and matching count update immediately. A still-eligible preview remains selected; otherwise the engine selects a matching activity. Try another never immediately repeats when at least two eligible activities exist. One match disables reroll; zero matches hides the launch link. Reset filters restores the unrestricted defaults. Surprise me explicitly resets all filters and selects a random available activity. The original random-world I'm bored button remains unchanged for now.
+- Filter preferences are stored in `idleverse:activity-filters:v1` in localStorage, validated on load, and included in the existing backup/export/restore/reset allowlist. Older backups remain accepted and restoring one without the key resets these preferences. This key is not mirrored into IndexedDB yet. If saving fails, a message explains that filters apply only while the dialog is open. No data migration or schema version change, no external calls, and no new dependencies. The eleven existing activity destinations are unchanged.
+- Install over verified 05.01a: from the project root, `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_05_Step_02_Patch.zip -d .`; restart `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 05.02. Check time and energy limits, internal-only selection, empty categories, reset and surprise mode, and preference persistence after refresh. Run `npm run check` (163 expected tests across 25 files: eight new filter logic tests, three added dialog tests and one backup test).
+- Packaging verification: 14 direct Node assertions passed; 93 JS/JSX files parsed without syntax errors. Full Vitest/React/Dexie runtime, lint and production build require local verification. Next: Phase 05.03 weighted activity selection and recency-based ranking. No PGDevHouse modifications.

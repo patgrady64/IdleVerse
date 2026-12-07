@@ -1,10 +1,15 @@
 import { render, screen, fireEvent, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { activityCatalog } from '../src/data/activityCatalog.js';
 import VerseActivityTrial from '../src/components/VerseActivityTrial.jsx';
 import IdleVerseApp from '../src/app/IdleVerseApp.jsx';
 import { render as renderApp } from './renderWithRouter.jsx';
+
+import { ACTIVITY_FILTERS_KEY } from '../src/data/activityFilters.js';
+
+beforeEach(() => localStorage.removeItem(ACTIVITY_FILTERS_KEY));
+afterEach(() => localStorage.removeItem(ACTIVITY_FILTERS_KEY));
 
 const [native, website] = activityCatalog;
 function renderTrial(props = {}) {
@@ -47,5 +52,42 @@ describe('Early activity preview', () => {
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Close', exact: true }));
     expect(onClose).toHaveBeenCalledOnce();
+  });
+});
+
+
+describe('Activity preview filters', () => {
+  it('updates matches immediately and never launches an excluded destination', () => {
+    renderTrial();
+    fireEvent.change(screen.getByLabelText('Destination'), { target: { value: 'external' } });
+    expect(screen.getByText('10 of 11 matching activities')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: website.title })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Start activity' })).not.toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Available time'), { target: { value: '5' } });
+    fireEvent.change(screen.getByLabelText('Energy level'), { target: { value: 'low' } });
+    expect(screen.getByText('5 of 11 matching activities')).toBeInTheDocument();
+  });
+  it('allows zero matches and surprise mode explicitly resets filters', () => {
+    renderTrial();
+    for (const category of ['Discover','Play','Create','Challenge','Relax']) fireEvent.click(screen.getByRole('checkbox', { name: category }));
+    expect(screen.getByRole('status')).toHaveTextContent('No activities match');
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Surprise me' }));
+    expect(screen.getByText('11 of 11 matching activities')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Start activity' })).toBeInTheDocument();
+  });
+  it('restores preferences when reopening the dialog', () => {
+    const props = { onClose: vi.fn(), random: () => 0 };
+    const result = render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
+    fireEvent.change(screen.getByLabelText('Destination'), { target: { value: 'internal' } });
+    fireEvent.change(screen.getByLabelText('Available time'), { target: { value: '15' } });
+    result.unmount();
+    render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
+    expect(screen.getByLabelText('Destination')).toHaveValue('internal');
+    expect(screen.getByLabelText('Available time')).toHaveValue('15');
+    expect(screen.getByText('1 of 11 matching activities')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Try another' })).toBeDisabled();
+    fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
+    expect(screen.getByText('11 of 11 matching activities')).toBeInTheDocument();
   });
 });

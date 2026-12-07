@@ -4,25 +4,53 @@ import VerseDialog from './VerseDialog.jsx';
 import VerseButton from './VerseButton.jsx';
 import VerseIcon from './VerseIcon.jsx';
 import { activityCatalog } from '../data/activityCatalog.js';
+import { activityCategories, defaultActivityFilters, filterActivities, loadActivityFilters, normalizeActivityFilters, saveActivityFilters, timeOptions } from '../data/activityFilters.js';
 import { chooseActivity } from '../engines/recommendation/chooseActivity.js';
 import { getRouteHref } from '../app/routeNavigation.js';
 
 export default function VerseActivityTrial({ basePath = '/', onClose, catalog = activityCatalog, random = Math.random }) {
-  const [selected, setSelected] = useState(() => chooseActivity({ catalog, random }));
-  const external = selected?.launch.kind === 'external';
+  const [filters, setFilters] = useState(loadActivityFilters);
+  const [selected, setSelected] = useState(() => chooseActivity({ catalog: filterActivities(catalog, filters), random }));
+  const [saved, setSaved] = useState(true);
+  const eligible = filterActivities(catalog, filters);
+  const current = eligible.find(activity => activity.id === selected?.id) ?? null;
+  const external = current?.launch.kind === 'external';
+
+  function changeFilters(next, reroll = false) {
+    const normalized = normalizeActivityFilters(next);
+    const pool = filterActivities(catalog, normalized);
+    setFilters(normalized);
+    setSaved(saveActivityFilters(normalized));
+    setSelected(!reroll && pool.some(activity => activity.id === current?.id) ? current : chooseActivity({ catalog: pool, previousId: current?.id, random }));
+  }
+  function toggleCategory(category, checked) {
+    changeFilters({ ...filters, categories: checked ? [...filters.categories, category] : filters.categories.filter(item => item !== category) });
+  }
   const actions = <>
-    {selected && <VerseButton variant="secondary" disabled={catalog.length < 2} data-iv-initial-focus onClick={() => setSelected(previous => chooseActivity({ catalog, previousId: previous.id, random }))}><VerseIcon name="shuffle" size={17} /> Try another</VerseButton>}
-    {selected && (external ? <a className="iv-button iv-button--primary iv-activity-launch" href={selected.launch.url} target="_blank" rel="noopener noreferrer">Open website <span aria-hidden="true">↗</span></a> : <Link className="iv-button iv-button--primary iv-activity-launch" to={getRouteHref(selected.launch.worldId, basePath)} onClick={onClose}>Start activity <VerseIcon name="arrow" size={17} /></Link>)}
-    {!selected && <VerseButton variant="secondary" data-iv-initial-focus onClick={onClose}>Close</VerseButton>}
+    {current && <VerseButton variant="secondary" disabled={eligible.length < 2} onClick={() => setSelected(chooseActivity({ catalog: eligible, previousId: current.id, random }))}><VerseIcon name="shuffle" size={17} /> Try another</VerseButton>}
+    {current && (external ? <a className="iv-button iv-button--primary iv-activity-launch" href={current.launch.url} target="_blank" rel="noopener noreferrer">Open website <span aria-hidden="true">↗</span></a> : <Link className="iv-button iv-button--primary iv-activity-launch" to={getRouteHref(current.launch.worldId, basePath)} onClick={onClose}>Start activity <VerseIcon name="arrow" size={17} /></Link>)}
+    {!current && <VerseButton variant="secondary" onClick={onClose}>Close</VerseButton>}
   </>;
-  return <VerseDialog title="Try an activity" description="An early look at the Universal Bored Button. Choose something to do, not just somewhere to go." actions={actions} onClose={onClose}>
-    {selected ? <div className="iv-activity-preview" aria-live="polite">
+  return <VerseDialog title="Try an activity" description="Find something to do that fits your time, energy and interests." actions={actions} onClose={onClose}>
+    <div className="iv-activity-filters">
+      <div className="iv-activity-filter-grid">
+        <label>Available time<select data-iv-initial-focus value={filters.maxMinutes ?? 'any'} onChange={event => changeFilters({ ...filters, maxMinutes: event.target.value === 'any' ? null : Number(event.target.value) })}>{timeOptions.map(minutes => <option key={minutes ?? 'any'} value={minutes ?? 'any'}>{minutes === null ? 'Unlimited' : minutes === 60 ? '1 hour' : `${minutes} minutes`}</option>)}</select></label>
+        <label>Energy level<select value={filters.maxEnergy} onChange={event => changeFilters({ ...filters, maxEnergy: event.target.value })}><option value="any">Any energy</option><option value="low">Low</option><option value="medium">Medium or less</option><option value="high">High or less</option></select></label>
+      </div>
+      <fieldset><legend>Activity categories</legend><div className="iv-activity-categories">{activityCategories.map(category => <label key={category}><input type="checkbox" checked={filters.categories.includes(category)} onChange={event => toggleCategory(category, event.target.checked)} /> {category}</label>)}</div></fieldset>
+      <label>Destination<select value={filters.destination} onChange={event => changeFilters({ ...filters, destination: event.target.value })}><option value="any">Anywhere</option><option value="internal">Inside IdleVerse</option><option value="external">External websites</option></select></label>
+      <div className="iv-activity-filter-actions"><VerseButton variant="ghost" onClick={() => changeFilters(defaultActivityFilters)}>Reset filters</VerseButton><VerseButton variant="secondary" onClick={() => changeFilters(defaultActivityFilters, true)}><VerseIcon name="shuffle" size={15} /> Surprise me</VerseButton></div>
+      <p className="iv-activity-external">Time and energy are suggested minimums. Surprise me clears filters and selects any available activity.</p>
+      {!saved && <p className="iv-activity-external" role="alert">Filters could not be saved. They will apply while this dialog is open.</p>}
+    </div>
+    <p className="iv-activity-match" aria-live="polite">{eligible.length} of {catalog.length} matching {catalog.length === 1 ? 'activity' : 'activities'}</p>
+    {current ? <div className="iv-activity-preview" aria-live="polite">
       <p className="iv-activity-kicker"><VerseIcon name={external ? 'orbit' : 'pen'} size={18} /> {external ? 'External destination' : 'Inside IdleVerse'}</p>
-      <h3>{selected.title}</h3>
-      <p>{selected.description}</p>
-      <div className="iv-activity-tags"><span>{selected.category}</span><span>Try for {selected.minMinutes}+ min</span><span>{selected.energy} energy</span></div>
-      {external && <p className="iv-activity-external">Opens {new URL(selected.launch.url).hostname} in a new tab. External sites have their own content, privacy practices and availability.</p>}
-    </div> : <p role="status">No activities are available yet. Return to your worlds to explore.</p>}
-    <p className="iv-activity-external">{catalog.length} starter activities · Time and energy filters are coming next.</p>
+      <h3>{current.title}</h3>
+      <p>{current.description}</p>
+      <div className="iv-activity-tags"><span>{current.category}</span><span>Try for {current.minMinutes}+ min</span><span>{current.energy} energy</span></div>
+      {external && <p className="iv-activity-external">Opens {new URL(current.launch.url).hostname} in a new tab. External sites have their own content, privacy practices and availability.</p>}
+    </div> : <p role="status">{catalog.length ? 'No activities match your filters. Change the filters or choose Surprise me.' : 'No activities are available yet. Return to your worlds to explore.'}</p>}
+    <p className="iv-activity-external">{catalog.length} starter activities · Your filters are saved locally when storage is available.</p>
   </VerseDialog>;
 }

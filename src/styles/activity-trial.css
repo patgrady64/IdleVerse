@@ -9,3 +9,20 @@
 .iv-root .iv-activity-external { color: var(--iv-muted); font-size: 12px; overflow-wrap: anywhere; }
 .iv-root .iv-activity-launch { text-decoration: none; cursor: pointer; }
 .iv-root .iv-activity-launch:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 3px; }
+
+/* Scoped activity selector controls; existing dashboard button remains unchanged. */
+.iv-root .iv-activity-filters { display: grid; gap: 12px; padding: 14px; border: 1px solid var(--iv-line); border-radius: 14px; background: var(--iv-surface); }
+.iv-root .iv-activity-filter-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
+.iv-root .iv-activity-filters label { display: grid; gap: 5px; color: var(--iv-text); font-size: 13px; font-weight: 600; min-width: 0; }
+.iv-root .iv-activity-filters select { width: 100%; min-height: 40px; padding: 7px 9px; border: 1px solid var(--iv-line); border-radius: 8px; background: var(--iv-panel); color: var(--iv-text); font: inherit; }
+.iv-root .iv-activity-filters fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.iv-root .iv-activity-filters legend { color: var(--iv-text); font-size: 13px; font-weight: 600; margin-bottom: 7px; }
+.iv-root .iv-activity-categories { display: flex; flex-wrap: wrap; gap: 7px; }
+.iv-root .iv-activity-categories label { display: flex; align-items: center; padding: 6px 9px; border: 1px solid var(--iv-line); border-radius: 8px; cursor: pointer; font-weight: 500; }
+.iv-root .iv-activity-categories label:has(input:checked) { border-color: var(--iv-accent); }
+.iv-root .iv-activity-categories input { accent-color: var(--iv-accent); margin: 0; width: 16px; height: 16px; }
+.iv-root .iv-activity-filter-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+.iv-root .iv-activity-filter-actions button { display: inline-flex; align-items: center; gap: 6px; }
+.iv-root .iv-activity-filters select:focus-visible, .iv-root .iv-activity-categories input:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 3px; }
+.iv-root .iv-activity-match { color: var(--iv-accent); font-size: 12px; font-weight: 650; margin: 0; }
+@media (max-width: 380px) { .iv-root .iv-activity-filter-grid { grid-template-columns: 1fr; } }

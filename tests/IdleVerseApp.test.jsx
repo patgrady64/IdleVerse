@@ -12,10 +12,11 @@ describe('IdleVerse dashboard', () => {
     expect(screen.getByText('A universe of possibilities.')).toBeInTheDocument();
   });
 
-  it('renders the foundation status and all ten worlds', () => {
+  it('renders the activity discovery controls and all ten worlds', () => {
     render(<IdleVerseApp />);
 
-    expect(screen.getByText(/Project foundation ready/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Try an activity' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /I.m bored/i })).toBeInTheDocument();
     expect(screen.getByText(/Explore\. Play\. Learn\. Create\. Relax\./)).toBeInTheDocument();
     expect(screen.getAllByRole('link', { name: /^Enter The/ })).toHaveLength(10);
   });

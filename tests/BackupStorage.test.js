@@ -7,6 +7,8 @@ import { createBackupService, parseBackup } from '../src/services/storage/backup
 import { THEME_STORAGE_KEY as THEME } from '../src/services/storage/preferences.js';
 import { WORLD_ACTIVITY_KEY as WORLDS } from '../src/data/worldActivity.js';
 
+import { ACTIVITY_FILTERS_KEY, defaultActivityFilters } from '../src/data/activityFilters.js';
+
 async function fixture(run) {
   const database = createIdleVerseDatabase({ indexedDB: new IDBFactory(), IDBKeyRange });
   const values = new Map([[THEME, 'ocean'], ['pgdevhouse:example', 'keep']]);
@@ -74,6 +76,19 @@ describe('IdleVerse backup and reset', () => {
     await expect(failing.restore(text)).rejects.toThrow('blocked');
     expect((await repo.settings.get(THEME)).value).toBe('golden');
     expect(storage.getItem(THEME)).toBe('golden');
+  }));
+  it('backs up, resets and restores activity filters and rejects invalid filter backups', async () => fixture(async ({ service, storage }) => {
+    const raw = JSON.stringify({ ...defaultActivityFilters, categories: [], destination: 'internal' });
+    storage.setItem(ACTIVITY_FILTERS_KEY, raw);
+    const text = await service.exportBackup();
+    expect(parseBackup(text).local[ACTIVITY_FILTERS_KEY]).toBe(raw);
+    await service.reset();
+    expect(storage.getItem(ACTIVITY_FILTERS_KEY)).toBeNull();
+    await service.restore(text);
+    expect(storage.getItem(ACTIVITY_FILTERS_KEY)).toBe(raw);
+    const invalid = JSON.parse(text);
+    invalid.local[ACTIVITY_FILTERS_KEY] = '{}';
+    expect(() => parseBackup(JSON.stringify(invalid))).toThrow('Invalid activity filters');
   }));
   it('reports actual record counts and waits for pending writes', async () => fixture(async ({ database, repo, storage }) => {
     let flushed = false;
