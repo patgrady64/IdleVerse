@@ -1,8 +1,12 @@
 import { useId, useState } from 'react';
 import VerseIcon from '../components/VerseIcon.jsx';
 import VerseLogo from '../components/VerseLogo.jsx';
+import CosmicAtmosphere from '../components/CosmicAtmosphere.jsx';
+import VerseButton from '../components/VerseButton.jsx';
+import useCosmicMotion from '../hooks/useCosmicMotion.js';
 import { categories, worlds } from '../data/worlds.js';
 import '../styles/idleverse.css';
+import '../styles/motion.css';
 
 export default function IdleVerseApp({ embedded = false } = {}) {
   const titleId = useId();
@@ -11,6 +15,7 @@ export default function IdleVerseApp({ embedded = false } = {}) {
   const [category, setCategory] = useState('All worlds');
   const [selected, setSelected] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [motionEnabled, setMotionEnabled] = useCosmicMotion();
   const Root = embedded ? 'section' : 'main';
   const visible = worlds.filter(world => category === 'All worlds' || world.category === category);
 
@@ -33,7 +38,7 @@ export default function IdleVerseApp({ embedded = false } = {}) {
   }
 
   return (
-    <Root className="iv-root" aria-labelledby={titleId}>
+    <Root className="iv-root" data-iv-motion={motionEnabled ? 'on' : 'off'} aria-labelledby={titleId}>
       <div className="iv-shell">
         <aside className={`iv-sidebar${menuOpen ? ' iv-sidebar-open' : ''}`}>
           <div className="iv-brand"><VerseLogo /><div><h1 id={titleId}>Idle<span>Verse</span></h1><p>THE UNIVERSE IS YOURS</p></div></div>
@@ -47,13 +52,14 @@ export default function IdleVerseApp({ embedded = false } = {}) {
           <div className="iv-sidebar-footer"><div className="iv-footer-mark"><VerseIcon name="spark" size={17} /></div><div><strong>PGDevHouse</strong><p>Design preview · Phase 01</p></div></div>
         </aside>
         <div className="iv-main">
-          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> Overview</span><span className="iv-live"><span /> Design preview</span></header>
+          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> Overview</span><div className="iv-topbar-actions"><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><span className="iv-live"><span /> Design preview</span></div></header>
           <section className="iv-hero" aria-label="Welcome">
             <div className="iv-hero-art" aria-hidden="true" />
-            <div className="iv-hero-content"><p className="iv-kicker"><VerseIcon name="spark" size={16} /> YOUR SPACE. YOUR PACE.</p><h2>Free time.<br />Infinite <span>possibilities.</span></h2><p className="iv-tagline">A universe of possibilities.</p><p className="iv-intro">Explore. Play. Learn. Create. Relax.<br />Whatever your mood, there is a world waiting for you.</p><button type="button" className="iv-primary" onClick={surprise}><VerseIcon name="shuffle" size={20} /> I’m bored <VerseIcon name="arrow" size={18} /></button><span className="iv-hero-note">Preview a random world</span></div>
+            <CosmicAtmosphere />
+            <div className="iv-hero-content"><p className="iv-kicker"><VerseIcon name="spark" size={16} /> YOUR SPACE. YOUR PACE.</p><h2>Free time.<br />Infinite <span>possibilities.</span></h2><p className="iv-tagline">A universe of possibilities.</p><p className="iv-intro">Explore. Play. Learn. Create. Relax.<br />Whatever your mood, there is a world waiting for you.</p><VerseButton className="iv-primary" onClick={surprise}><VerseIcon name="shuffle" size={20} /> I’m bored <VerseIcon name="arrow" size={18} /></VerseButton><span className="iv-hero-note">Preview a random world</span></div>
             <div className="iv-coordinate" aria-hidden="true">IV / 001 <span>•</span> EXPLORE THE UNKNOWN</div>
           </section>
-          {selected && <section className={`iv-detail iv-${selected.color}`} aria-labelledby={detailId} aria-live="polite"><div className="iv-detail-icon"><VerseIcon name={selected.icon} size={30} /></div><div className="iv-detail-copy"><p className="iv-kicker">WORLD PREVIEW · IN DEVELOPMENT</p><h2 id={detailId}>{selected.name}</h2><p>{selected.detail}</p><p className="iv-detail-note">This activity area is planned, but its games and tools are not available yet.</p></div><button type="button" className="iv-icon-button" aria-label="Close world preview" onClick={() => setSelected(null)}><VerseIcon name="close" size={20} /></button></section>}
+          {selected && <section key={selected.id} className={`iv-detail iv-${selected.color}`} aria-labelledby={detailId} aria-live="polite"><div className="iv-detail-icon"><VerseIcon name={selected.icon} size={30} /></div><div className="iv-detail-copy"><p className="iv-kicker">WORLD PREVIEW · IN DEVELOPMENT</p><h2 id={detailId}>{selected.name}</h2><p>{selected.detail}</p><p className="iv-detail-note">This activity area is planned, but its games and tools are not available yet.</p></div><button type="button" className="iv-icon-button" aria-label="Close world preview" onClick={() => setSelected(null)}><VerseIcon name="close" size={20} /></button></section>}
           <section className="iv-worlds" aria-label="Explore the worlds">
             <div className="iv-section-head"><div><p className="iv-kicker">FIND YOUR NEXT ADVENTURE</p><h2>Explore your worlds</h2></div><span className="iv-count">{visible.length} worlds</span></div>
             <div className="iv-filters" role="group" aria-label="Filter worlds">{categories.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => { setCategory(item); setSelected(null); }}>{item}</button>)}</div>

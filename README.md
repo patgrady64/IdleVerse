@@ -1,12 +1,13 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 01, visual foundation
+## Current status — Phase 01, Step 2 — cosmic motion
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
-- The category filters, world preview, navigation preview and random-world button are functional. Activity engines, persistence and real feature routes are not yet implemented.
-- Next: Verify this visual foundation, then refine palette, typography and reusable UI components.
+- The category filters, world preview, navigation preview and random-world button are functional. Activity engines, general progress persistence and real feature routes are not yet implemented.
+- Phase 01, Step 2: The owner confirmed the new dashboard renders. Subtle motion, a persistent motion preference, reusable controls and a future loading component are now supplied.
+- Next: Verify motion and the existing dashboard, then refine typography, design tokens and the reusable UI library.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -45,7 +46,7 @@ npm run lint
 npm run build
 ```
 
-`vitest.config.js` reuses the Vite React configuration and enables jsdom for component tests. `tests/setup.js` adds DOM assertions and cleans up rendered components. `tests/IdleVerseApp.test.jsx` checks the accessible heading, tagline and foundation status. Phase 01 now expects nine tests: two dashboard smoke tests, three integration-boundary tests and four preview interaction tests. All five tests passed on the owner’s Mac after Step 4. This is not full browser or feature coverage. Jest DOM 6.9.1 is pinned to avoid the reported peer conflict between Jest DOM 8 and Vitest 4.
+`vitest.config.js` reuses the Vite React configuration and enables jsdom for component tests. `tests/setup.js` adds DOM assertions and cleans up rendered components. `tests/IdleVerseApp.test.jsx` checks the accessible heading, tagline and foundation status. Phase 01, Step 1 expected nine tests: two dashboard smoke tests, three integration-boundary tests and four preview interaction tests. All five tests passed on the owner’s Mac after Step 4. Step 2 adds four tests (13 expected total); the new runtime checks are pending local verification. This is not full browser or feature coverage. Jest DOM 6.9.1 is pinned to avoid the reported peer conflict between Jest DOM 8 and Vitest 4.
 
 ## Development checks (Phase 00, Step 5)
 
@@ -102,3 +103,16 @@ Every project update must include an updated `README.md` describing changes, set
 Apply the changed-files ZIP to the existing project root, replacing matching files. Keep your current package.json, package-lock.json and installed dependencies. No install step is needed for this patch. Run `npm run check` (nine expected tests) and `npm run dev`. Check the desktop and narrow/mobile layouts, filters, random preview button and navigation. See `docs/design-system.md` for the design contract.
 
 The original artwork is local SVG. The site remains standalone and keeps its embedded root contract. The Bored Button currently previews worlds, not real activities; game/puzzle/coloring engines, routing and persistence are future steps. Browser runtime and automated checks must be verified locally if the packaging environment cannot install dependencies.
+
+## Phase 01, Step 2 — Cosmic motion
+
+Apply this changed-files patch over the working Step 1 dashboard. No new dependencies, no package.json or lockfile changes. Use `npm run dev` and `npm run check`. Expect 13 tests across two test files.
+
+- 24 deterministic decorative stars, three drifting particles, slow hero artwork drift and a subtle nebula pulse. CSS-only animations; no JavaScript frame loop or remote assets.
+- Enhanced hover effects and a short entrance transition for world previews. No actual routed page transitions yet.
+- The topbar Motion button toggles decorative animation and stores the preference in localStorage (`idleverse:preferences:motion:v1`). System reduced-motion settings always override enabled animations; unavailable storage falls back to in-memory state.
+- `VerseButton` preserves native button semantics. `VerseLoading` provides an accessible status and CSS orbit indicator for future real asynchronous activity loads; it is not displayed as an artificial delay.
+- Manual checks: toggle Motion Off and On, refresh to confirm the setting, open and close previews, filter worlds, try the Bored Button, resize the window, and verify macOS Reduce Motion disables animations even when the preference is On.
+- Packaging verification: JavaScript/JSX syntax, CSS parsing and archive integrity; runtime tests/build still require local dependencies. Existing PGDevHouse files are untouched.
+
+Next: extend the design token and reusable UI system without changing the approved dashboard aesthetic.
