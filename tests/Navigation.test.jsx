@@ -23,9 +23,9 @@ describe('IdleVerse page navigation', () => {
     expect(getRouteForLocation('/idleverse-other/arcade', '/idleverse')).toBeNull();
     expect(getRouteForLocation('/idleverse/arcade/', '/idleverse')).toBe(routeManifest.find(r => r.id === 'arcade'));
   });
-  it('opens a direct world URL without visiting the dashboard first', () => {
+  it('opens a direct world URL without visiting the dashboard first', async () => {
     render(<IdleVerseApp />, { initialEntries: ['/puzzles?mode=preview'] });
-    expect(screen.getByRole('heading', { name: 'The Puzzle Vault' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'The Puzzle Vault' })).toBeInTheDocument();
     expect(within(nav()).getByRole('link', { name: 'The Puzzle Vault' })).toHaveAttribute('aria-current', 'page');
     expect(screen.queryByRole('region', { name: 'Welcome' })).not.toBeInTheDocument();
   });

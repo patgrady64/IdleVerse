@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 02, Step 4 — Error recovery
+## Current status — Phase 02, Step 5 — Lazy loading
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -17,8 +17,9 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 02, Step 1 confirmed working by the owner (35 passing tests).
 - Phase 02, Step 2: React Router supplies actual URLs, world pages, active sidebar links, browser history, keyboard focus and a basic unknown-route fallback. Owner confirmed working and 41 passing tests.
 - Phase 02, Step 3: Universal search, keyboard shortcuts and compact sidebar. Owner confirmed the ten manual checks and 48 passing tests.
-- Phase 02, Step 4: Custom 404 and page-level error boundary supplied; local verification pending.
-- Next: Lazy loading and loading animations.
+- Phase 02, Step 4: Owner confirmed the custom 404 and recovery patch works, all 54 tests pass and all eight manual checks are complete.
+- Phase 02, Step 5: Ten independent lazy world entry points, accessible loading fallback and post-load heading focus supplied; local verification pending.
+- Next: Phase 02 navigation system checkpoint.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -218,3 +219,13 @@ Next: theme customization and settings.
 - Manual checks: visit `/unknown`, `/puzles` and `/colring`; verify suggested worlds, overview link, Find a world dialog, Back/Forward, keyboard navigation and the existing settings/theme controls. Test a narrow viewport and the Starlight theme. The crash/retry behavior is exercised by automated test fixtures rather than intentionally crashing the live dashboard.
 - Run `npm run check` (54 expected tests; six added tests in Recovery.test.jsx, including intentional render exceptions which may be logged by React during successful tests). Check the test summary and production build. The full runtime suite requires local npm dependencies. Packaging checks cover syntax and direct Node suggestion assertions, not React execution.
 - Next: Phase 02, Step 5 — Lazy loading and loading animations.
+
+
+## Phase 02, Step 5 — On-demand world loading
+
+- The route registry remains eager and lightweight for navigation/search. Ten world-specific feature entry points (`src/features/<world>/World.jsx`) are now imported through `React.lazy` with explicit dynamic import paths (`src/app/lazyWorlds.js`). Vite can split them into independent async chunks and a shared layout chunk. The dashboard and recovery views remain eager, and the world metadata is still available for navigation. Individual activities are placeholders until later phases. No new dependencies or backend changes.
+- `VersePageSuspense` wraps the lazy world content inside the existing page error boundary, keeping the sidebar, search, Help and appearance settings mounted. It displays an accessible status and themed placeholder during real loading; there are no artificial timers. Reuses the existing cosmic spinner and its reduced-motion handling. Loaded modules are reused during the browser session. Lazy world headings receive focus on mount without taking it from an open modal. A chunk failure reaches the existing recovery view. React.lazy caches a rejected loader, so retry may not resolve a failed download; refresh the page if it persists. No automatic reloads or saved-data deletion.
+- Install over verified Step 02.04: stop Vite, run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_02_Step_05_Patch.zip -d .` in the project root and restart using `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version marker 02.05. No package.json or lockfile changes.
+- Run `npm run check` (59 expected tests, including five new tests). The existing direct-world navigation test now waits for the async page. New tests check registry coverage, a controlled pending import, shell availability, navigating all worlds with a shared theme, and embedded URLs. Inspect the Vite build output for separately generated JavaScript chunks; exact names and sizes depend on the installed Vite version. To observe the fallback, open Brave DevTools > Network, select a slower throttling profile and disable cache while DevTools is open, then reload a world URL. Fast/cached loads may finish before the indicator becomes visible; this is intentional. Restore No throttling afterward. Verify navigation, search, settings, themes, back/forward, direct links and the 404 page. No production chunk-size benchmark yet.
+- Packaging verification: JavaScript/JSX syntax and CSS parsing, explicit import target checks and archive integrity. React runtime tests, actual Vite chunk output and production build require local npm dependencies. PGDevHouse remains unchanged.
+- Next: Phase 02 completion checkpoint, then Phase 03 — homepage and dashboard.

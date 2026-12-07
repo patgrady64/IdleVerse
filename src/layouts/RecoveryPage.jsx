@@ -31,7 +31,7 @@ export default function RecoveryPage({ pathname, basePath, overviewHref, onSearc
       <div className="iv-recovery-copy">
         <p className="iv-kicker"><VerseIcon name="orbit" size={16} /> {failed ? 'TEMPORARY INTERRUPTION' : 'UNKNOWN COORDINATES · 404'}</p>
         <h2 id={headingId} ref={headingRef} tabIndex={-1} data-iv-page-heading>{failed ? 'Signal interrupted' : 'Lost in space'}</h2>
-        <p>{failed ? 'This page encountered a problem. You can retry it or choose another world. Your saved appearance settings are unchanged.' : 'We couldn’t find that destination. Your next adventure is still out there.'}</p>
+        <p>{failed ? 'This page encountered a problem. You can retry it or choose another world. Your saved appearance settings are unchanged. If a world still fails to load, refresh this page and try again.' : 'We couldn’t find that destination. Your next adventure is still out there.'}</p>
         <div className="iv-recovery-actions">
           {failed && <VerseButton variant="primary" onClick={onRetry}><VerseIcon name="spark" size={17} /> Try again</VerseButton>}
           <Link className={`iv-button iv-button--${failed ? 'secondary' : 'primary'}`} to={overviewHref}><VerseIcon name="home" size={17} /> Back to overview</Link>

@@ -1,0 +1,14 @@
+/* Keep the shell stable while a world chunk loads. Uses shared theme tokens. */
+.iv-root .iv-page-loading {
+  min-height: 330px; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; text-align: center; gap: 10px;
+  border: 1px solid var(--iv-line); border-radius: var(--iv-radius-panel);
+  padding: clamp(22px, 4vw, 48px);
+  background: radial-gradient(ellipse at 50% 20%, rgba(130, 98, 217, .12), transparent 65%), var(--iv-surface);
+}
+.iv-root .iv-page-loading .iv-loading { font-size: var(--iv-type-section); color: var(--iv-text); flex-wrap: wrap; justify-content: center; }
+.iv-root .iv-page-loading .iv-loading-orbit { width: 36px; height: 36px; border-width: 2px; }
+.iv-root .iv-page-loading > p:not(.iv-kicker) { color: var(--iv-muted); margin: 0; font-size: 14px; }
+.iv-root .iv-page-loading-skeleton { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: min(100%, 390px); margin-top: 18px; }
+.iv-root .iv-page-loading-skeleton > span { min-height: 48px; border-radius: var(--iv-radius-card); border: 1px solid var(--iv-line); background: var(--iv-surface); }
+/* Existing motion.css supplies the spinner animation and reduced-motion behavior. */
