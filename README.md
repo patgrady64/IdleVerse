@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 04, Step 1 — IndexedDB schema
+## Current status — Phase 05, Step 1 — Activity discovery registry
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -29,7 +29,8 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 03, Step 5: Optional local activity statistics supplied for verification.
 - Phase 03 checkpoint: Owner reported 15/15 test files and 95/95 passing tests; all ten statistics checklist items were checked. Lint, build and CI were not separately reported.
 - Phase 04, Step 1: Versioned Dexie schema and isolated database tests supplied for local verification. Existing browser storage remains intact.
-- Next: Phase 04, Step 2 — Async storage repositories.
+- Phase 04.05: Owner reported 139/139 passing tests across 22 files. Nine of ten manual backup checks were marked complete; verification of restored sample contents remains unconfirmed. Lint, build and CI were not separately reported.
+- Phase 05.01: Starter activity catalog and optional real-activity preview added. Next: Time, energy and category filters.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -339,3 +340,13 @@ Next: theme customization and settings.
 - Install over verified 04.04: stop Vite, run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_04_Step_05_Patch.zip -d .` from the project root. No new dependencies. Restart with `npm run dev -- --host localhost --port 5180 --strictPort --force`. Dashboard version 04.05. Create disposable sample data (a favorite, a short scratchpad draft, a theme), export, reset, then restore and verify the samples return. Cancel a reset to check that it does nothing.
 - Run `npm run check` (139 expected tests across 22 files: eight backup storage and three data-management UI tests). Packaging checks include JS/JSX parsing, standalone backup validation assertions and ZIP integrity. Full React/Dexie runtime checks and Vite build need local verification.
 - Next: Phase 04 storage checkpoint, then Phase 05 Universal Bored Button.
+
+
+## Phase 05, Step 1 — Activity registry and starter preview
+
+- Phase 04 automated checkpoint: 22 test files, 139 tests passed on the owner's Mac. The first nine backup checklist items were marked complete. The final check (restored theme, favorites and scratchpad contents) has not been confirmed; verify if desired using disposable data. Lint, build and CI were not independently reported.
+- `src/data/activityCatalog.js` defines eleven available activities: the native creative scratchpad and ten external destinations. The catalog has stable IDs, owning world, derived category, suggested minimum session time, energy, tags and explicit internal/external launch targets. Metadata is validated and immutable. Existing activity session validators are unchanged. Suggested durations and energy are editorial estimates, not external site requirements.
+- `src/engines/recommendation/chooseActivity.js` supplies uniform selection with injected randomness for tests, empty-catalog handling and immediate repeat prevention. `Try an activity` is a new optional button on the overview banner, opening a preview dialog with a reroll and explicit launch link. Existing “I’m bored” random-world navigation remains intact until the full selector is ready. No feedback/history is stored yet, and rerolling does not count as activity completion. Internal launch respects the host base path. External links open only on explicit click, in a new tab with `noopener noreferrer`; no embedding, site scraping or automatic redirects. External content and availability can change. The two external roulette sites choose their own destinations; IdleVerse does not curate those downstream pages.
+- Install over 04.05: stop Vite; `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_05_Step_01_Patch.zip -d .` from the project root; restart `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 05.01. No new dependencies or package/lockfile changes. No changes to PGDevHouse, local data or schema.
+- Run `npm run check` (151 expected tests across 24 files: eight catalog/selection tests and four dialog tests). Manually open Try an activity, reroll, launch an external destination, confirm IdleVerse remains open, try the native scratchpad, close the dialog and check the original Bored Button.
+- Packaging checks: direct Node catalog assertions and ZIP integrity; React runtime, lint and production build need local verification. Next: Phase 05.02 time, energy, category and accessibility-aware filtering, followed by weighted selection and feedback.

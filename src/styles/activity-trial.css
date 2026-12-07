@@ -1,0 +1,11 @@
+.iv-root .iv-activity-trial { display: flex; width: fit-content; margin-top: 12px; align-items: center; gap: 7px; min-height: 40px; padding: 9px 13px; border: 1px solid #c4b5fd50; border-radius: 10px; color: #e5dcff; background: #211a40b0; font-size: 13px; font-weight: 650; }
+.iv-root .iv-activity-trial:hover { border-color: #c4b5fd; background: #35264d; }
+.iv-root .iv-activity-preview { display: grid; gap: 10px; border: 1px solid var(--iv-line); padding: 18px; border-radius: 14px; background: var(--iv-surface); }
+.iv-root .iv-activity-preview h3 { font-size: 24px; color: var(--iv-text); line-height: 1.2; margin: 0; }
+.iv-root .iv-activity-preview p { color: var(--iv-muted); line-height: 1.55; margin: 0; }
+.iv-root .iv-activity-preview .iv-activity-kicker { color: var(--iv-accent); display: flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+.iv-root .iv-activity-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.iv-root .iv-activity-tags span { padding: 5px 9px; border: 1px solid var(--iv-line); border-radius: 999px; color: var(--iv-accent); font-size: 12px; text-transform: capitalize; }
+.iv-root .iv-activity-external { color: var(--iv-muted); font-size: 12px; overflow-wrap: anywhere; }
+.iv-root .iv-activity-launch { text-decoration: none; cursor: pointer; }
+.iv-root .iv-activity-launch:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 3px; }
