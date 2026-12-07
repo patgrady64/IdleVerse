@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render } from './renderWithRouter.jsx';
+import { fireEvent, render as renderReact, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import IdleVerseApp from '../src/app/IdleVerseApp.jsx';
 import App from '../src/App.jsx';
@@ -16,13 +17,13 @@ describe('IdleVerse dashboard', () => {
 
     expect(screen.getByText(/Project foundation ready/)).toBeInTheDocument();
     expect(screen.getByText(/Explore\. Play\. Learn\. Create\. Relax\./)).toBeInTheDocument();
-    expect(screen.getAllByRole('button', { name: /^Preview The/ })).toHaveLength(10);
+    expect(screen.getAllByRole('link', { name: /^Enter The/ })).toHaveLength(10);
   });
 });
 
 describe('IdleVerse integration boundary', () => {
   it('uses a main landmark when mounted as the standalone application', () => {
-    render(<App />);
+    renderReact(<App />);
     expect(screen.getByRole('main', { name: /idle\s*verse/i })).toBeInTheDocument();
   });
 
@@ -49,36 +50,39 @@ describe('Dashboard design preview interactions', () => {
     render(<IdleVerseApp />);
     const filters = screen.getByRole('group', { name: 'Filter worlds' });
     fireEvent.click(within(filters).getByRole('button', { name: 'Play' }));
-    expect(screen.getAllByRole('button', { name: /^Preview The/ })).toHaveLength(2);
-    expect(screen.getByRole('button', { name: 'Preview The Arcade' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Preview The Art Studio' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /^Enter The/ })).toHaveLength(2);
+    expect(screen.getByRole('link', { name: 'Enter The Arcade' })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Enter The Art Studio' })).not.toBeInTheDocument();
     fireEvent.click(within(filters).getByRole('button', { name: 'All worlds' }));
-    expect(screen.getAllByRole('button', { name: /^Preview The/ })).toHaveLength(10);
+    expect(screen.getAllByRole('link', { name: /^Enter The/ })).toHaveLength(10);
   });
 
-  it('opens and closes a clearly labeled world preview', () => {
+  it('opens a dedicated world page and returns to overview', async () => {
     render(<IdleVerseApp />);
-    fireEvent.click(screen.getByRole('button', { name: 'Preview The Art Studio' }));
-    const detail = screen.getByRole('region', { name: 'The Art Studio' });
+    fireEvent.click(screen.getByRole('link', { name: 'Enter The Art Studio' }));
+    const detail = await screen.findByRole('region', { name: 'The Art Studio' });
     expect(within(detail).getByText(/not available yet/)).toBeInTheDocument();
-    fireEvent.click(within(detail).getByRole('button', { name: 'Close world preview' }));
+    fireEvent.click(within(detail).getByRole('link', { name: 'Back to overview' }));
+    expect(await screen.findByRole('region', { name: 'Welcome' })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'The Art Studio' })).not.toBeInTheDocument();
   });
 
-  it('previews a random world from the active filter', () => {
+  it('visits a random world from the active filter', async () => {
     render(<IdleVerseApp />);
     fireEvent.click(screen.getByRole('button', { name: 'Relax' }));
     fireEvent.click(screen.getByRole('button', { name: /I.m bored/i }));
-    expect(screen.getByRole('region', { name: 'The Sanctuary' })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Relax' })).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByRole('region', { name: 'The Sanctuary' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('link', { name: 'Back to overview' }));
+    expect(await screen.findByRole('button', { name: 'Relax' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('opens the navigation preview and returns to overview', () => {
+  it('opens a world through the sidebar and returns to overview', async () => {
     render(<IdleVerseApp />);
     const nav = screen.getByRole('navigation', { name: 'IdleVerse worlds' });
-    fireEvent.click(within(nav).getByRole('button', { name: 'The Puzzle Vault' }));
-    expect(screen.getByRole('region', { name: 'The Puzzle Vault' })).toBeInTheDocument();
-    fireEvent.click(within(nav).getByRole('button', { name: 'Overview' }));
+    fireEvent.click(within(nav).getByRole('link', { name: 'The Puzzle Vault' }));
+    expect(await screen.findByRole('region', { name: 'The Puzzle Vault' })).toBeInTheDocument();
+    fireEvent.click(within(nav).getByRole('link', { name: 'Overview' }));
+    expect(await screen.findByRole('region', { name: 'Welcome' })).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'The Puzzle Vault' })).not.toBeInTheDocument();
   });
 });

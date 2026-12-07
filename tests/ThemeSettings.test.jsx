@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render } from './renderWithRouter.jsx';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import IdleVerseApp from '../src/app/IdleVerseApp.jsx';
 import { THEME_STORAGE_KEY } from '../src/hooks/useVerseTheme.js';

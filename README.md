@@ -1,11 +1,11 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 02, Step 1 — route manifest
+## Current status — Phase 02, Step 2 — functional world navigation
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
-- The category filters, world preview, navigation preview and random-world button are functional. Activity engines, general progress persistence and real feature routes are not yet implemented.
+- Category filters, real world navigation and the random-world button are functional in the supplied source. Activity engines and general progress persistence are not yet implemented.
 - Phase 01, Step 2: The owner confirmed the new dashboard renders. Subtle motion, a persistent motion preference, reusable controls and a future loading component are now supplied.
 - Step 2a: Owner confirmed the dashboard and other motion effects look good, but stars were hard to see. Increased star visibility and clarified layer ordering. Owner confirmed the brighter stars now work.
 - Step 3: Shared design tokens, buttons and world cards supplied; local check results were not explicitly reported.
@@ -14,7 +14,9 @@ A universe of possibilities. A PGDevHouse creation.
 - Step 5: Six selectable themes, persistent appearance settings, and synchronized motion controls.
 - Phase 01 checkpoint: Owner confirmed Step 5 works, all 29 tests pass, and all nine appearance checklist items are complete. Full formal accessibility audit and CI execution were not independently verified.
 - Phase 02, Step 1: Added a route manifest for the overview and ten worlds, plus six tests. No navigation behavior or dashboard visual changes yet.
-- Next: Install and configure the standalone router, preserving the reusable host boundary.
+- Phase 02, Step 1 confirmed working by the owner (35 passing tests).
+- Phase 02, Step 2: React Router supplies actual URLs, world pages, active sidebar links, browser history, keyboard focus and a basic unknown-route fallback. Local verification pending.
+- Next: Responsive application shell and search.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -183,3 +185,14 @@ Next: theme customization and settings.
 - Extract `IdleVerse_Phase_02_Step_01_Patch.zip` into the project root. Run `npm run check` (35 expected tests across six files). Run the dev server on the verified localhost:5180 origin if needed.
 - The route registry was exercised directly with Node.js; the Vitest suite, lint and build need to run locally.
 - Next: Phase 02, Step 2 — standalone router and mount-relative navigation.
+
+
+## Phase 02, Step 2 — Functional page navigation
+
+- Adds `react-router-dom` v7 as a runtime dependency. The patch intentionally does not replace package.json or package-lock.json because they contain local testing scripts and resolved dependencies. After extraction, run `npm install react-router-dom@7` to update both; commit both files. No TypeScript is introduced.
+- Standalone `App.jsx` owns `BrowserRouter`. `IdleVerseApp` consumes the existing router and accepts `basePath` (default `/`) and `embedded` so PGDevHouse can later host the feature at `/idleverse/*` with `basePath="/idleverse"`, without creating a nested router. Route lookup and links share `routeNavigation.js` and the route manifest. Direct URLs and browser history are supported; production hosts must serve the SPA HTML for feature routes.
+- The overview retains its approved design, category filters and cosmic artwork. Sidebar and world cards are semantic links. The Bored Button navigates to a random world from the current filter. A dedicated, color-coded page now exists for each of the ten worlds; planned activities are informational, not playable yet. Back to overview, browser history, breadcrumbs, active navigation and a simple unknown-page fallback are included. Route changes focus the destination heading. Appearance settings and motion remain shared and use the same storage keys. Reset view returns to overview without deleting settings.
+- Stop Vite and extract `IdleVerse_Phase_02_Step_02_Patch.zip` in the project root: `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_02_Step_02_Patch.zip -d .`. Run `npm install react-router-dom@7`, `npm run check` (41 expected tests across seven files), and `npm run dev -- --host localhost --port 5180 --strictPort --force`. Check the version marker 02.02.
+- Manual verification: click every sidebar world, return to Overview and click a card, check URL and browser Back/Forward, reload `/puzzles`, try a category-filtered Bored Button, toggle themes and motion on a world page, reset the view from Help, resize to a narrow screen, and visit an unknown URL. Full error page and lazy loading are later steps.
+- Six new tests cover URL mapping, direct routes, history, host-prefix isolation, unknown pages and heading focus. Existing dashboard tests have been adapted to real routes; theme, overlay and motion behavior remains covered. Node route checks and syntax validation performed during packaging; registry access unavailable, so npm installation, lint, Vitest and Vite production build must be verified locally. PGDevHouse remains unchanged.
+- Next: Phase 02, Step 3 — Responsive shell and search.

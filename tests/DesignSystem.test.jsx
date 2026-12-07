@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render } from './renderWithRouter.jsx';
+import { fireEvent, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import VerseButton from '../src/components/VerseButton.jsx';
 import VerseWorldCard from '../src/components/VerseWorldCard.jsx';
@@ -34,8 +35,8 @@ describe('Shared design system', () => {
   it('renders a world card and selects the corresponding world', () => {
     const world = worlds[0];
     const select = vi.fn();
-    render(<VerseWorldCard world={world} number={1} onSelect={select} />);
-    const card = screen.getByRole('button', { name: `Preview ${world.name}` });
+    render(<VerseWorldCard world={world} number={1} to="/rabbit-hole" onSelect={select} />);
+    const card = screen.getByRole('link', { name: `Enter ${world.name}` });
     expect(card).toHaveTextContent(world.description);
     expect(card).toHaveTextContent('01 / IV');
     fireEvent.click(card);

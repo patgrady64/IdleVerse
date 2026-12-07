@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render } from './renderWithRouter.jsx';
+import { fireEvent, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import IdleVerseApp from '../src/app/IdleVerseApp.jsx';
 import VerseLoading from '../src/components/VerseLoading.jsx';
@@ -17,9 +18,10 @@ describe('Cosmic motion preference', () => {
     expect(container.querySelectorAll('.iv-star-bright')).toHaveLength(8);
   });
 
-  it('switches motion off and restores it without changing worlds', () => {
+  it('switches motion off and restores it without changing worlds', async () => {
     render(<IdleVerseApp />);
-    fireEvent.click(screen.getByRole('button', { name: 'Preview The Arcade' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Enter The Arcade' }));
+    await screen.findByRole('region', { name: 'The Arcade' });
     const button = screen.getByRole('button', { name: 'Motion: cosmic animations' });
     fireEvent.click(button);
     expect(button).toHaveAttribute('aria-pressed', 'false');

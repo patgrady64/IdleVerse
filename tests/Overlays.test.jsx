@@ -1,4 +1,5 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { render } from './renderWithRouter.jsx';
+import { fireEvent, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import IdleVerseApp from '../src/app/IdleVerseApp.jsx';
 
@@ -56,16 +57,17 @@ describe('IdleVerse shared overlays', () => {
     expect(screen.getByRole('button', { name: 'Play' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('resets the current view, preserves motion and shows a dismissible notification', () => {
+  it('resets the current view, preserves motion and shows a dismissible notification', async () => {
     render(<IdleVerseApp />);
     const motion = screen.getByRole('button', { name: 'Motion: cosmic animations' });
     const preference = motion.getAttribute('aria-pressed');
     fireEvent.click(screen.getByRole('button', { name: 'Play' }));
-    fireEvent.click(screen.getByRole('button', { name: 'Preview The Arcade' }));
+    fireEvent.click(screen.getByRole('link', { name: 'Enter The Arcade' }));
+    await screen.findByRole('region', { name: 'The Arcade' });
     const confirmation = openReset();
     fireEvent.click(within(confirmation).getByRole('button', { name: 'Reset view', exact: true }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'All worlds' })).toHaveAttribute('aria-pressed', 'true');
+    expect(await screen.findByRole('button', { name: 'All worlds' })).toHaveAttribute('aria-pressed', 'true');
     expect(screen.queryByRole('region', { name: 'The Arcade' })).not.toBeInTheDocument();
     expect(motion).toHaveAttribute('aria-pressed', preference);
     expect(screen.getByRole('status')).toHaveTextContent('View reset');

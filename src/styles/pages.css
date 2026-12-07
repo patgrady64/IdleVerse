@@ -1,0 +1,31 @@
+/* Real navigation retains the approved dashboard's dimensions and colors. */
+.iv-root :is(.iv-nav-item,.iv-world-card,.iv-world-back,.iv-route-missing a) { text-decoration:none; }
+.iv-root :is(.iv-nav-item,.iv-world-card,.iv-world-back,.iv-route-missing a):focus-visible { outline:2px solid var(--iv-focus); outline-offset:3px; }
+.iv-root .iv-world-card { cursor:pointer; }
+.iv-root [data-iv-page-heading]:focus { outline:none; }
+.iv-root .iv-world-back { display:inline-flex; align-items:center; gap:8px; color:var(--iv-accent); font-size:13px; margin-bottom:18px; padding:5px 0; }
+.iv-root .iv-world-back svg { transform:rotate(180deg); }
+.iv-root .iv-world-back:hover { text-decoration:underline; }
+.iv-root .iv-world-banner { min-height:280px; display:flex; align-items:center; position:relative; isolation:isolate; overflow:hidden; padding:clamp(24px,4vw,48px); border-radius:var(--iv-radius-panel); border:1px solid rgba(var(--iv-rgb),.38); background:radial-gradient(ellipse at 83% 45%,rgba(var(--iv-rgb),.23),transparent 62%),var(--iv-surface); }
+.iv-root .iv-world-banner-copy { position:relative; max-width:68%; }
+.iv-root .iv-world-banner .iv-kicker { color:var(--iv-world); }
+.iv-root .iv-world-banner h2 { margin:13px 0 9px; font-size:var(--iv-type-display); line-height:1.12; letter-spacing:-.045em; color:var(--iv-text); }
+.iv-root .iv-world-banner-copy > p:not(.iv-kicker) { color:var(--iv-muted); font-size:16px; max-width:520px; }
+.iv-root .iv-world-status { display:inline-flex; align-items:center; gap:7px; margin-top:23px; padding:6px 11px; border:1px solid rgba(var(--iv-rgb),.35); border-radius:999px; color:var(--iv-world); background:rgba(var(--iv-rgb),.09); font-size:12px; }
+.iv-root .iv-world-status > span { width:6px; height:6px; border-radius:50%; background:currentColor; }
+.iv-root .iv-world-banner-art { display:grid; place-items:center; position:absolute; z-index:-1; width:36%; aspect-ratio:1; max-width:300px; right:4%; color:var(--iv-world); opacity:.85; }
+.iv-root .iv-world-banner-art > svg { width:40%; height:40%; filter:drop-shadow(0 0 18px rgba(var(--iv-rgb),.5)); }
+.iv-root .iv-world-orbit { position:absolute; width:87%; height:57%; transform:rotate(-28deg); border:1px solid rgba(var(--iv-rgb),.35); border-radius:50%; box-shadow:0 0 0 18px rgba(var(--iv-rgb),.06),0 0 0 40px rgba(var(--iv-rgb),.035); }
+.iv-root .iv-world-roadmap { margin-top:32px; }
+.iv-root .iv-world-roadmap h3 { color:var(--iv-text); font-size:var(--iv-type-section); margin:5px 0 8px; letter-spacing:-.03em; }
+.iv-root .iv-world-roadmap > p:not(.iv-kicker) { color:var(--iv-muted); }
+.iv-root .iv-world-activity-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; margin:20px 0; }
+.iv-root .iv-world-activity { border:1px solid var(--iv-line); background:var(--iv-surface); border-radius:var(--iv-radius-card); padding:18px; min-width:0; }
+.iv-root .iv-world-activity-index { display:flex; align-items:center; justify-content:space-between; color:var(--iv-world); }
+.iv-root .iv-world-activity-index span { font-size:11px; letter-spacing:.1em; }
+.iv-root .iv-world-activity h4 { font-size:16px; color:var(--iv-text); margin:15px 0 4px; }
+.iv-root .iv-world-activity p,.iv-root .iv-world-disclaimer { color:var(--iv-muted); font-size:12px; }
+.iv-root .iv-route-missing { padding:32px; border:1px solid var(--iv-line); background:var(--iv-surface); border-radius:var(--iv-radius-panel); }
+.iv-root .iv-route-missing h2 { font-size:var(--iv-type-section); margin:10px 0; }
+.iv-root .iv-route-missing a { margin-top:18px; }
+@container (max-width:760px) { .iv-root .iv-world-activity-grid { grid-template-columns:1fr; } .iv-root .iv-world-banner-copy { max-width:100%; } .iv-root .iv-world-banner-art { opacity:.18; width:50%; } }
