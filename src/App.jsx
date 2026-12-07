@@ -1,6 +1,6 @@
 import IdleVerseApp from './app/IdleVerseApp.jsx';
 
-// Standalone entry boundary. PGDevHouse will mount IdleVerseApp directly later.
+// Only the standalone entry mounts the application as the page's main landmark.
 export default function App() {
-  return <IdleVerseApp />;
+  return <IdleVerseApp embedded={false} />;
 }

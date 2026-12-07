@@ -1,8 +1,12 @@
+import { useId } from 'react';
 import '../styles/idleverse.css';
 
-export default function IdleVerseApp() {
+export default function IdleVerseApp({ embedded = false } = {}) {
+  const titleId = useId();
+  const Root = embedded ? 'section' : 'main';
+
   return (
-    <main className="iv-root" aria-labelledby="iv-title">
+    <Root className="iv-root" aria-labelledby={titleId}>
       <section className="iv-welcome">
         <div className="iv-mark" aria-hidden="true">
           <svg viewBox="0 0 80 80" width="88" height="88">
@@ -14,12 +18,12 @@ export default function IdleVerseApp() {
           </svg>
         </div>
         <p className="iv-eyebrow">PGDEVHOUSE / PHASE 00</p>
-        <h1 id="iv-title">Idle<span>Verse</span></h1>
+        <h1 id={titleId}>Idle<span>Verse</span></h1>
         <p className="iv-tagline">A universe of possibilities.</p>
         <div className="iv-status"><span aria-hidden="true" /> Project foundation ready</div>
         <p className="iv-note">Explore. Play. Learn. Create. Relax.</p>
       </section>
       <footer className="iv-footer">A PGDevHouse creation · v0.0.1</footer>
-    </main>
+    </Root>
   );
 }
