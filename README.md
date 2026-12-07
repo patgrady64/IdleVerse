@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 02, Step 5 — Lazy loading
+## Current status — Phase 03, Step 1 — Dashboard quick access
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -18,8 +18,10 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 02, Step 2: React Router supplies actual URLs, world pages, active sidebar links, browser history, keyboard focus and a basic unknown-route fallback. Owner confirmed working and 41 passing tests.
 - Phase 02, Step 3: Universal search, keyboard shortcuts and compact sidebar. Owner confirmed the ten manual checks and 48 passing tests.
 - Phase 02, Step 4: Owner confirmed the custom 404 and recovery patch works, all 54 tests pass and all eight manual checks are complete.
-- Phase 02, Step 5: Ten independent lazy world entry points, accessible loading fallback and post-load heading focus supplied; local verification pending.
-- Next: Phase 02 navigation system checkpoint.
+- Phase 02, Step 5: Owner confirmed all 59 tests pass and all nine manual checks are complete.
+- Phase 02 checkpoint: Owner verified world navigation, direct links, search, error recovery, appearance and lazy loading; CI execution not independently verified.
+- Phase 03, Step 1: Dashboard quick access, favorite world buttons and real recent-world history supplied for local verification. The hero and ten activity tiles already exist; the full universal activity selector is planned for Phase 05.
+- Next: Phase 03 dashboard discovery shelves and continue/resume foundations.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -229,3 +231,14 @@ Next: theme customization and settings.
 - Run `npm run check` (59 expected tests, including five new tests). The existing direct-world navigation test now waits for the async page. New tests check registry coverage, a controlled pending import, shell availability, navigating all worlds with a shared theme, and embedded URLs. Inspect the Vite build output for separately generated JavaScript chunks; exact names and sizes depend on the installed Vite version. To observe the fallback, open Brave DevTools > Network, select a slower throttling profile and disable cache while DevTools is open, then reload a world URL. Fast/cached loads may finish before the indicator becomes visible; this is intentional. Restore No throttling afterward. Verify navigation, search, settings, themes, back/forward, direct links and the 404 page. No production chunk-size benchmark yet.
 - Packaging verification: JavaScript/JSX syntax and CSS parsing, explicit import target checks and archive integrity. React runtime tests, actual Vite chunk output and production build require local npm dependencies. PGDevHouse remains unchanged.
 - Next: Phase 02 completion checkpoint, then Phase 03 — homepage and dashboard.
+
+
+## Phase 02 checkpoint / Phase 03, Step 1 — Dashboard quick access
+
+- Phase 02 complete based on owner-reported passing tests and all nine manual navigation checks. The checkpoint does not claim independently verified CI or production performance measurements.
+- The original cosmic hero, filters, ten activity cards, search, themes, Help, error recovery and lazy pages remain intact. Added a Quick access section with favorite worlds and the six most recently visited unique world destinations, ordered newest first. Star buttons are separate accessible buttons, not nested inside the navigation links. Clicking a star never navigates. Favorite shortcuts and recent links use the existing base-path-aware route helper. Unknown routes and the overview are not recorded.
+- Local preferences are saved in browser localStorage under `idleverse:dashboard:world-activity:v1`. This stores world IDs only, not activity completion or time spent. Invalid saved data is filtered, unavailable storage falls back to the current session, and Clear history clears only recent destinations. No cross-device sync, account, server, cross-tab synchronization or actual activity resume yet. The port and hostname must stay the same to retain local data.
+- Install over verified Step 02.05: from the project root stop Vite, run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_03_Step_01_Patch.zip -d .`, then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Open http://localhost:5180/; version marker 03.01. No new packages and no package.json or lockfile replacement.
+- Run `npm run check` (66 expected tests; seven new tests covering normalization, recency, toggling, empty states, navigation, embedded URLs, persistence and history clearing). Verify favorites, refresh persistence, recent order, clear history, category filters and theme switching manually.
+- Packaging validation: direct Node assertions, JS/JSX syntax and archive integrity; local React runtime and production build still need verification. PGDevHouse remains unchanged.
+- Next: Featured discovery and continue/resume foundations. Full saved activity progress waits for implemented activity engines.

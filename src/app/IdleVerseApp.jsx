@@ -10,6 +10,8 @@ import VerseLogo from '../components/VerseLogo.jsx';
 import CosmicAtmosphere from '../components/CosmicAtmosphere.jsx';
 import VerseButton from '../components/VerseButton.jsx';
 import VerseWorldCard from '../components/VerseWorldCard.jsx';
+import VerseQuickAccess from '../components/VerseQuickAccess.jsx';
+import useWorldActivity from '../hooks/useWorldActivity.js';
 import VerseDialog from '../components/VerseDialog.jsx';
 import VerseTooltip from '../components/VerseTooltip.jsx';
 import VerseToast from '../components/VerseToast.jsx';
@@ -30,6 +32,7 @@ import '../styles/pages.css';
 import '../styles/search.css';
 import '../styles/recovery.css';
 import '../styles/loading.css';
+import '../styles/dashboard.css';
 
 export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) {
   const titleId = useId();
@@ -49,6 +52,7 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
   const navigate = useNavigate();
   const route = getRouteForLocation(pathname, basePath);
   const isOverview = route?.kind === 'overview';
+  const activity = useWorldActivity(route?.kind === 'world' ? route.id : null);
   const LazyWorld = route?.kind === 'world' ? getLazyWorld(route.id) : null;
   const overviewHref = getRouteHref('overview', basePath);
   const previousPath = useRef(pathname);
@@ -112,10 +116,10 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
             <p className="iv-nav-label">YOUR WORLDS</p>
             {worlds.map(world => <Link to={getRouteHref(world.id, basePath)} key={world.id} className="iv-nav-item" aria-current={route?.id === world.id ? 'page' : undefined} title={world.name} onClick={closeMenu}><span className={`iv-world-color iv-${world.color}`}><VerseIcon name={world.icon} size={19} /></span><span className="iv-nav-copy">{world.name}</span></Link>)}
           </nav>
-          <div className="iv-sidebar-footer"><div className="iv-footer-mark"><VerseIcon name="spark" size={17} /></div><div><strong>PGDevHouse</strong><p>Navigation preview · Phase 02</p></div></div>
+          <div className="iv-sidebar-footer"><div className="iv-footer-mark"><VerseIcon name="spark" size={17} /></div><div><strong>PGDevHouse</strong><p>Dashboard preview · Phase 03</p></div></div>
         </aside>
         <div className="iv-main">
-          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Navigation preview · 02.05</span></div></header>
+          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><span className="iv-live"><span /> Dashboard preview · 03.01</span></div></header>
           <div ref={pageRef}>
           <VerseErrorBoundary key={pathname} onRecovered={() => pageRef.current?.querySelector('[data-iv-page-heading]')?.focus()} renderFallback={retry => <RecoveryPage pathname={pathname} basePath={basePath} overviewHref={overviewHref} onSearch={() => setDialog('search')} onRetry={retry} />}>
           {isOverview ? <>
@@ -125,15 +129,16 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
             <div className="iv-hero-content"><p className="iv-kicker"><VerseIcon name="spark" size={16} /> YOUR SPACE. YOUR PACE.</p><h2 tabIndex={-1} data-iv-page-heading>Free time.<br />Infinite <span>possibilities.</span></h2><p className="iv-tagline">A universe of possibilities.</p><p className="iv-intro">Explore. Play. Learn. Create. Relax.<br />Whatever your mood, there is a world waiting for you.</p><VerseButton className="iv-primary" onClick={surprise}><VerseIcon name="shuffle" size={20} /> I’m bored <VerseIcon name="arrow" size={18} /></VerseButton><span className="iv-hero-note">Visit a random world</span></div>
             <div className="iv-coordinate" aria-hidden="true">IV / 001 <span>•</span> EXPLORE THE UNKNOWN</div>
           </section>
+          <VerseQuickAccess favorites={activity.favorites} recent={activity.recent} basePath={basePath} onClearRecent={activity.clearRecent} />
           <section className="iv-worlds" aria-label="Explore the worlds">
             <VerseSectionHeading eyebrow="FIND YOUR NEXT ADVENTURE" title="Explore your worlds" aside={`${visible.length} worlds`} />
             <div className="iv-filters" role="group" aria-label="Filter worlds">{categories.map(item => <button type="button" key={item} aria-pressed={category === item} onClick={() => setCategory(item)}>{item}</button>)}</div>
-            <div className="iv-grid">{visible.map((world, index) => <VerseWorldCard key={world.id} world={world} number={worlds.indexOf(world) + 1} orbitAngle={index * 13} to={getRouteHref(world.id, basePath)} onSelect={closeMenu} />)}</div>
+            <div className="iv-grid">{visible.map((world, index) => <div className="iv-world-card-wrap" key={world.id}><VerseWorldCard world={world} number={worlds.indexOf(world) + 1} orbitAngle={index * 13} to={getRouteHref(world.id, basePath)} onSelect={closeMenu} /><button type="button" className="iv-world-favorite" aria-label={`Favorite ${world.name}`} aria-pressed={activity.favorites.includes(world.id)} title={activity.favorites.includes(world.id) ? 'Remove from favorites' : 'Add to favorites'} onClick={() => activity.toggleFavorite(world.id)}><VerseIcon name="star" size={18} /></button></div>)}</div>
           </section>
           </> : LazyWorld ? <VersePageSuspense worldName={route.name}><LazyWorld key={route.id} world={route} overviewHref={overviewHref} /></VersePageSuspense> : <RecoveryPage pathname={pathname} basePath={basePath} overviewHref={overviewHref} onSearch={() => setDialog('search')} />}
           </VerseErrorBoundary>
           </div>
-          <footer className="iv-footer"><span>A PGDevHouse creation · IdleVerse</span><span>Phase 02 · Project foundation ready</span></footer>
+          <footer className="iv-footer"><span>A PGDevHouse creation · IdleVerse</span><span>Phase 03 · Project foundation ready</span></footer>
         </div>
       </div>
       {dialog === 'search' && <VerseSearch onClose={() => setDialog(null)} onSelect={openSearchResult} />}

@@ -1,0 +1,30 @@
+/* Dashboard additions use the same theme tokens and remain scoped to IdleVerse. */
+.iv-root .iv-quick-access { margin-top: 28px; }
+.iv-root .iv-quick-heading { display:flex; align-items:end; justify-content:space-between; gap:12px; margin-bottom:13px; }
+.iv-root .iv-quick-heading h2 { font-size:clamp(20px,2vw,26px); font-weight:720; letter-spacing:-.035em; }
+.iv-root .iv-quick-heading > p { font-size:12px; color:var(--iv-muted); }
+.iv-root .iv-quick-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:15px; }
+.iv-root .iv-quick-panel { min-width:0; background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); padding:16px; }
+.iv-root .iv-quick-panel-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-wrap:wrap; }
+.iv-root .iv-quick-panel-head h3 { margin:0; color:var(--iv-text); font-size:14px; font-weight:650; display:flex; gap:9px; align-items:center; }
+.iv-root .iv-quick-panel-head h3 svg { color:var(--iv-accent); }
+.iv-root .iv-quick-panel-head > span,.iv-root .iv-quick-empty { color:var(--iv-muted); font-size:12px; }
+.iv-root .iv-quick-empty { line-height:1.7; padding:8px 0; }
+.iv-root .iv-clear-recent { color:var(--iv-accent); background:transparent; border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); padding:5px 8px; font-size:11px; }
+.iv-root .iv-shortcut-list { display:grid; gap:6px; max-height:224px; overflow:auto; padding:3px; }
+.iv-root .iv-shortcut { display:flex; align-items:center; gap:10px; min-height:52px; padding:8px; border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); color:var(--iv-text); text-decoration:none; }
+.iv-root .iv-shortcut:hover,.iv-root .iv-clear-recent:hover { border-color:var(--iv-accent); }
+.iv-root .iv-shortcut:focus-visible { outline:2px solid var(--iv-focus); outline-offset:-2px; }
+.iv-root .iv-shortcut-icon { flex:none; display:grid; place-items:center; width:34px; height:34px; border-radius:9px; color:var(--iv-accent); background:rgba(var(--iv-rgb),.12); }
+.iv-root .iv-shortcut-copy { min-width:0; flex:1; display:grid; gap:1px; }
+.iv-root .iv-shortcut-copy strong { font-size:13px; font-weight:650; overflow-wrap:anywhere; }
+.iv-root .iv-shortcut-copy small { font-size:11px; color:var(--iv-muted); }
+.iv-root .iv-shortcut > svg { color:var(--iv-accent); flex:none; }
+.iv-root .iv-world-card-wrap { min-width:0; position:relative; display:flex; }
+.iv-root .iv-world-card-wrap > .iv-world-card { width:100%; }
+.iv-root .iv-world-card-wrap .iv-card-index { margin-right:40px; }
+.iv-root .iv-world-favorite { position:absolute; right:12px; top:10px; z-index:1; display:grid; place-items:center; width:36px; height:36px; background:var(--iv-surface); color:var(--iv-accent); border:1px solid var(--iv-line); border-radius:10px; }
+.iv-root .iv-world-favorite:hover,.iv-root .iv-world-favorite[aria-pressed=true] { border-color:var(--iv-accent); }
+.iv-root .iv-world-favorite[aria-pressed=true] svg { fill:currentColor; }
+@container (max-width:900px) { .iv-root .iv-quick-grid { grid-template-columns:minmax(0,1fr); } }
+@container (max-width:490px) { .iv-root .iv-quick-heading { align-items:start; flex-direction:column; gap:2px; } }
