@@ -1,11 +1,33 @@
 import { activityCatalog } from '../../data/activityCatalog.js';
+import { worlds } from '../../data/worlds.js';
 
-// Uniform starter selection. The next steps add eligibility filters and weighting.
-export function chooseActivity({ catalog = activityCatalog, previousId = null, random = Math.random } = {}) {
+// Recency is measured in suggestions, not elapsed time or activity completion.
+export function activityWeights(catalog, { recent = [], favoriteWorlds = [], useFavorites = true, referenceCatalog = activityCatalog } = {}) {
+  const categories = new Map([...referenceCatalog, ...catalog].map(item => [item.id, item.category]));
+  const favoriteCategories = new Set(worlds.filter(world => favoriteWorlds.includes(world.id)).map(world => world.category));
+  const recentCategories = recent.slice(0, 5).map(id => categories.get(id));
+  return catalog.map(activity => {
+    const rank = recent.indexOf(activity.id);
+    const novelty = rank === -1 ? 4 : rank < 3 ? 0.25 * (rank + 1) : Math.min(3, 1 + (rank - 3) / 4);
+    const balance = 1 / (1 + 0.25 * recentCategories.filter(category => category === activity.category).length);
+    const affinity = !useFavorites ? 1 : favoriteWorlds.includes(activity.worldId) ? 1.5 : favoriteCategories.has(activity.category) ? 1.25 : 1;
+    return novelty * balance * affinity;
+  });
+}
+
+// Random mode ignores ranking but still prevents an immediate repeat.
+export function chooseActivity({ catalog = activityCatalog, previousId = null, random = Math.random, mode = 'random', recent = [], favoriteWorlds = [], useFavorites = true, referenceCatalog = activityCatalog } = {}) {
   if (!catalog.length) return null;
   const alternatives = catalog.filter(activity => activity.id !== previousId);
   const pool = alternatives.length ? alternatives : catalog;
   const value = random();
   if (!Number.isFinite(value) || value < 0 || value >= 1) throw new RangeError('Random source must return a number in [0, 1)');
-  return pool[Math.floor(value * pool.length)];
+  if (mode !== 'smart') return pool[Math.floor(value * pool.length)];
+  const weights = activityWeights(pool, { recent, favoriteWorlds, useFavorites, referenceCatalog });
+  let remaining = value * weights.reduce((sum, weight) => sum + weight, 0);
+  for (let index = 0; index < pool.length; index++) {
+    remaining -= weights[index];
+    if (remaining < 0) return pool[index];
+  }
+  return pool.at(-1);
 }

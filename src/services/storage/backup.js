@@ -5,10 +5,11 @@ import { WORLD_ACTIVITY_KEY } from '../../data/worldActivity.js';
 import { ACTIVITY_SESSIONS_KEY } from '../../data/activitySessions.js';
 import { STATISTICS_KEY } from '../../data/activityStatistics.js';
 import { ACTIVITY_FILTERS_KEY, isActivityFilters } from '../../data/activityFilters.js';
+import { ACTIVITY_RECOMMENDATION_KEY, isActivityRecommendation } from '../../data/activityRecommendation.js';
 import { isTheme } from '../../data/themes.js';
 
 export const BACKUP_LIMIT = 20 * 1024 * 1024;
-export const LOCAL_KEYS = Object.freeze([THEME_STORAGE_KEY, MOTION_STORAGE_KEY, SIDEBAR_STORAGE_KEY, DASHBOARD_KEY, WORLD_ACTIVITY_KEY, ACTIVITY_SESSIONS_KEY, STATISTICS_KEY, ACTIVITY_FILTERS_KEY]);
+export const LOCAL_KEYS = Object.freeze([THEME_STORAGE_KEY, MOTION_STORAGE_KEY, SIDEBAR_STORAGE_KEY, DASHBOARD_KEY, WORLD_ACTIVITY_KEY, ACTIVITY_SESSIONS_KEY, STATISTICS_KEY, ACTIVITY_FILTERS_KEY, ACTIVITY_RECOMMENDATION_KEY]);
 const TABLES = Object.keys(SCHEMA_V1);
 const FORMAT = 'IdleVerse backup';
 const plain = value => value !== null && typeof value === 'object' && Object.getPrototypeOf(value) === Object.prototype;
@@ -60,6 +61,7 @@ function checkLocal(key, raw) {
   const parsed = JSON.parse(raw);
   if (!plain(parsed)) invalid('Invalid local data record.');
   if (key === ACTIVITY_FILTERS_KEY && !isActivityFilters(parsed)) invalid('Invalid activity filters.');
+  if (key === ACTIVITY_RECOMMENDATION_KEY && !isActivityRecommendation(parsed)) invalid('Invalid activity recommendation settings.');
   if (key === ACTIVITY_SESSIONS_KEY && (parsed.version !== 1 || !Array.isArray(parsed.records))) invalid('Unsupported activity session format.');
 }
 function checkRow(table, row) {

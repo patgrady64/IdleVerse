@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import VerseDialog from './VerseDialog.jsx';
 import VerseButton from './VerseButton.jsx';
@@ -6,28 +6,43 @@ import VerseIcon from './VerseIcon.jsx';
 import { activityCatalog } from '../data/activityCatalog.js';
 import { activityCategories, defaultActivityFilters, filterActivities, loadActivityFilters, normalizeActivityFilters, saveActivityFilters, timeOptions } from '../data/activityFilters.js';
 import { chooseActivity } from '../engines/recommendation/chooseActivity.js';
+import { loadActivityRecommendation, rememberRecommendation, saveActivityRecommendation } from '../data/activityRecommendation.js';
 import { getRouteHref } from '../app/routeNavigation.js';
 
-export default function VerseActivityTrial({ basePath = '/', onClose, catalog = activityCatalog, random = Math.random }) {
+export default function VerseActivityTrial({ basePath = '/', onClose, catalog = activityCatalog, random = Math.random, favoriteWorlds = [] }) {
   const [filters, setFilters] = useState(loadActivityFilters);
-  const [selected, setSelected] = useState(() => chooseActivity({ catalog: filterActivities(catalog, filters), random }));
+  const [selection, setSelection] = useState(() => {
+    const preferences = loadActivityRecommendation();
+    const selected = chooseActivity({ catalog: filterActivities(catalog, filters), previousId: preferences.recent[0], random, ...preferences, favoriteWorlds, referenceCatalog: catalog });
+    return { selected, preferences: rememberRecommendation(preferences, selected?.id) };
+  });
+  const { selected, preferences } = selection;
+  const [recommendationSaved, setRecommendationSaved] = useState(true);
+  useEffect(() => { setRecommendationSaved(saveActivityRecommendation(preferences)); }, [preferences]);
   const [saved, setSaved] = useState(true);
   const eligible = filterActivities(catalog, filters);
   const current = eligible.find(activity => activity.id === selected?.id) ?? null;
   const external = current?.launch.kind === 'external';
 
+  function pick(pool, mode = preferences.mode) {
+    const next = chooseActivity({ catalog: pool, previousId: current?.id ?? preferences.recent[0], random, ...preferences, mode, favoriteWorlds, referenceCatalog: catalog });
+    setSelection({ selected: next, preferences: rememberRecommendation(preferences, next?.id) });
+  }
+  function changeRecommendation(patch) {
+    setSelection({ selected, preferences: { ...preferences, ...patch } });
+  }
   function changeFilters(next, reroll = false) {
     const normalized = normalizeActivityFilters(next);
     const pool = filterActivities(catalog, normalized);
     setFilters(normalized);
     setSaved(saveActivityFilters(normalized));
-    setSelected(!reroll && pool.some(activity => activity.id === current?.id) ? current : chooseActivity({ catalog: pool, previousId: current?.id, random }));
+    if (reroll || !pool.some(activity => activity.id === current?.id)) pick(pool, reroll ? 'random' : preferences.mode);
   }
   function toggleCategory(category, checked) {
     changeFilters({ ...filters, categories: checked ? [...filters.categories, category] : filters.categories.filter(item => item !== category) });
   }
   const actions = <>
-    {current && <VerseButton variant="secondary" disabled={eligible.length < 2} onClick={() => setSelected(chooseActivity({ catalog: eligible, previousId: current.id, random }))}><VerseIcon name="shuffle" size={17} /> Try another</VerseButton>}
+    {current && <VerseButton variant="secondary" disabled={eligible.length < 2} onClick={() => pick(eligible)}><VerseIcon name="shuffle" size={17} /> Try another</VerseButton>}
     {current && (external ? <a className="iv-button iv-button--primary iv-activity-launch" href={current.launch.url} target="_blank" rel="noopener noreferrer">Open website <span aria-hidden="true">↗</span></a> : <Link className="iv-button iv-button--primary iv-activity-launch" to={getRouteHref(current.launch.worldId, basePath)} onClick={onClose}>Start activity <VerseIcon name="arrow" size={17} /></Link>)}
     {!current && <VerseButton variant="secondary" onClick={onClose}>Close</VerseButton>}
   </>;
@@ -39,8 +54,15 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
       </div>
       <fieldset><legend>Activity categories</legend><div className="iv-activity-categories">{activityCategories.map(category => <label key={category}><input type="checkbox" checked={filters.categories.includes(category)} onChange={event => toggleCategory(category, event.target.checked)} /> {category}</label>)}</div></fieldset>
       <label>Destination<select value={filters.destination} onChange={event => changeFilters({ ...filters, destination: event.target.value })}><option value="any">Anywhere</option><option value="internal">Inside IdleVerse</option><option value="external">External websites</option></select></label>
+      <div className="iv-activity-recommendation">
+        <label>Selection mode<select value={preferences.mode} onChange={event => changeRecommendation({ mode: event.target.value })}><option value="smart">Smart roulette</option><option value="random">Random roulette</option></select></label>
+        <label className="iv-activity-favorite-option"><input type="checkbox" checked={preferences.useFavorites} disabled={preferences.mode === 'random'} onChange={event => changeRecommendation({ useFavorites: event.target.checked })} /> Prioritize favorite worlds and categories</label>
+        <p className="iv-activity-external">{preferences.mode === 'smart' ? 'Smart mode favors less recently suggested activities and balances categories.' : 'Random mode gives every matching alternative an equal chance.'} Changes apply to the next selection. Both modes avoid immediate repeats when possible.</p>
+        <p className="iv-activity-external">The last 50 suggestions are saved locally for Smart mode, not counted as completed activities.</p>
+        {!recommendationSaved && <p role="alert" className="iv-activity-external">Recommendation preferences could not be saved.</p>}
+      </div>
       <div className="iv-activity-filter-actions"><VerseButton variant="ghost" onClick={() => changeFilters(defaultActivityFilters)}>Reset filters</VerseButton><VerseButton variant="secondary" onClick={() => changeFilters(defaultActivityFilters, true)}><VerseIcon name="shuffle" size={15} /> Surprise me</VerseButton></div>
-      <p className="iv-activity-external">Time and energy are suggested minimums. Surprise me clears filters and selects any available activity.</p>
+      <p className="iv-activity-external">Time and energy are suggested minimums. Surprise me clears filters and makes one random selection without changing your selection mode.</p>
       {!saved && <p className="iv-activity-external" role="alert">Filters could not be saved. They will apply while this dialog is open.</p>}
     </div>
     <p className="iv-activity-match" aria-live="polite">{eligible.length} of {catalog.length} matching {catalog.length === 1 ? 'activity' : 'activities'}</p>

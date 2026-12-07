@@ -9,6 +9,8 @@ import { WORLD_ACTIVITY_KEY as WORLDS } from '../src/data/worldActivity.js';
 
 import { ACTIVITY_FILTERS_KEY, defaultActivityFilters } from '../src/data/activityFilters.js';
 
+import { ACTIVITY_RECOMMENDATION_KEY } from '../src/data/activityRecommendation.js';
+
 async function fixture(run) {
   const database = createIdleVerseDatabase({ indexedDB: new IDBFactory(), IDBKeyRange });
   const values = new Map([[THEME, 'ocean'], ['pgdevhouse:example', 'keep']]);
@@ -89,6 +91,19 @@ describe('IdleVerse backup and reset', () => {
     const invalid = JSON.parse(text);
     invalid.local[ACTIVITY_FILTERS_KEY] = '{}';
     expect(() => parseBackup(JSON.stringify(invalid))).toThrow('Invalid activity filters');
+  }));
+  it('exports, resets and restores recommendation settings and rejects invalid history', async () => fixture(async ({ service, storage }) => {
+    const raw = JSON.stringify({ mode: 'random', useFavorites: false, recent: ['useless-web'] });
+    storage.setItem(ACTIVITY_RECOMMENDATION_KEY, raw);
+    const text = await service.exportBackup();
+    expect(parseBackup(text).local[ACTIVITY_RECOMMENDATION_KEY]).toBe(raw);
+    await service.reset();
+    expect(storage.getItem(ACTIVITY_RECOMMENDATION_KEY)).toBeNull();
+    await service.restore(text);
+    expect(storage.getItem(ACTIVITY_RECOMMENDATION_KEY)).toBe(raw);
+    const invalid = JSON.parse(text);
+    invalid.local[ACTIVITY_RECOMMENDATION_KEY] = JSON.stringify({ mode: 'smart', useFavorites: true, recent: [5] });
+    expect(() => parseBackup(JSON.stringify(invalid))).toThrow('Invalid activity recommendation');
   }));
   it('reports actual record counts and waits for pending writes', async () => fixture(async ({ database, repo, storage }) => {
     let flushed = false;

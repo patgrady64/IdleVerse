@@ -8,8 +8,13 @@ import { render as renderApp } from './renderWithRouter.jsx';
 
 import { ACTIVITY_FILTERS_KEY } from '../src/data/activityFilters.js';
 
-beforeEach(() => localStorage.removeItem(ACTIVITY_FILTERS_KEY));
-afterEach(() => localStorage.removeItem(ACTIVITY_FILTERS_KEY));
+import { ACTIVITY_RECOMMENDATION_KEY, loadActivityRecommendation } from '../src/data/activityRecommendation.js';
+function clearDiscoveryStorage() {
+  localStorage.removeItem(ACTIVITY_FILTERS_KEY);
+  localStorage.removeItem(ACTIVITY_RECOMMENDATION_KEY);
+}
+beforeEach(clearDiscoveryStorage);
+afterEach(clearDiscoveryStorage);
 
 const [native, website] = activityCatalog;
 function renderTrial(props = {}) {
@@ -89,5 +94,31 @@ describe('Activity preview filters', () => {
     expect(screen.getByRole('button', { name: 'Try another' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
     expect(screen.getByText('11 of 11 matching activities')).toBeInTheDocument();
+  });
+});
+
+
+describe('Activity recommendation preferences', () => {
+  it('remembers mode and suggestions across reopening, avoiding the last suggestion', () => {
+    const props = { catalog: [native, website], onClose: vi.fn(), random: () => 0 };
+    const result = render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
+    expect(screen.getByLabelText('Selection mode')).toHaveValue('smart');
+    expect(screen.getByRole('heading', { name: native.title })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Selection mode'), { target: { value: 'random' } });
+    expect(screen.getByLabelText('Prioritize favorite worlds and categories')).toBeDisabled();
+    result.unmount();
+    render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
+    expect(screen.getByLabelText('Selection mode')).toHaveValue('random');
+    expect(screen.getByRole('heading', { name: website.title })).toBeInTheDocument();
+    expect(loadActivityRecommendation().recent.slice(0,2)).toEqual([website.id,native.id]);
+  });
+  it('saves the favorite preference and preserves mode during Surprise me', () => {
+    renderTrial();
+    fireEvent.click(screen.getByLabelText('Prioritize favorite worlds and categories'));
+    expect(loadActivityRecommendation().useFavorites).toBe(false);
+    fireEvent.click(screen.getByRole('button', { name: 'Surprise me' }));
+    expect(screen.getByLabelText('Selection mode')).toHaveValue('smart');
+    expect(loadActivityRecommendation().useFavorites).toBe(false);
+    expect(loadActivityRecommendation().recent).toHaveLength(2);
   });
 });

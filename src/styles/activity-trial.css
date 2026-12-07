@@ -26,3 +26,9 @@
 .iv-root .iv-activity-filters select:focus-visible, .iv-root .iv-activity-categories input:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 3px; }
 .iv-root .iv-activity-match { color: var(--iv-accent); font-size: 12px; font-weight: 650; margin: 0; }
 @media (max-width: 380px) { .iv-root .iv-activity-filter-grid { grid-template-columns: 1fr; } }
+.iv-root .iv-activity-recommendation { display: grid; gap: 9px; border-top: 1px solid var(--iv-line); padding-top: 12px; }
+.iv-root .iv-activity-recommendation .iv-activity-favorite-option { display: flex; align-items: center; gap: 8px; font-weight: 500; }
+.iv-root .iv-activity-favorite-option input { accent-color: var(--iv-accent); flex: none; width: 16px; height: 16px; }
+.iv-root .iv-activity-favorite-option input:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 3px; }
+.iv-root .iv-activity-favorite-option:has(input:disabled) { opacity: .65; }
+.iv-root .iv-activity-recommendation p { margin: 0; }

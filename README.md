@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 05, Step 2 — Activity discovery filters
+## Current status — Phase 05, Step 3 — Smart activity roulette
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -31,7 +31,8 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 04, Step 1: Versioned Dexie schema and isolated database tests supplied for local verification. Existing browser storage remains intact.
 - Phase 04.05: Owner reported 139/139 passing tests across 22 files. Nine of ten manual backup checks were marked complete; verification of restored sample contents remains unconfirmed. Lint, build and CI were not separately reported.
 - Phase 05.01a: Owner confirmed all 151 tests pass after the dashboard smoke-test correction.
-- Phase 05.02: Persistent time, energy, multi-category and destination filters added to Try an activity. Next: weighted activity selection.
+- Phase 05.02: Owner confirmed tests pass and all eleven manual checks were marked complete (163 expected tests across 25 files).
+- Phase 05.03: Smart and Random roulette, bounded recommendation history and optional favorite-world weighting supplied for verification.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -369,3 +370,12 @@ Next: theme customization and settings.
 - Filter preferences are stored in `idleverse:activity-filters:v1` in localStorage, validated on load, and included in the existing backup/export/restore/reset allowlist. Older backups remain accepted and restoring one without the key resets these preferences. This key is not mirrored into IndexedDB yet. If saving fails, a message explains that filters apply only while the dialog is open. No data migration or schema version change, no external calls, and no new dependencies. The eleven existing activity destinations are unchanged.
 - Install over verified 05.01a: from the project root, `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_05_Step_02_Patch.zip -d .`; restart `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 05.02. Check time and energy limits, internal-only selection, empty categories, reset and surprise mode, and preference persistence after refresh. Run `npm run check` (163 expected tests across 25 files: eight new filter logic tests, three added dialog tests and one backup test).
 - Packaging verification: 14 direct Node assertions passed; 93 JS/JSX files parsed without syntax errors. Full Vitest/React/Dexie runtime, lint and production build require local verification. Next: Phase 05.03 weighted activity selection and recency-based ranking. No PGDevHouse modifications.
+
+
+## Phase 05, Step 3 — Weighted activity selection
+
+- Smart roulette is the default in Try an activity. Only eligible activities enter the selection pool. Each unseen activity has a base weight of 4; the three most recent ranks have weights of 0.25, 0.5 and 0.75; older ranks gradually recover up to 3. Category balance divides weight by 1 + 0.25 times the number of matching categories in the last five suggestions. With favorite weighting enabled, a favorite world multiplies weight by 1.5, a related category by 1.25, otherwise 1. All eligible alternatives remain possible; this is weighted randomness, not deterministic sorting. Recency refers to suggestion order, not elapsed wall-clock time.
+- Random roulette ignores the weights and gives eligible alternatives equal probability. Both modes exclude the last suggestion if another eligible item exists, even across reopening. A sole eligible activity remains available. Mode and favorite preference changes apply to the next selection; Surprise me clears filters and selects uniformly once without changing the saved mode. Changing filters retains a still-eligible preview.
+- `idleverse:activity-recommendation:v1` stores mode, favorite preference and up to 50 most recent suggestion IDs locally. Adjacent duplicate IDs are not added. This is suggestion history, not external browsing or completion history. Random mode also retains suggestions so Smart mode can use them later. No tracking is sent to a server. Backup/export/restore/reset allowlist and validation include this key. Older backups without it are accepted. Simultaneous tabs can overwrite one another's history; no cross-tab sync or IndexedDB mirror yet. Feedback and dedicated history controls are planned for 05.05.
+- Install over 05.02: `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_05_Step_03_Patch.zip -d .` from the project root. Restart `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 05.03. No dependency changes. Test Smart/Random modes, favorite toggle, filter restrictions, Surprise me and persistence. The original random-world button stays intact.
+- Run `npm run check` (174 expected tests across 26 files: eight new recommendation unit tests, two added dialog tests and one added backup test). Direct Node algorithm and persistence assertions passed; eight changed JS/JSX files parsed. Full React/Dexie runtime tests, lint and production build still require verification on the owner's Mac. Next: 05.04 activity launch and roulette interface. No PGDevHouse modifications.
