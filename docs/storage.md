@@ -68,3 +68,16 @@ const result = await storage.xpLedger.award({
 - Favorite additions use an atomic transaction and the existing unique compound index; the same kind/target returns the existing favorite. XP awards use an atomic check-and-add transaction; identical event ID, activity and XP return `{ record, created: false }`, while conflicting ID reuse rejects. A fresh award returns `{ record, created: true }`. XP and session completion are not yet committed together; the future progression engine needs an explicit cross-store transaction or retry protocol.
 - Methods propagate validation, quota, unavailable-storage and cloning failures; callers must await writes and handle rejection before presenting success. No silent localStorage fallback is provided yet. When using these methods inside an outer transaction, await the outer transaction before reporting durable success. Browser-local storage can still be cleared or evicted; it is not a backup.
 - Run `npm run check`; ten new tests in `tests/StorageRepositories.test.js` use the same isolated fake IndexedDB approach as the schema suite.
+
+## Phase 04.03 — Application preference bridge
+
+`preferences.js` is the shared synchronous read/write API for the appearance and layout hooks. It validates only four allowlisted keys:
+
+| Legacy localStorage / IndexedDB settings key | Local format | IndexedDB value |
+| --- | --- | --- |
+| `idleverse:preferences:theme:v1` | theme ID | theme ID string |
+| `idleverse:preferences:motion:v1` | `on` / `off` | boolean |
+| `idleverse:dashboard:layout:v1` | normalized JSON | normalized layout object |
+| `idleverse:preferences:sidebar:v1` | `collapsed` / `expanded` | boolean |
+
+The local copy remains authoritative in this transitional release. `preferenceStore.read(key)` is synchronous and normalizes missing/malformed data. `write(key, value)` returns `{ value, durable, mirrored }`; `durable` means the synchronous local write succeeded, and `mirrored` is a promise resolving to a boolean for the independent IndexedDB write. UI changes apply immediately. IndexedDB is opened lazily only for explicit preference changes after a successful local write. No default is written on mount, no existing record is read from IndexedDB, and no local key is removed. Queues serialize writes per key within the shared adapter; they do not coordinate separate tabs. Abrupt tab termination may interrupt a pending mirror. Do not treat this mirror as a complete backup or migration. A failed local write stays session-only until recovery is implemented. `createPreferenceStore({ getStorage, getSettings })` accepts isolated storage providers for testing. Favorites, activity data, drafts and statistics are not migrated here.

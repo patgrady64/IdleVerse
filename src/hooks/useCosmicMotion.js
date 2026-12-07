@@ -1,24 +1,9 @@
-import { useEffect, useState } from 'react';
+import { MOTION_STORAGE_KEY } from '../services/storage/preferences.js';
+import useStoredPreference from './useStoredPreference.js';
 
-export const MOTION_STORAGE_KEY = 'idleverse:preferences:motion:v1';
-
-function readMotionPreference() {
-  try {
-    return window.localStorage.getItem(MOTION_STORAGE_KEY) !== 'off';
-  } catch {
-    return true;
-  }
-}
-
-// The CSS reduced-motion media query always takes precedence over this preference.
+export { MOTION_STORAGE_KEY };
+// The CSS reduced-motion media query always takes precedence.
 export default function useCosmicMotion() {
-  const [enabled, setEnabled] = useState(readMotionPreference);
-  useEffect(() => {
-    try {
-      window.localStorage.setItem(MOTION_STORAGE_KEY, enabled ? 'on' : 'off');
-    } catch {
-      // Storage may be disabled. The current session remains functional.
-    }
-  }, [enabled]);
-  return [enabled, setEnabled];
+  const { value, update } = useStoredPreference(MOTION_STORAGE_KEY);
+  return [value, update];
 }
