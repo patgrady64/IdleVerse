@@ -1,0 +1,35 @@
+/* Scoped dashboard customization; does not alter activity pages or host layout. */
+.iv-root .iv-dashboard-tools { margin-top: 14px; }
+.iv-root .iv-dashboard-tools-bar { display:flex; justify-content:flex-end; }
+.iv-root .iv-dashboard-tools-bar .iv-button { font-size:12px; }
+.iv-root .iv-pinned-worlds { margin-top:16px; }
+.iv-root .iv-pinned-worlds h2 { font-size:15px; margin-bottom:10px; }
+.iv-root .iv-pinned-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:8px; }
+.iv-root .iv-pinned-link { display:flex; align-items:center; gap:8px; min-height:48px; padding:10px; border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); background:var(--iv-surface); color:var(--iv-text); text-decoration:none; font-size:13px; }
+.iv-root .iv-pinned-link span { flex:1; min-width:0; overflow-wrap:anywhere; }
+.iv-root .iv-pinned-link svg { flex:none; color:var(--iv-world); }
+.iv-root .iv-pinned-link:hover { border-color:var(--iv-world); }
+.iv-root .iv-layout-fieldset { min-width:0; margin:0; padding:12px; border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); }
+.iv-root .iv-layout-fieldset legend { padding:0 5px; font-weight:650; font-size:13px; color:var(--iv-text); }
+.iv-root .iv-layout-fieldset p { color:var(--iv-muted); font-size:12px; margin:0 0 10px; line-height:1.5; }
+.iv-root .iv-layout-density-options { display:flex; gap:8px; flex-wrap:wrap; }
+.iv-root .iv-layout-density-options button[aria-pressed=true] { border-color:var(--iv-accent); color:var(--iv-accent); background:var(--iv-surface); }
+.iv-root .iv-layout-order { list-style:none; margin:0; padding:0; display:grid; gap:6px; }
+.iv-root .iv-layout-order li { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 8px; border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); }
+.iv-root .iv-layout-section-label,.iv-root .iv-layout-pin-options label { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--iv-text); }
+.iv-root .iv-layout-section-label span { display:grid; gap:2px; }
+.iv-root .iv-layout-section-label small { font-size:10px; color:var(--iv-muted); }
+.iv-root .iv-layout-fieldset input { flex:none; width:16px; height:16px; accent-color:var(--iv-accent); }
+.iv-root .iv-layout-move { display:flex; gap:4px; flex:none; }
+.iv-root .iv-layout-move .iv-button { padding:4px 8px; min-width:30px; min-height:30px; }
+.iv-root .iv-layout-pin-options { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.iv-root .iv-layout-pin-options label { min-height:30px; }
+.iv-root .iv-dashboard-sections[data-iv-density=compact] > section { margin-top:18px; }
+.iv-root .iv-dashboard-sections[data-iv-density=compact] .iv-grid { gap:9px; }
+.iv-root .iv-dashboard-sections[data-iv-density=compact] .iv-world-card { min-height:150px; padding:12px; }
+.iv-root .iv-dashboard-sections[data-iv-density=compact] .iv-card-top { margin-bottom:8px; }
+.iv-root .iv-dashboard-sections[data-iv-density=compact] .iv-card-icon { width:40px; height:40px; }
+.iv-root .iv-dashboard-sections[data-iv-density=compact] .iv-card-desc { margin-top:5px; margin-bottom:8px; }
+.iv-root .iv-dashboard-sections[data-iv-density=compact] .iv-quick-panel { padding:11px; }
+.iv-root .iv-dashboard-sections[data-iv-density=compact] .iv-shortcut { min-height:44px; padding:5px; }
+@media(max-width:420px) { .iv-root .iv-layout-pin-options { grid-template-columns:1fr; } }
