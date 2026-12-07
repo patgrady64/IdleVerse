@@ -1,0 +1,6 @@
+IV-24-01 | Define case format
+IV-24-02 | Build evidence board
+IV-24-03 | Build investigation flow
+IV-24-04 | Write starter cases
+IV-24-05 | Validate case logic
+IV-24-CP | Phase 24 completion checkpoint

@@ -1,0 +1,6 @@
+IV-06-01 | Define website catalog schema
+IV-06-02 | Create starter catalog
+IV-06-03 | Build searchable directory
+IV-06-04 | Validate URL safety
+IV-06-05 | Create catalog QA workflow
+IV-06-CP | Phase 06 completion checkpoint

@@ -1,0 +1,6 @@
+IV-28-01 | Design auth boundary
+IV-28-02 | Define cloud schema and RLS
+IV-28-03 | Implement sync queue
+IV-28-04 | Implement account data controls
+IV-28-05 | Test two-user isolation
+IV-28-CP | Phase 28 completion checkpoint

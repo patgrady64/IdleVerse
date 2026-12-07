@@ -1,0 +1,6 @@
+IV-15-01 | Define trusted SVG format
+IV-15-02 | Implement tap-to-fill
+IV-15-03 | Build editing tools
+IV-15-04 | Implement local artwork saves
+IV-15-05 | Implement export
+IV-15-CP | Phase 15 completion checkpoint

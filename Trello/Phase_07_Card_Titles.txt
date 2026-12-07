@@ -1,0 +1,6 @@
+IV-07-01 | Implement global visit history
+IV-07-02 | Implement scoring
+IV-07-03 | Add recency toggle
+IV-07-04 | Handle tiny pools
+IV-07-05 | Test reproducible draws
+IV-07-CP | Phase 07 completion checkpoint

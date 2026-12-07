@@ -1,0 +1,27 @@
+/* All feature styles stay under .iv-root to avoid host-site collisions. */
+.iv-root {
+  --iv-bg: #090d1b;
+  --iv-accent: #a78bfa;
+  color: #f8fafc;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+  box-sizing: border-box;
+  background: radial-gradient(ellipse at 50% 32%, #241840 0%, var(--iv-bg) 58%);
+}
+.iv-root *, .iv-root *::before, .iv-root *::after { box-sizing: border-box; }
+.iv-root .iv-welcome { text-align: center; max-width: 640px; width: 100%; margin: auto; }
+.iv-root .iv-mark { color: var(--iv-accent); margin: 0 auto 22px; width: 112px; height: 112px; display: grid; place-items: center; border: 1px solid #a78bfa44; border-radius: 30px; background: #a78bfa0d; box-shadow: 0 0 56px #8b5cf633; }
+.iv-root .iv-eyebrow { font-size: 11px; letter-spacing: .2em; color: #a5b4cf; font-weight: 650; margin: 0 0 12px; }
+.iv-root h1 { font-size: clamp(56px, 12vw, 100px); letter-spacing: -.07em; line-height: 1.02; font-weight: 750; margin: 0; }
+.iv-root h1 span { color: var(--iv-accent); }
+.iv-root .iv-tagline { font-size: clamp(17px, 3vw, 23px); margin: 16px 0 28px; color: #d6d6eb; }
+.iv-root .iv-status { display: inline-flex; align-items: center; gap: 9px; border: 1px solid #34d39940; background: #34d3990b; border-radius: 999px; padding: 10px 15px; font-size: 13px; color: #a7f3d0; }
+.iv-root .iv-status span { background: #34d399; border-radius: 50%; width: 8px; height: 8px; }
+.iv-root .iv-note { color: #a5b4cf; font-size: 14px; margin: 24px 0 0; }
+.iv-root .iv-footer { color: #a5b4cf; font-size: 12px; margin: 32px 0 0; text-align: center; }

@@ -1,0 +1,6 @@
+IV-30-01 | Add manifest and icons
+IV-30-02 | Implement service worker
+IV-30-03 | Build offline status
+IV-30-04 | Implement update flow
+IV-30-05 | Test install and cache scope
+IV-30-CP | Phase 30 completion checkpoint

@@ -1,0 +1,6 @@
+IV-34-01 | Prepare hosting configuration
+IV-34-02 | Deploy staging
+IV-34-03 | Publish release
+IV-34-04 | Establish maintenance process
+IV-34-05 | Validate production
+IV-34-CP | Phase 34 completion checkpoint

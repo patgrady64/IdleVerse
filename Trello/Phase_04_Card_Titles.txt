@@ -1,0 +1,6 @@
+IV-04-01 | Define versioned Dexie schema
+IV-04-02 | Build repositories
+IV-04-03 | Persist settings
+IV-04-04 | Add migration and fallback
+IV-04-05 | Implement backup and reset
+IV-04-CP | Phase 04 completion checkpoint

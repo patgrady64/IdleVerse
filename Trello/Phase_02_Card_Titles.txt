@@ -1,0 +1,6 @@
+IV-02-01 | Create route manifest
+IV-02-02 | Build standalone router
+IV-02-03 | Implement responsive shell
+IV-02-04 | Add error boundaries
+IV-02-05 | Lazy-load feature modules
+IV-02-CP | Phase 02 completion checkpoint

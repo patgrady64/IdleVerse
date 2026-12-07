@@ -1,0 +1,6 @@
+IV-00-01 | Initialize Vite React JS scaffold
+IV-00-02 | Create independent repository
+IV-00-03 | Establish test harness
+IV-00-04 | Define integration boundary
+IV-00-05 | Set up development checks
+IV-00-CP | Phase 00 completion checkpoint

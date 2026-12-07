@@ -1,0 +1,6 @@
+IV-05-01 | Create activity registry
+IV-05-02 | Build filters
+IV-05-03 | Implement selector
+IV-05-04 | Build preview and launch flow
+IV-05-05 | Record feedback
+IV-05-CP | Phase 05 completion checkpoint

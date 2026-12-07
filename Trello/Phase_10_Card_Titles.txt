@@ -1,0 +1,6 @@
+IV-10-01 | Define game adapter
+IV-10-02 | Build shared game shell
+IV-10-03 | Implement input adapter
+IV-10-04 | Build score storage
+IV-10-05 | Test lifecycle
+IV-10-CP | Phase 10 completion checkpoint

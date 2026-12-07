@@ -1,0 +1,806 @@
+﻿List,Card title,Description,Label,Status
+Phase 00 — Project initialization and Git,IV-00-01 | Initialize Vite React JS scaffold,"Objective: Create standalone npm project, ESLint scripts and lockfile.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: None.",Implementation,To do
+Phase 00 — Project initialization and Git,IV-00-02 | Create independent repository,"Objective: Add README, ignore rules, initial commit and branch strategy; never copy host .env.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-00-01.",Implementation,To do
+Phase 00 — Project initialization and Git,IV-00-03 | Establish test harness,"Objective: Configure Vitest and React Testing Library with a smoke test.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-00-02.",Implementation,To do
+Phase 00 — Project initialization and Git,IV-00-04 | Define integration boundary,"Objective: Separate standalone root from reusable IdleVerseApp and document host contract.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-00-03.",Implementation,To do
+Phase 00 — Project initialization and Git,IV-00-05 | Set up development checks,"Objective: Run lint, tests and production build in CI.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-00-04.",Implementation,To do
+Phase 00 — Project initialization and Git,IV-00-CP | Phase 00 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate initialize vite react js scaffold; create independent repository; establish test harness; define integration boundary; set up development checks. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 01 — Branding and design system,IV-01-01 | Define visual tokens,"Objective: Create scoped CSS variables for cosmic palette, type, spacing and focus states.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 00 checkpoint.",Implementation,To do
+Phase 01 — Branding and design system,IV-01-02 | Build reusable controls,"Objective: Implement buttons, cards, dialogs and tabs with keyboard support.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-01-01.",Implementation,To do
+Phase 01 — Branding and design system,IV-01-03 | Design responsive layouts,"Objective: Sketch desktop sidebar and mobile navigation.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-01-02.",Implementation,To do
+Phase 01 — Branding and design system,IV-01-04 | Create original identity assets,"Objective: Build SVG logo and icons; record asset license.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-01-03.",Implementation,To do
+Phase 01 — Branding and design system,IV-01-05 | Add theme support,"Objective: Implement dark, light and reduced-motion preferences.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-01-04.",Implementation,To do
+Phase 01 — Branding and design system,IV-01-CP | Phase 01 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define visual tokens; build reusable controls; design responsive layouts; create original identity assets; add theme support. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 02 — Application shell and navigation,IV-02-01 | Create route manifest,"Objective: Define relative routes and feature metadata for all ten sections.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 01 checkpoint.",Implementation,To do
+Phase 02 — Application shell and navigation,IV-02-02 | Build standalone router,"Objective: Mount feature tree under root without embedding a second router.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-02-01.",Implementation,To do
+Phase 02 — Application shell and navigation,IV-02-03 | Implement responsive shell,"Objective: Create sidebar, mobile navigation, breadcrumbs and search entry.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-02-02.",Implementation,To do
+Phase 02 — Application shell and navigation,IV-02-04 | Add error boundaries,"Objective: Provide fallback, recovery and route-not-found views.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-02-03.",Implementation,To do
+Phase 02 — Application shell and navigation,IV-02-05 | Lazy-load feature modules,"Objective: Split code by activity and provide loading states.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-02-04.",Implementation,To do
+Phase 02 — Application shell and navigation,IV-02-CP | Phase 02 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate create route manifest; build standalone router; implement responsive shell; add error boundaries; lazy-load feature modules. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 03 — Homepage and dashboard,IV-03-01 | Build home hero,"Objective: Add prominent universal Bored Button and six activity modes.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 02 checkpoint.",Implementation,To do
+Phase 03 — Homepage and dashboard,IV-03-02 | Build activity tiles,"Objective: Display all ten sections with descriptions and accessible icons.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-03-01.",Implementation,To do
+Phase 03 — Homepage and dashboard,IV-03-03 | Add continue playing,"Objective: Read recent saved activity and route to resume.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-03-02.",Implementation,To do
+Phase 03 — Homepage and dashboard,IV-03-04 | Add discovery shelves,"Objective: Display curated featured games, sites and puzzles.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-03-03.",Implementation,To do
+Phase 03 — Homepage and dashboard,IV-03-05 | Build empty states,"Objective: Support first-time visitors without fabricated progress.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-03-04.",Implementation,To do
+Phase 03 — Homepage and dashboard,IV-03-CP | Phase 03 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate build home hero; build activity tiles; add continue playing; add discovery shelves; build empty states. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 04 — Local storage and settings,IV-04-01 | Define versioned Dexie schema,"Objective: Create settings, activities, favorites, sessions, saves, art and XP ledger tables.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 03 checkpoint.",Implementation,To do
+Phase 04 — Local storage and settings,IV-04-02 | Build repositories,"Objective: Hide IndexedDB behind async service interfaces.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-04-01.",Implementation,To do
+Phase 04 — Local storage and settings,IV-04-03 | Persist settings,"Objective: Store preferences, filters and theme without account.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-04-02.",Implementation,To do
+Phase 04 — Local storage and settings,IV-04-04 | Add migration and fallback,"Objective: Test upgrade, unavailable storage and quota errors.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-04-03.",Implementation,To do
+Phase 04 — Local storage and settings,IV-04-05 | Implement backup and reset,"Objective: Export/import validated versioned JSON; confirm destructive resets.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-04-04.",Implementation,To do
+Phase 04 — Local storage and settings,IV-04-CP | Phase 04 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define versioned dexie schema; build repositories; persist settings; add migration and fallback; implement backup and reset. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 05 — Universal Bored Button,IV-05-01 | Create activity registry,"Objective: Normalize native and external activities with tags, duration and launch target.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 04 checkpoint.",Implementation,To do
+Phase 05 — Universal Bored Button,IV-05-02 | Build filters,"Objective: Support time, energy, category and accessible modes.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-05-01.",Implementation,To do
+Phase 05 — Universal Bored Button,IV-05-03 | Implement selector,"Objective: Filter eligibility, then weighted sample; allow uniform random and skip.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-05-02.",Implementation,To do
+Phase 05 — Universal Bored Button,IV-05-04 | Build preview and launch flow,"Objective: Offer immediate launch or preview, with explicit external navigation.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-05-03.",Implementation,To do
+Phase 05 — Universal Bored Button,IV-05-05 | Record feedback,"Objective: Track selections, skips and completion distinctly; avoid repeat results where possible.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-05-04.",Implementation,To do
+Phase 05 — Universal Bored Button,IV-05-CP | Phase 05 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate create activity registry; build filters; implement selector; build preview and launch flow; record feedback. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 06 — Website directory,IV-06-01 | Define website catalog schema,"Objective: Include canonical URL, source, tags, rating, license/embedding status and reviewed date.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 05 checkpoint.",Implementation,To do
+Phase 06 — Website directory,IV-06-02 | Create starter catalog,"Objective: Manually review at least 50 diverse websites and label any ads or restrictions.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-06-01.",Implementation,To do
+Phase 06 — Website directory,IV-06-03 | Build searchable directory,"Objective: Add categories, tag filters, sort and result cards.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-06-02.",Implementation,To do
+Phase 06 — Website directory,IV-06-04 | Validate URL safety,"Objective: Allow HTTP(S) only, canonicalize carefully and reject executable schemes.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-06-03.",Implementation,To do
+Phase 06 — Website directory,IV-06-05 | Create catalog QA workflow,"Objective: Deduplicate records and document manual review and dead-link handling.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-06-04.",Implementation,To do
+Phase 06 — Website directory,IV-06-CP | Phase 06 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define website catalog schema; create starter catalog; build searchable directory; validate url safety; create catalog qa workflow. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 07 — Website roulette and recommendations,IV-07-01 | Implement global visit history,"Objective: Use canonical website IDs shared across categories and modes.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 06 checkpoint.",Implementation,To do
+Phase 07 — Website roulette and recommendations,IV-07-02 | Implement scoring,"Objective: Combine interest, recency and novelty with tunable weights.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-07-01.",Implementation,To do
+Phase 07 — Website roulette and recommendations,IV-07-03 | Add recency toggle,"Objective: Make off mode uniform over eligible items and retain optional no-repeat behavior.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-07-02.",Implementation,To do
+Phase 07 — Website roulette and recommendations,IV-07-04 | Handle tiny pools,"Objective: Return helpful empty state and handle one-item pools without loops.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-07-03.",Implementation,To do
+Phase 07 — Website roulette and recommendations,IV-07-05 | Test reproducible draws,"Objective: Inject RNG and clock; test eligibility, recency and history behavior.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-07-04.",Implementation,To do
+Phase 07 — Website roulette and recommendations,IV-07-CP | Phase 07 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate implement global visit history; implement scoring; add recency toggle; handle tiny pools; test reproducible draws. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+"Phase 08 — Favorites, collections and history",IV-08-01 | Implement favorites,"Objective: Toggle a canonical activity favorite across all surfaces.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 07 checkpoint.",Implementation,To do
+"Phase 08 — Favorites, collections and history",IV-08-02 | Create custom collections,"Objective: Add rename, reorder and remove without deleting catalog items.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-08-01.",Implementation,To do
+"Phase 08 — Favorites, collections and history",IV-08-03 | Build history views,"Objective: Show opened items with date and filters; allow clear history.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-08-02.",Implementation,To do
+"Phase 08 — Favorites, collections and history",IV-08-04 | Add export and import,"Objective: Validate collection references and merge duplicates.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-08-03.",Implementation,To do
+"Phase 08 — Favorites, collections and history",IV-08-05 | Add feedback and blocked items,"Objective: Support hide, dislike and unhide with immediate selector updates.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-08-04.",Implementation,To do
+"Phase 08 — Favorites, collections and history",IV-08-CP | Phase 08 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate implement favorites; create custom collections; build history views; add export and import; add feedback and blocked items. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 09 — External game directory,IV-09-01 | Define external game records,"Objective: Track provider, URL, genre, input type and embed permission.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 08 checkpoint.",Implementation,To do
+Phase 09 — External game directory,IV-09-02 | Curate initial games,"Objective: Review 25 playable browser-game destinations and identify provider restrictions.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-09-01.",Implementation,To do
+Phase 09 — External game directory,IV-09-03 | Build game discovery UI,"Objective: Provide filters, favorites and random game launch.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-09-02.",Implementation,To do
+Phase 09 — External game directory,IV-09-04 | Implement safe embed wrapper,"Objective: Only use explicitly authorized origins and minimum permissions; fallback to new tab.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-09-03.",Implementation,To do
+Phase 09 — External game directory,IV-09-05 | Handle external limitations,"Objective: Show clear attribution, failure states and no fabricated gameplay time.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-09-04.",Implementation,To do
+Phase 09 — External game directory,IV-09-CP | Phase 09 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define external game records; curate initial games; build game discovery ui; implement safe embed wrapper; handle external limitations. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 10 — Native arcade engine,IV-10-01 | Define game adapter,"Objective: Specify start, pause, resume, reset, save, score and dispose methods.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 09 checkpoint.",Implementation,To do
+Phase 10 — Native arcade engine,IV-10-02 | Build shared game shell,"Objective: Add controls, instructions, accessibility and exit confirmation.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-10-01.",Implementation,To do
+Phase 10 — Native arcade engine,IV-10-03 | Implement input adapter,"Objective: Normalize keyboard, pointer and touch controls.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-10-02.",Implementation,To do
+Phase 10 — Native arcade engine,IV-10-04 | Build score storage,"Objective: Version per-game records and separate local from verified scores.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-10-03.",Implementation,To do
+Phase 10 — Native arcade engine,IV-10-05 | Test lifecycle,"Objective: Ensure timers, audio and canvas loops stop when leaving.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-10-04.",Implementation,To do
+Phase 10 — Native arcade engine,IV-10-CP | Phase 10 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define game adapter; build shared game shell; implement input adapter; build score storage; test lifecycle. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 11 — Classic arcade games,IV-11-01 | Build 2048-style tile game,"Objective: Implement seeded spawning, legal merges, undo policy and save.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 10 checkpoint.",Implementation,To do
+Phase 11 — Classic arcade games,IV-11-02 | Build Minesweeper,"Objective: Generate safe first moves, flags, reveal and difficulty presets.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-11-01.",Implementation,To do
+Phase 11 — Classic arcade games,IV-11-03 | Build memory match,"Objective: Generate pairs, keyboard controls and accessible feedback.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-11-02.",Implementation,To do
+Phase 11 — Classic arcade games,IV-11-04 | Build Snake and Brick Breaker,"Objective: Use fixed-step or delta-time loops, mobile controls and pause.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-11-03.",Implementation,To do
+Phase 11 — Classic arcade games,IV-11-05 | Build arcade QA suite,"Objective: Test win/loss, reset, score and resume for each game.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-11-04.",Implementation,To do
+Phase 11 — Classic arcade games,IV-11-CP | Phase 11 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate build 2048-style tile game; build minesweeper; build memory match; build snake and brick breaker; build arcade qa suite. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 12 — Jigsaw puzzle engine,IV-12-01 | Create licensed image catalog,"Objective: Track rights, attribution, dimensions and thumbnails.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 11 checkpoint.",Implementation,To do
+Phase 12 — Jigsaw puzzle engine,IV-12-02 | Generate puzzle geometry,"Objective: Use matching seeded edges or an initial grid-cut mode; persist piece IDs.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-12-01.",Implementation,To do
+Phase 12 — Jigsaw puzzle engine,IV-12-03 | Build drag and snap,"Objective: Implement pointer input, tolerance, grouping, zoom and keyboard alternative.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-12-02.",Implementation,To do
+Phase 12 — Jigsaw puzzle engine,IV-12-04 | Implement difficulty and saves,"Objective: Store seed, positions, groups and elapsed active time.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-12-03.",Implementation,To do
+Phase 12 — Jigsaw puzzle engine,IV-12-05 | Add custom photo puzzles,"Objective: Keep uploaded images local by default; constrain dimensions and export behavior.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-12-04.",Implementation,To do
+Phase 12 — Jigsaw puzzle engine,IV-12-CP | Phase 12 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate create licensed image catalog; generate puzzle geometry; build drag and snap; implement difficulty and saves; add custom photo puzzles. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 13 — Sudoku engine,IV-13-01 | Build solver,"Objective: Implement deterministic backtracking and solution counting capped at two.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 12 checkpoint.",Implementation,To do
+Phase 13 — Sudoku engine,IV-13-02 | Build generator,"Objective: Remove clues while enforcing uniqueness; estimate difficulty separately.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-13-01.",Implementation,To do
+Phase 13 — Sudoku engine,IV-13-03 | Build board UI,"Objective: Support notes, keyboard, touch, hints, undo and errors policy.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-13-02.",Implementation,To do
+Phase 13 — Sudoku engine,IV-13-04 | Move generation off main thread,"Objective: Use worker with cancellation, bounded retries and fallback boards.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-13-03.",Implementation,To do
+Phase 13 — Sudoku engine,IV-13-05 | Add correctness tests,"Objective: Verify legal solutions, uniqueness, persistence and difficulty labels.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-13-04.",Implementation,To do
+Phase 13 — Sudoku engine,IV-13-CP | Phase 13 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate build solver; build generator; build board ui; move generation off main thread; add correctness tests. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 14 — Additional logic and word puzzles,IV-14-01 | Build maze generator,"Objective: Generate connected grids and validate a solution path.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 13 checkpoint.",Implementation,To do
+Phase 14 — Additional logic and word puzzles,IV-14-02 | Build sliding puzzle,"Objective: Shuffle using legal moves or parity check; support keyboard and touch.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-14-01.",Implementation,To do
+Phase 14 — Additional logic and word puzzles,IV-14-03 | Build nonograms,"Objective: Use curated unique boards or solver-verified generation and row clues.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-14-02.",Implementation,To do
+Phase 14 — Additional logic and word puzzles,IV-14-04 | Build word search and cryptograms,"Objective: Validate placements, dictionaries and cipher solvability.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-14-03.",Implementation,To do
+Phase 14 — Additional logic and word puzzles,IV-14-05 | Build common puzzle shell,"Objective: Unify hints, saves, difficulty, reset and completion events.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-14-04.",Implementation,To do
+Phase 14 — Additional logic and word puzzles,IV-14-CP | Phase 14 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate build maze generator; build sliding puzzle; build nonograms; build word search and cryptograms; build common puzzle shell. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 15 — Coloring engine,IV-15-01 | Define trusted SVG format,"Objective: Require stable region IDs, closed shapes and safe path data.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 14 checkpoint.",Implementation,To do
+Phase 15 — Coloring engine,IV-15-02 | Implement tap-to-fill,"Objective: Apply palette colors by region and support keyboard selection.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-15-01.",Implementation,To do
+Phase 15 — Coloring engine,IV-15-03 | Build editing tools,"Objective: Add undo/redo, eyedropper, custom palettes, zoom and pan.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-15-02.",Implementation,To do
+Phase 15 — Coloring engine,IV-15-04 | Implement local artwork saves,"Objective: Persist region fills and template version; handle migrations.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-15-03.",Implementation,To do
+Phase 15 — Coloring engine,IV-15-05 | Implement export,"Objective: Render trusted SVG to PNG and test transparent/background options.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-15-04.",Implementation,To do
+Phase 15 — Coloring engine,IV-15-CP | Phase 15 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define trusted svg format; implement tap-to-fill; build editing tools; implement local artwork saves; implement export. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 16 — Coloring gallery and procedural mandalas,IV-16-01 | Create art catalog,"Objective: Include original or licensed pages and thumbnails with attribution.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 15 checkpoint.",Implementation,To do
+Phase 16 — Coloring gallery and procedural mandalas,IV-16-02 | Implement seeded mandalas,"Objective: Generate nonoverlapping or explicitly layered regions with stable IDs.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-16-01.",Implementation,To do
+Phase 16 — Coloring gallery and procedural mandalas,IV-16-03 | Build gallery filters,"Objective: Browse difficulty, theme, in-progress and completed artwork.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-16-02.",Implementation,To do
+Phase 16 — Coloring gallery and procedural mandalas,IV-16-04 | Add color-by-number,"Objective: Map target colors to regions and offer optional hints.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-16-03.",Implementation,To do
+Phase 16 — Coloring gallery and procedural mandalas,IV-16-05 | Test artwork integrity,"Objective: Validate SVG geometry, save/resume and deterministic generation.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-16-04.",Implementation,To do
+Phase 16 — Coloring gallery and procedural mandalas,IV-16-CP | Phase 16 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate create art catalog; implement seeded mandalas; build gallery filters; add color-by-number; test artwork integrity. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 17 — Drawing and pixel art studio,IV-17-01 | Build free drawing canvas,"Objective: Handle pressure when available, brush, eraser and pointer capture.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 16 checkpoint.",Implementation,To do
+Phase 17 — Drawing and pixel art studio,IV-17-02 | Build pixel grid editor,"Objective: Implement grid size, palette, fill, symmetry and keyboard input.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-17-01.",Implementation,To do
+Phase 17 — Drawing and pixel art studio,IV-17-03 | Add history and layers,"Objective: Bound memory use, support undo/redo and basic layer operations.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-17-02.",Implementation,To do
+Phase 17 — Drawing and pixel art studio,IV-17-04 | Add export and save,"Objective: Persist image or stroke data and export PNG locally.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-17-03.",Implementation,To do
+Phase 17 — Drawing and pixel art studio,IV-17-05 | Test touch and performance,"Objective: Check zoom, mobile scrolling, resize and large canvas bounds.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-17-04.",Implementation,To do
+Phase 17 — Drawing and pixel art studio,IV-17-CP | Phase 17 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate build free drawing canvas; build pixel grid editor; add history and layers; add export and save; test touch and performance. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 18 — Quest generation engine,IV-18-01 | Define quest schema,"Objective: Specify duration, energy, prerequisites, completion type and rewards.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 17 checkpoint.",Implementation,To do
+Phase 18 — Quest generation engine,IV-18-02 | Create initial quest library,"Objective: Author 100 templates across interests with usable offline alternatives.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-18-01.",Implementation,To do
+Phase 18 — Quest generation engine,IV-18-03 | Implement quest selector,"Objective: Use registry, filters, preferences and resource availability.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-18-02.",Implementation,To do
+Phase 18 — Quest generation engine,IV-18-04 | Build quest session flow,"Objective: Start, pause, skip, finish and record self-report vs verified outcomes.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-18-03.",Implementation,To do
+Phase 18 — Quest generation engine,IV-18-05 | Add template validation,"Objective: Reject invalid IDs, unmet prerequisites and broken activity references.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-18-04.",Implementation,To do
+Phase 18 — Quest generation engine,IV-18-CP | Phase 18 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define quest schema; create initial quest library; implement quest selector; build quest session flow; add template validation. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 19 — RPG progression and character classes,IV-19-01 | Define XP curve,"Objective: Choose bounded rewards and transparent level thresholds.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 18 checkpoint.",Implementation,To do
+Phase 19 — RPG progression and character classes,IV-19-02 | Implement event ledger,"Objective: Award XP once per eligible completion with idempotent event IDs.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-19-01.",Implementation,To do
+Phase 19 — RPG progression and character classes,IV-19-03 | Build class rules,"Objective: Derive optional titles from activity history; label stats as game mechanics.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-19-02.",Implementation,To do
+Phase 19 — RPG progression and character classes,IV-19-04 | Build profile and inventory,"Objective: Show levels, gold, earned cosmetics and spending rules.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-19-03.",Implementation,To do
+Phase 19 — RPG progression and character classes,IV-19-05 | Add progression controls,"Objective: Allow opt-out, reset and disable streaks without affecting activity access.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-19-04.",Implementation,To do
+Phase 19 — RPG progression and character classes,IV-19-CP | Phase 19 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define xp curve; implement event ledger; build class rules; build profile and inventory; add progression controls. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 20 — Skill trees and achievements,IV-20-01 | Define graph schema,"Objective: Model nodes, prerequisites and unlock conditions; reject cycles.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 19 checkpoint.",Implementation,To do
+Phase 20 — Skill trees and achievements,IV-20-02 | Build interactive tree,"Objective: Support zoom, keyboard navigation and list alternative.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-20-01.",Implementation,To do
+Phase 20 — Skill trees and achievements,IV-20-03 | Create achievement rules,"Objective: Evaluate events deterministically and avoid duplicate awards.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-20-02.",Implementation,To do
+Phase 20 — Skill trees and achievements,IV-20-04 | Add reward notifications,"Objective: Make celebrations optional and reduced-motion friendly.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-20-03.",Implementation,To do
+Phase 20 — Skill trees and achievements,IV-20-05 | Test progression graph,"Objective: Verify unlocks, imports and reset consistency.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-20-04.",Implementation,To do
+Phase 20 — Skill trees and achievements,IV-20-CP | Phase 20 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define graph schema; build interactive tree; create achievement rules; add reward notifications; test progression graph. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 21 — Campaigns and advanced quests,IV-21-01 | Define campaign manifests,"Objective: Describe ordered and branching steps with completion criteria.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 20 checkpoint.",Implementation,To do
+Phase 21 — Campaigns and advanced quests,IV-21-02 | Build campaign player,"Objective: Track progress, save checkpoints and optional replay.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-21-01.",Implementation,To do
+Phase 21 — Campaigns and advanced quests,IV-21-03 | Create starter campaigns,"Objective: Author digital investigator, science explorer and creative writer paths.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-21-02.",Implementation,To do
+Phase 21 — Campaigns and advanced quests,IV-21-04 | Build boss challenges,"Objective: Combine multiple validated tasks with optional hints and no forced timer.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-21-03.",Implementation,To do
+Phase 21 — Campaigns and advanced quests,IV-21-05 | Test state transitions,"Objective: Verify prerequisites, resume, abandon and replay rewards.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-21-04.",Implementation,To do
+Phase 21 — Campaigns and advanced quests,IV-21-CP | Phase 21 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define campaign manifests; build campaign player; create starter campaigns; build boss challenges; test state transitions. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 22 — Discovery and educational content,IV-22-01 | Define discovery records,"Objective: Store summaries, source URLs, topics and reviewed date.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 21 checkpoint.",Implementation,To do
+Phase 22 — Discovery and educational content,IV-22-02 | Build Observatory,"Objective: Browse, search, bookmark and randomly discover topics.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-22-01.",Implementation,To do
+Phase 22 — Discovery and educational content,IV-22-03 | Create initial learning content,"Objective: Author sourced summaries and link to interactive resources.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-22-02.",Implementation,To do
+Phase 22 — Discovery and educational content,IV-22-04 | Add quizzes,"Objective: Validate answers, explain mistakes and distinguish factual from speculative content.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-22-03.",Implementation,To do
+Phase 22 — Discovery and educational content,IV-22-05 | Add editorial review,"Objective: Record source rights, accuracy checks and broken-link reports.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-22-04.",Implementation,To do
+Phase 22 — Discovery and educational content,IV-22-CP | Phase 22 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define discovery records; build observatory; create initial learning content; add quizzes; add editorial review. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 23 — Programming and cybersecurity challenges,IV-23-01 | Create challenge schema,"Objective: Use fixtures, expected answers, hints and difficulty.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 22 checkpoint.",Implementation,To do
+Phase 23 — Programming and cybersecurity challenges,IV-23-02 | Build code puzzles,"Objective: Use safe text-based tracing and test-answer exercises; no arbitrary execution in main origin.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-23-01.",Implementation,To do
+Phase 23 — Programming and cybersecurity challenges,IV-23-03 | Build cipher lab,"Objective: Implement educational substitution and encoding puzzles with verified answers.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-23-02.",Implementation,To do
+Phase 23 — Programming and cybersecurity challenges,IV-23-04 | Build forensic exercises,"Objective: Use synthetic logs, metadata and evidence; no real personal data.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-23-03.",Implementation,To do
+Phase 23 — Programming and cybersecurity challenges,IV-23-05 | Design optional code sandbox,"Objective: Isolate execution with strict limits and no secrets; defer if unsafe.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-23-04.",Implementation,To do
+Phase 23 — Programming and cybersecurity challenges,IV-23-CP | Phase 23 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate create challenge schema; build code puzzles; build cipher lab; build forensic exercises; design optional code sandbox. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 24 — Interactive mystery engine,IV-24-01 | Define case format,"Objective: Model suspects, evidence, timeline, dialogue and solution facts.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 23 checkpoint.",Implementation,To do
+Phase 24 — Interactive mystery engine,IV-24-02 | Build evidence board,"Objective: Allow notes, inventory and evidence linking with accessible list view.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-24-01.",Implementation,To do
+Phase 24 — Interactive mystery engine,IV-24-03 | Build investigation flow,"Objective: Unlock clues consistently and allow revisiting interviews.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-24-02.",Implementation,To do
+Phase 24 — Interactive mystery engine,IV-24-04 | Write starter cases,"Objective: Create original fictional cases with coherent evidence and clear resolutions.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-24-03.",Implementation,To do
+Phase 24 — Interactive mystery engine,IV-24-05 | Validate case logic,"Objective: Ensure every solution is supported and no required evidence is unreachable.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-24-04.",Implementation,To do
+Phase 24 — Interactive mystery engine,IV-24-CP | Phase 24 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define case format; build evidence board; build investigation flow; write starter cases; validate case logic. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 25 — Creative writing workshop,IV-25-01 | Build prompt generator,"Objective: Combine genre, character, setting and constraints from templates.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 24 checkpoint.",Implementation,To do
+Phase 25 — Creative writing workshop,IV-25-02 | Build writing editor,"Objective: Autosave drafts locally, support word count and export plain text.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-25-01.",Implementation,To do
+Phase 25 — Creative writing workshop,IV-25-03 | Build story tools,"Objective: Add character, setting and worldbuilding generators.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-25-02.",Implementation,To do
+Phase 25 — Creative writing workshop,IV-25-04 | Add creative challenges,"Objective: Offer optional timed prompts and quest completion.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-25-03.",Implementation,To do
+Phase 25 — Creative writing workshop,IV-25-05 | Test privacy and persistence,"Objective: Keep drafts local unless explicit export or opt-in sync.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-25-04.",Implementation,To do
+Phase 25 — Creative writing workshop,IV-25-CP | Phase 25 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate build prompt generator; build writing editor; build story tools; add creative challenges; test privacy and persistence. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 26 — Relaxation and ambient experiences,IV-26-01 | Build ambient mixer,"Objective: Use licensed or original audio with independent volume controls.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 25 checkpoint.",Implementation,To do
+Phase 26 — Relaxation and ambient experiences,IV-26-02 | Add calming activities,"Objective: Create simple sand, pattern or visual loops with pause controls.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-26-01.",Implementation,To do
+Phase 26 — Relaxation and ambient experiences,IV-26-03 | Build sanctuary directory,"Objective: Curate external scenery and nature resources with source labels.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-26-02.",Implementation,To do
+Phase 26 — Relaxation and ambient experiences,IV-26-04 | Add accessible controls,"Objective: Respect autoplay rules, reduced motion and audio mute preferences.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-26-03.",Implementation,To do
+Phase 26 — Relaxation and ambient experiences,IV-26-05 | Test lifecycle and battery use,"Objective: Stop audio/animations on exit or visibility changes as appropriate.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-26-04.",Implementation,To do
+Phase 26 — Relaxation and ambient experiences,IV-26-CP | Phase 26 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate build ambient mixer; add calming activities; build sanctuary directory; add accessible controls; test lifecycle and battery use. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 27 — Statistics and personalization,IV-27-01 | Define activity events,"Objective: Record internal active duration separately from external launches.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 26 checkpoint.",Implementation,To do
+Phase 27 — Statistics and personalization,IV-27-02 | Build dashboard charts,"Objective: Show activity mix, recent sessions and trends with accessible summaries.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-27-01.",Implementation,To do
+Phase 27 — Statistics and personalization,IV-27-03 | Improve preferences,"Objective: Tune weights from explicit feedback and expose reset controls.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-27-02.",Implementation,To do
+Phase 27 — Statistics and personalization,IV-27-04 | Implement privacy controls,"Objective: Allow history deletion and export; avoid third-party telemetry by default.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-27-03.",Implementation,To do
+Phase 27 — Statistics and personalization,IV-27-05 | Test aggregation,"Objective: Handle timezone, duplicate events and zero-data cases.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-27-04.",Implementation,To do
+Phase 27 — Statistics and personalization,IV-27-CP | Phase 27 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate define activity events; build dashboard charts; improve preferences; implement privacy controls; test aggregation. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 28 — Optional accounts and cloud sync,IV-28-01 | Design auth boundary,"Objective: Use optional Supabase Auth and local-only guest mode.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 27 checkpoint.",Implementation,To do
+Phase 28 — Optional accounts and cloud sync,IV-28-02 | Define cloud schema and RLS,"Objective: Restrict rows to owners and validate storage policies.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-28-01.",Implementation,To do
+Phase 28 — Optional accounts and cloud sync,IV-28-03 | Implement sync queue,"Objective: Track local revisions, retries and conflict resolution with visible errors.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-28-02.",Implementation,To do
+Phase 28 — Optional accounts and cloud sync,IV-28-04 | Implement account data controls,"Objective: Support export, deletion, sign-out and local data retention choice.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-28-03.",Implementation,To do
+Phase 28 — Optional accounts and cloud sync,IV-28-05 | Test two-user isolation,"Objective: Verify cross-account reads/writes fail and offline progress survives.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-28-04.",Implementation,To do
+Phase 28 — Optional accounts and cloud sync,IV-28-CP | Phase 28 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate design auth boundary; define cloud schema and rls; implement sync queue; implement account data controls; test two-user isolation. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 29 — Content management and administration,IV-29-01 | Build catalog editor,"Objective: Create validated draft/edit/publish workflow for content records.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 28 checkpoint.",Implementation,To do
+Phase 29 — Content management and administration,IV-29-02 | Add import pipeline,"Objective: Validate JSON packs, schema versions, size and URL restrictions.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-29-01.",Implementation,To do
+Phase 29 — Content management and administration,IV-29-03 | Create link-review tooling,"Objective: Check links manually or via allowlisted server checks with SSRF defenses.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-29-02.",Implementation,To do
+Phase 29 — Content management and administration,IV-29-04 | Implement admin authorization,"Objective: Enforce roles server-side and log changes without exposing secrets.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-29-03.",Implementation,To do
+Phase 29 — Content management and administration,IV-29-05 | Build content rollback,"Objective: Keep versions and test restoration of previous catalog releases.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-29-04.",Implementation,To do
+Phase 29 — Content management and administration,IV-29-CP | Phase 29 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate build catalog editor; add import pipeline; create link-review tooling; implement admin authorization; build content rollback. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 30 — PWA and offline functionality,IV-30-01 | Add manifest and icons,"Objective: Configure standalone install metadata and relative asset paths.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 29 checkpoint.",Implementation,To do
+Phase 30 — PWA and offline functionality,IV-30-02 | Implement service worker,"Objective: Cache app shell and selected local content; exclude sensitive responses.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-30-01.",Implementation,To do
+Phase 30 — PWA and offline functionality,IV-30-03 | Build offline status,"Objective: Make external destinations unavailable gracefully and show saved content.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-30-02.",Implementation,To do
+Phase 30 — PWA and offline functionality,IV-30-04 | Implement update flow,"Objective: Notify before reload and preserve active activity state.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-30-03.",Implementation,To do
+Phase 30 — PWA and offline functionality,IV-30-05 | Test install and cache scope,"Objective: Verify standalone and future /idleverse scope, deep links and offline reload.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-30-04.",Implementation,To do
+Phase 30 — PWA and offline functionality,IV-30-CP | Phase 30 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate add manifest and icons; implement service worker; build offline status; implement update flow; test install and cache scope. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 31 — Mobile responsiveness and accessibility,IV-31-01 | Audit breakpoints,"Objective: Test small phones, tablets and desktop landscape/portrait.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 30 checkpoint.",Implementation,To do
+Phase 31 — Mobile responsiveness and accessibility,IV-31-02 | Audit keyboard and focus,"Objective: Ensure navigation, games and dialogs provide accessible alternatives.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-31-01.",Implementation,To do
+Phase 31 — Mobile responsiveness and accessibility,IV-31-03 | Audit visual accessibility,"Objective: Check contrast, text scaling, non-color cues and reduced motion.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-31-02.",Implementation,To do
+Phase 31 — Mobile responsiveness and accessibility,IV-31-04 | Improve touch ergonomics,"Objective: Tune targets, gesture conflicts, zoom and drag behavior.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-31-03.",Implementation,To do
+Phase 31 — Mobile responsiveness and accessibility,IV-31-05 | Run accessibility checks,"Objective: Combine automated axe scans with keyboard and screen-reader checks.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-31-04.",Implementation,To do
+Phase 31 — Mobile responsiveness and accessibility,IV-31-CP | Phase 31 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate audit breakpoints; audit keyboard and focus; audit visual accessibility; improve touch ergonomics; run accessibility checks. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 32 — Performance and security testing,IV-32-01 | Profile bundles and runtime,"Objective: Lazy-load expensive games and set measurable performance budgets.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 31 checkpoint.",Implementation,To do
+Phase 32 — Performance and security testing,IV-32-02 | Test storage and workers,"Objective: Stress large artwork, cancellation, quota and migration paths.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-32-01.",Implementation,To do
+Phase 32 — Performance and security testing,IV-32-03 | Audit security,"Objective: Check URL handling, SVG sanitization, CSP, dependencies and external embeds.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-32-02.",Implementation,To do
+Phase 32 — Performance and security testing,IV-32-04 | Run end-to-end tests,"Objective: Cover Bored Button, puzzles, art, saves, guest and optional accounts.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-32-03.",Implementation,To do
+Phase 32 — Performance and security testing,IV-32-05 | Prepare release candidate,"Objective: Fix critical bugs and document known limitations and rollback criteria.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-32-04.",Implementation,To do
+Phase 32 — Performance and security testing,IV-32-CP | Phase 32 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate profile bundles and runtime; test storage and workers; audit security; run end-to-end tests; prepare release candidate. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 33 — PGDevHouse integration,IV-33-01 | Create integration branch,"Objective: Back up host; compare dependency versions and existing routes.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 32 checkpoint.",Implementation,To do
+Phase 33 — PGDevHouse integration,IV-33-02 | Mount feature routes,"Objective: Add /idleverse/* under existing createBrowserRouter; avoid nested router provider.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-33-01.",Implementation,To do
+Phase 33 — PGDevHouse integration,IV-33-03 | Scope styles and assets,"Objective: Use IdleVerse root namespace, imported URLs and prefixed storage; prevent host CSS bleed.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-33-02.",Implementation,To do
+Phase 33 — PGDevHouse integration,IV-33-04 | Integrate navigation and auth optionally,"Objective: Add portfolio entry; preserve admin and independent guest behavior.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-33-03.",Implementation,To do
+Phase 33 — PGDevHouse integration,IV-33-05 | Run host regression tests,"Objective: Verify /, /admin, deep links, assets, storage migration and service worker scope.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-33-04.",Implementation,To do
+Phase 33 — PGDevHouse integration,IV-33-CP | Phase 33 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate create integration branch; mount feature routes; scope styles and assets; integrate navigation and auth optionally; run host regression tests. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do
+Phase 34 — Production deployment,IV-34-01 | Prepare hosting configuration,"Objective: Configure SPA fallback, HTTPS, cache headers and environment variables.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: Phase 33 checkpoint.",Implementation,To do
+Phase 34 — Production deployment,IV-34-02 | Deploy staging,"Objective: Run production build and smoke tests using target path.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-34-01.",Implementation,To do
+Phase 34 — Production deployment,IV-34-03 | Publish release,"Objective: Deploy verified build with version tag, release notes and rollback artifact.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-34-02.",Implementation,To do
+Phase 34 — Production deployment,IV-34-04 | Establish maintenance process,"Objective: Review links, rights, dependency advisories and backup/restore regularly.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-34-03.",Implementation,To do
+Phase 34 — Production deployment,IV-34-05 | Validate production,"Objective: Confirm core flows, mobile, offline and host routes; record acceptance results.
+Implementation: Follow the design document and keep all application code JavaScript/JSX. Add or update tests and documentation relevant to this task.
+Acceptance: Demonstrate the described behavior, including relevant error/empty states; lint and applicable tests pass.
+Dependency: IV-34-04.",Implementation,To do
+Phase 34 — Production deployment,IV-34-CP | Phase 34 completion checkpoint,"Objective: Validate the phase as a working increment.
+Acceptance: Demonstrate prepare hosting configuration; deploy staging; publish release; establish maintenance process; validate production. Verify relevant automated tests, lint, build, and manual smoke checks. Record defects and known limitations; fix blockers before advancing. Commit the tested changes and tag or record the commit.
+Dependency: All five cards in this phase.",Checkpoint,To do

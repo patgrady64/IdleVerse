@@ -1,0 +1,6 @@
+IV-12-01 | Create licensed image catalog
+IV-12-02 | Generate puzzle geometry
+IV-12-03 | Build drag and snap
+IV-12-04 | Implement difficulty and saves
+IV-12-05 | Add custom photo puzzles
+IV-12-CP | Phase 12 completion checkpoint

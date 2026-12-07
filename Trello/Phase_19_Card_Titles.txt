@@ -1,0 +1,6 @@
+IV-19-01 | Define XP curve
+IV-19-02 | Implement event ledger
+IV-19-03 | Build class rules
+IV-19-04 | Build profile and inventory
+IV-19-05 | Add progression controls
+IV-19-CP | Phase 19 completion checkpoint

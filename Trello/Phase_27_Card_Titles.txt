@@ -1,0 +1,6 @@
+IV-27-01 | Define activity events
+IV-27-02 | Build dashboard charts
+IV-27-03 | Improve preferences
+IV-27-04 | Implement privacy controls
+IV-27-05 | Test aggregation
+IV-27-CP | Phase 27 completion checkpoint

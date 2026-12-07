@@ -1,0 +1,6 @@
+IV-16-01 | Create art catalog
+IV-16-02 | Implement seeded mandalas
+IV-16-03 | Build gallery filters
+IV-16-04 | Add color-by-number
+IV-16-05 | Test artwork integrity
+IV-16-CP | Phase 16 completion checkpoint
