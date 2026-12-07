@@ -22,3 +22,7 @@ The initial npm install creates package-lock.json; keep it in version control. N
 
 ## Future integration
 The reusable entry is `src/app/IdleVerseApp.jsx`. Only `src/main.jsx` creates a React root and imports the standalone body style. See `docs/integration.md`. Keep this project separate from the existing PGDevHouse repository until integration phase 33.
+
+### Phase 00 — Git Configuration
+- Added .gitignore.
+- Excluded dependencies, build output, caches, and local configuration from version control.
