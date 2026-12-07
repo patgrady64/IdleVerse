@@ -1,7 +1,7 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 03, Step 5 — Activity statistics
+## Current status — Phase 04, Step 1 — IndexedDB schema
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -27,7 +27,9 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 03, Step 3: Continue shelf, versioned activity-session storage and working creative scratchpad supplied for verification.
 - Phase 03, Steps 3–4: Owner confirmed save/resume and dashboard customization work, with passing tests. All ten customization checklist items were checked.
 - Phase 03, Step 5: Optional local activity statistics supplied for verification.
-- Next: Phase 03 completion checkpoint and Phase 04 storage infrastructure.
+- Phase 03 checkpoint: Owner reported 15/15 test files and 95/95 passing tests; all ten statistics checklist items were checked. Lint, build and CI were not separately reported.
+- Phase 04, Step 1: Versioned Dexie schema and isolated database tests supplied for local verification. Existing browser storage remains intact.
+- Next: Phase 04, Step 2 — Async storage repositories.
 
 ## Getting started
 React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
@@ -286,3 +288,14 @@ Next: theme customization and settings.
 - Install over verified Step 03.04: stop Vite; run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_03_Step_05_Patch.zip -d .` from the project root; `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 03.05. No package.json or lockfile replacement.
 - Run `npm run check` (95 expected tests, seven added and prior dashboard-order assertions updated). Enable tracking, visit worlds, remain on a visible world for at least five seconds, return to Overview, verify counts, refresh, pause tracking, visit again, confirm clear and verify favorites and drafts remain. Test hiding/reordering the shelf and changing tracking from Settings.
 - Packaging checks: direct Node data assertions, JS/JSX syntax, CSS parsing, import targets and ZIP integrity. Full React runtime and build need local verification. Next: Phase 03 checkpoint and Phase 04 local data storage.
+
+
+## Phase 04, Step 1 — Versioned IndexedDB schema
+
+- Phase 03 checkpoint recorded: 95 tests across 15 files passed on the owner’s Mac, and the ten manual statistics checks are complete. Lint, build and CI were not separately reported.
+- Adds `src/services/storage/schema.js` and `database.js`, defining the dedicated `idleverse:local` Dexie database and seven stores: settings, activities, favorites, sessions, saves, art and xpLedger. Initial schema v1 is fixed for future migrations. The factory configures the database lazily; production UI does not open it yet. See `docs/storage.md` for keys, indexes, limitations and upgrade rules.
+- Existing localStorage data remains in place. No migrations, duplicate writes, destructive resets or UI changes. The displayed dashboard version remains 03.05 intentionally. PGDevHouse is unchanged.
+- Install over verified Step 03.05: stop Vite; from the IdleVerse root run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_04_Step_01_Patch.zip -d .`, `npm install dexie@4`, and `npm install -D fake-indexeddb@6`. These update your existing package.json and lockfile; neither file is overwritten by the patch.
+- Run `npm run check` (102 expected tests across 16 files, seven new). The new test file uses a Node environment with isolated in-memory IndexedDB, testing lazy creation, keys, reopening, compound indexes, unique favorites, structured/binary data and transaction rollback.
+- Restart with `npm run dev -- --host localhost --port 5180 --strictPort --force`. Verify the dashboard, favorites, draft, theme and statistics remain intact. No visual change expected.
+- Packaging checks: JavaScript syntax, schema assertions, archive integrity. npm registry DNS was unavailable in the packaging environment; real Dexie tests, lint and build must run locally. Next: Async repositories and safe storage access.
