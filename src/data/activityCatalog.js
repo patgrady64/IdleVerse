@@ -1,6 +1,7 @@
 import { worlds } from './worlds.js';
 import { expandedDestinations } from './websites/expandedDestinations.js';
 import { SCRATCHPAD_ID } from './activitySessions.js';
+import { canonicalWebsiteUrl, websiteIdentity } from './websites/websiteUrl.js';
 
 // Activity discovery metadata is independent of save-data validators.
 export const energyLevels = Object.freeze(['low', 'medium', 'high']);
@@ -14,7 +15,7 @@ function requiredText(value, name) {
 
 export function createActivityCatalog(entries) {
   if (!Array.isArray(entries)) throw new TypeError('Expected activity entries');
-  const seen = new Set();
+  const seen = new Set(), externalUrls = new Set();
   return Object.freeze(entries.map(entry => {
     if (!entry || typeof entry !== 'object') throw new TypeError('Invalid activity');
     const id = requiredText(entry.id, 'activity ID');
@@ -32,9 +33,11 @@ export function createActivityCatalog(entries) {
       if (entry.launch.worldId !== world.id) throw new TypeError('Invalid internal destination');
       launch = { kind: 'internal', worldId: world.id };
     } else if (entry.launch?.kind === 'external') {
-      const url = new URL(requiredText(entry.launch.url, 'external URL'));
-      if (url.protocol !== 'https:' || url.username || url.password) throw new TypeError('External destinations must use HTTPS without credentials');
-      launch = { kind: 'external', url: url.href };
+      const url = canonicalWebsiteUrl(entry.launch.url);
+      const identity = websiteIdentity(url);
+      if (externalUrls.has(identity)) throw new TypeError(`Duplicate external destination: ${id}`);
+      externalUrls.add(identity);
+      launch = { kind: 'external', url };
     } else throw new TypeError('Invalid launch kind');
     return Object.freeze({ id, title: requiredText(entry.title, 'title'), description: requiredText(entry.description, 'description'), worldId: world.id, category: world.category, minMinutes: entry.minMinutes, energy: entry.energy, tags, launch: Object.freeze(launch) });
   }));
