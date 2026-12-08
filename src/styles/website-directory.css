@@ -116,3 +116,11 @@
 .iv-root .iv-directory-quality dl div { background:var(--iv-bg); border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); padding:10px; }
 .iv-root .iv-directory-quality dt { font-size:12px; color:var(--iv-muted); }
 .iv-root .iv-directory-quality dd { margin:5px 0 0; color:var(--iv-accent); font-size:20px; font-weight:600; }
+
+/* Saved websites: distinct from green recommendation feedback. */
+.iv-root button.iv-button.iv-website-favorite { display:inline-flex; align-items:center; justify-content:center; gap:6px; min-height:44px; padding:9px 12px; border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); color:var(--iv-text); background:var(--iv-surface); font-size:13px; font-weight:650; }
+.iv-root button.iv-button.iv-website-favorite[aria-pressed=true], .iv-root button.iv-button.iv-website-favorite[aria-pressed=true]:hover:not(:disabled) { background:#f4cc83; border-color:#e9b75b; color:#392508; }
+.iv-root button.iv-button.iv-website-favorite[aria-pressed=true] svg { fill:currentColor; }
+.iv-root button.iv-button.iv-website-favorite:focus-visible { outline:2px solid var(--iv-focus); outline-offset:3px; }
+.iv-root button.iv-button.iv-website-favorite:disabled { opacity:.55; cursor:not-allowed; }
+.iv-root .iv-directory-actions .iv-website-favorite { flex:1 1 auto; }

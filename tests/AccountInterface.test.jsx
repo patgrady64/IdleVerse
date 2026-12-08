@@ -37,11 +37,23 @@ beforeEach(() => {
 });
 afterEach(() => vi.clearAllMocks());
 
+function readySignInPanel() {
+  // Account initialization remounts the scoped shell. A label query alone can
+  // resolve while the replacement native dialog is not yet open. Wait for
+  // both the accessible modal and its visible ready-state form together.
+  return waitFor(() => {
+    const dialog = screen.getByRole('dialog', { name: 'Welcome to IdleVerse' });
+    expect(dialog).toHaveAttribute('open');
+    const panel = within(dialog);
+    expect(panel.getByLabelText('Email address')).toBeVisible();
+    expect(panel.getByRole('button', { name: 'Sign in to IdleVerse' })).toBeEnabled();
+    return panel;
+  });
+}
 async function openAccount() {
   render(<IdleVerseApp />);
   fireEvent.click(screen.getByRole('button', { name: 'Sign in or create account' }));
-  await screen.findByLabelText('Email address');
-  return within(screen.getByRole('dialog'));
+  return readySignInPanel();
 }
 function fillCredentials(panel, password = 'unique-password') {
   fireEvent.change(panel.getByLabelText('Email address'), { target: { value: person.email } });
@@ -83,6 +95,17 @@ describe('IdleVerse account interface', () => {
     fireEvent.click(panel.getByRole('button', { name: 'Create your account' }));
     await screen.findByText(person.email);
     expect(service.register).toHaveBeenCalledWith(person.email, 'unique-password', { remember: false });
+  });
+  it('keeps the sign-in dialog open when a pending guest session resolves', async () => {
+    service.subscribe.mockImplementationOnce(callback => { observer = callback; return unsubscribe; });
+    render(<IdleVerseApp />);
+    fireEvent.click(screen.getByRole('button', { name: 'Sign in or create account' }));
+    expect(await screen.findByText(/Connecting to accounts/)).toBeVisible();
+    await waitFor(() => expect(service.subscribe).toHaveBeenCalledTimes(1));
+    act(() => observer(null));
+    const panel = await readySignInPanel();
+    expect(panel.getByLabelText('Password', { exact: true })).toHaveAttribute('type', 'password');
+    expect(screen.getAllByRole('dialog')).toHaveLength(1);
   });
   it('supports password visibility and clears the password on changing mode', async () => {
     const panel = await openAccount();
@@ -221,7 +244,7 @@ describe('Account cloud sync controls', () => {
     service.subscribe.mockImplementationOnce(callback => { callback({ ...person, emailVerified: true }); return unsubscribe; });
     render(<IdleVerseApp />);
     fireEvent.click(await screen.findByRole('button', { name: 'Your account' }));
-    return within(screen.getByRole('dialog'));
+    return within(await screen.findByRole('dialog', { name: 'Your IdleVerse account' }));
   }
   it('does not access cloud storage until explicit opt-in, then saves the correct UID', async () => {
     const cloud = { read: vi.fn().mockResolvedValue(null), save: vi.fn().mockResolvedValue(1) };
@@ -257,7 +280,7 @@ describe('Private explorer profile', () => {
     service.subscribe.mockImplementationOnce(callback => { observer = callback; callback(account); return unsubscribe; });
     render(<IdleVerseApp />);
     fireEvent.click(await screen.findByRole('button', { name: 'Your account' }));
-    return within(screen.getByRole('dialog'));
+    return within(await screen.findByRole('dialog', { name: 'Your IdleVerse account' }));
   }
   it('edits the display name and updates the visible account without accessing Firestore', async () => {
     const panel = await openSignedIn();

@@ -1,12 +1,13 @@
 import { useStorageScope } from '../../services/storage/StorageScope.jsx';
 import { useId, useRef, useState } from 'react';
 import VerseButton from '../../components/VerseButton.jsx';
+import VerseWebsiteFavoriteButton from '../../components/VerseWebsiteFavoriteButton.jsx';
 import VerseLikeButton from '../../components/VerseLikeButton.jsx';
 import VerseIcon from '../../components/VerseIcon.jsx';
 import { activityCatalog } from '../../data/activityCatalog.js';
 import { auditWebsiteCatalog } from '../../data/websites/catalogQuality.js';
 import { websiteCatalog, filterWebsites } from '../../data/websites/websiteCatalog.js';
-import { blockActivity, loadActivityRecommendation, rememberActivityLaunch, saveActivityRecommendation, toggleActivityLike, unblockActivity } from '../../data/activityRecommendation.js';
+import { blockActivity, loadActivityRecommendation, rememberActivityLaunch, saveActivityRecommendation, toggleActivityLike, toggleWebsiteFavorite, WEBSITE_FAVORITE_LIMIT, unblockActivity } from '../../data/activityRecommendation.js';
 
 function DirectorySelect({ label, value, onChange, children, className = '' }) {
   return <label className={`iv-directory-field ${className}`}>
@@ -18,7 +19,7 @@ function DirectorySelect({ label, value, onChange, children, className = '' }) {
   </label>;
 }
 
-export default function WebsiteDirectory({ catalog = websiteCatalog }) {
+export default function WebsiteDirectory({ catalog = websiteCatalog, favoritesOnly = false, onBrowse }) {
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState('all');
   const [tag, setTag] = useState('all');
@@ -41,7 +42,9 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
   const tags = [...new Set(catalog.flatMap(site => site.tags))].sort();
   // Custom catalogs are supported by the directory; only audit their corresponding activities.
   const quality = auditWebsiteCatalog(catalog, catalog === websiteCatalog ? activityCatalog : activityCatalog.filter(activity => catalog.some(site => site.id === activity.id)));
-  const matches = filterWebsites(catalog, { query, category, tag, sort, blockedIds: preferences.blockedIds, showBlocked, maxMinutes, maxEnergy, status, review, likedIds: preferences.likedIds, launched: preferences.launched });
+  const favoriteIds = preferences.websiteFavoriteIds ?? [];
+  const visibleCatalog = favoritesOnly ? catalog.filter(site => favoriteIds.includes(site.id)) : catalog;
+  const matches = filterWebsites(visibleCatalog, { query, category, tag, sort, blockedIds: preferences.blockedIds, showBlocked: favoritesOnly || showBlocked, maxMinutes, maxEnergy, status, review, likedIds: preferences.likedIds, launched: preferences.launched });
   const blockedCount = catalog.filter(site => preferences.blockedIds.includes(site.id)).length;
   const activeFilters = [
     category !== 'all' && { key: 'category', label: category, clear: () => setCategory('all') },
@@ -60,16 +63,16 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
     if (message) setFeedback(message);
   }
   function resetFilters() { setQuery(''); setCategory('all'); setTag('all'); setSort('title'); setMaxMinutes(null); setMaxEnergy('any'); setStatus('all'); setReview('all'); setShowBlocked(false); }
-  return <section className="iv-website-directory" aria-label="Website directory">
-    <div className="iv-directory-heading"><div><p className="iv-kicker"><VerseIcon name="orbit" size={18} /> DISCOVER THE WEB</p><h3>Website directory</h3><p>Browse interesting destinations across IdleVerse. Every link opens in a new tab.</p></div><span className="iv-directory-total">{catalog.length} websites</span></div>
-    <details className="iv-directory-quality">
+  return <section className="iv-website-directory" aria-label={favoritesOnly ? 'Saved websites' : 'Website directory'}>
+    <div className="iv-directory-heading"><div><p className="iv-kicker"><VerseIcon name="orbit" size={18} /> DISCOVER THE WEB</p><h3>{favoritesOnly ? 'Your website favorites' : 'Website directory'}</h3><p>{favoritesOnly ? 'Your personal library. Saving a site does not change its recommendation weight or remove a block.' : 'Browse interesting destinations across IdleVerse. Every link opens in a new tab.'}</p></div><span className="iv-directory-total">{visibleCatalog.length} {favoritesOnly ? 'saved' : 'websites'}</span></div>
+    {!favoritesOnly && <details className="iv-directory-quality">
       <summary>Catalog review and quality <span>{quality.pageChecked} of {quality.total} pages checked</span></summary>
       <div className="iv-directory-quality-body">
         <p className="iv-directory-note">Historical editorial page checks, not live website monitoring. Latest recorded check: {quality.latestReview ?? 'None'}.</p>
         <dl><div><dt>Page checks recorded</dt><dd>{quality.pageChecked}</dd></div><div><dt>Page checks pending</dt><dd>{quality.pending}</dd></div><div><dt>Advertising unknown</dt><dd>{quality.adsUnknown}</dd></div><div><dt>Access restrictions unknown</dt><dd>{quality.restrictionsUnknown}</dd></div><div><dt>License not assessed</dt><dd>{quality.licenseUnassessed}</dd></div><div><dt>Editorial rating not assigned</dt><dd>{quality.unrated}</dd></div></dl>
         <p className="iv-directory-note">Catalog consistency: {quality.issues.length === 0 ? 'No structural issues found' : `${quality.issues.length} structural issues found`}. This check does not establish website safety or functionality.</p>
       </div>
-    </details>
+    </details>}
     <div className="iv-directory-filters">
       <div className="iv-directory-filter-main">
         <div className="iv-directory-search">
@@ -93,7 +96,7 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
           <DirectorySelect label="Website activity" value={status} onChange={event => setStatus(event.target.value)}><option value="all">All websites</option><option value="liked">Liked websites</option><option value="recent">Recently launched</option><option value="not-recent">Not in recent launch history</option></DirectorySelect>
           <DirectorySelect label="Page review status" value={review} onChange={event => setReview(event.target.value)}><option value="all">All review statuses</option><option value="checked">Page check recorded</option><option value="pending">Page check pending</option></DirectorySelect>
         </div>
-        <label className="iv-directory-blocked-toggle"><input type="checkbox" checked={showBlocked} onChange={event => setShowBlocked(event.target.checked)} /><span>Show blocked websites ({blockedCount})</span></label>
+        {!favoritesOnly && <label className="iv-directory-blocked-toggle"><input type="checkbox" checked={showBlocked} onChange={event => setShowBlocked(event.target.checked)} /><span>Show blocked websites ({blockedCount})</span></label>}
       </div>
       {hasChanges && <div className="iv-directory-filter-summary">
         <div className="iv-directory-active-filters" role="group" aria-label="Active website filters">
@@ -104,7 +107,7 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
       </div>}
     </div>
     <div className="iv-directory-results-bar">
-      <p className="iv-directory-note" aria-live="polite"><strong>{matches.length}</strong> of {catalog.length} websites shown</p>
+      <p className="iv-directory-note" aria-live="polite"><strong>{matches.length}</strong> of {visibleCatalog.length} websites shown</p>
       <div className="iv-directory-result-controls">
         <DirectorySelect className="iv-directory-sort" label="Sort websites" value={sort} onChange={event => setSort(event.target.value)}><option value="title">Name A–Z</option><option value="title-desc">Name Z–A</option><option value="time">Shortest suggested time</option><option value="relevance">Search relevance</option><option value="recent">Recently launched first</option></DirectorySelect>
         <div className="iv-directory-view" role="group" aria-label="Directory view">
@@ -116,7 +119,7 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
     {status === 'recent' || status === 'not-recent' || sort === 'recent' ? <p className="iv-directory-note">Based on your last 50 launch clicks, not lifetime visits or confirmed page loads.</p> : null}
     {feedback && <p className="iv-directory-note" aria-live="polite">{feedback}</p>}
     {!saved && <p role="alert">Could not save changes. They apply while this page is open; shared preferences may not persist.</p>}
-    {!matches.length ? <div className="iv-directory-empty"><VerseIcon name="search" size={32} /><h4>No websites match</h4><p>Try another search, reset filters or show blocked websites to restore one.</p><VerseButton variant="secondary" onClick={resetFilters}>Clear search and filters</VerseButton></div> : <div className="iv-directory-grid" data-view={view}>{matches.map(site => {
+    {!matches.length ? <div className="iv-directory-empty"><VerseIcon name="search" size={32} /><h4>{favoritesOnly && !visibleCatalog.length ? 'No saved websites yet' : 'No websites match'}</h4><p>{favoritesOnly && !visibleCatalog.length ? 'Save a website from the directory or roulette using its star button.' : 'Try another search or reset filters.'}</p>{favoritesOnly && !visibleCatalog.length && onBrowse ? <VerseButton variant="secondary" onClick={onBrowse}>Browse websites</VerseButton> : <VerseButton variant="secondary" onClick={resetFilters}>Clear search and filters</VerseButton>}</div> : <div className="iv-directory-grid" data-view={view}>{matches.map(site => {
       const blocked = preferences.blockedIds.includes(site.id);
       const liked = preferences.likedIds.includes(site.id);
       return <article key={site.id} className="iv-directory-card" data-blocked={blocked}>
@@ -128,7 +131,7 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
           <a className="iv-button iv-button--primary" href={site.canonicalUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${site.title}`} onClick={() => update(rememberActivityLaunch(preferences, site.id))}>Open website <span aria-hidden="true">↗</span></a>
           <VerseLikeButton liked={liked} label={`Like ${site.title}`} onClick={() => update(toggleActivityLike(preferences, site.id), liked ? `${site.title} removed from likes.` : `${site.title} liked.`)} />
           <VerseButton variant="secondary" aria-label={`Block ${site.title}`} title="Never suggest again" onClick={() => { update(blockActivity(preferences, site.id), `${site.title} blocked from roulette.`); searchRef.current?.focus(); }}><VerseIcon name="thumbs-down" size={17} /></VerseButton>
-        </>}</div>
+        </>}<VerseWebsiteFavoriteButton title={site.title} favorite={favoriteIds.includes(site.id)} disabled={!favoriteIds.includes(site.id) && favoriteIds.length >= WEBSITE_FAVORITE_LIMIT} onClick={() => { update(toggleWebsiteFavorite(preferences, site.id, catalog), favoriteIds.includes(site.id) ? `${site.title} removed from favorites.` : `${site.title} saved to favorites.`); if (favoritesOnly) searchRef.current?.focus(); }}/></div>
       </article>;
     })}</div>}
     <p className="iv-directory-note">Page checks do not verify interactive functionality, advertising, account requirements or licensing. External websites may change without notice. Likes, blocks and launch clicks use the same local records as Universal Bored Button. No external sites are embedded.</p>

@@ -14,7 +14,8 @@ export default function World(props) {
     <div className="iv-rabbit-views" role="group" aria-label="Rabbit Hole tools">
       <button type="button" aria-pressed={view === 'directory'} onClick={() => setView('directory')}><VerseIcon name="grid" size={19}/> Browse directory</button>
       <button type="button" aria-pressed={view === 'roulette'} onClick={() => setView('roulette')}><VerseIcon name="shuffle" size={19}/> Website roulette</button>
+      <button type="button" aria-pressed={view === 'favorites'} onClick={() => setView('favorites')}><VerseIcon name="star" size={19}/> Website favorites</button>
     </div>
-    {view === 'directory' ? <WebsiteDirectory /> : <WebsiteRoulette />}
+    {view === 'roulette' ? <WebsiteRoulette /> : <WebsiteDirectory key={view} favoritesOnly={view === 'favorites'} onBrowse={() => setView('directory')} />}
   </WorldPage>;
 }

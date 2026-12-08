@@ -1,6 +1,9 @@
 import { it } from 'vitest';
 import assert from 'node:assert/strict';
 import { activityCatalog } from '../src/data/activityCatalog.js';
+import { filterWebsites, websiteCatalog } from '../src/data/websites/websiteCatalog.js';
+import { chooseActivity } from '../src/engines/recommendation/chooseActivity.js';
+import { blockActivity, unblockActivity, toggleActivityLike, rememberRecommendation, rememberActivityLaunch, clearActivityHistory, normalizeActivityRecommendation, saveActivityRecommendation, loadActivityRecommendation } from '../src/data/activityRecommendation.js';
 import { chooseWebsite, websitePool, websiteWeights } from '../src/engines/recommendation/chooseWebsite.js';
 
 const sites = activityCatalog.filter(item => item.launch.kind === 'external');
@@ -106,4 +109,67 @@ it('keeps every Smart weight finite and positive even with maximal repeated hist
     assert.equal(weights.length, sites.length);
     assert.ok(weights.every(weight => Number.isFinite(weight) && weight > 0));
   }
+});
+
+
+it('preserves shared website identities and exclusions across both engines after history is cleared', () => {
+  const target = sites[0];
+  let state = normalizeActivityRecommendation(null);
+  state = toggleActivityLike(state, target.id);
+  state = rememberActivityLaunch(rememberRecommendation(state, target.id), target.id);
+  state = blockActivity(state, target.id);
+  state = clearActivityHistory(clearActivityHistory(state, 'suggestions'), 'launches');
+  assert.deepEqual(state.likedIds, []);
+  assert.deepEqual(state.blockedIds, [target.id]);
+  assert.equal(filterWebsites(websiteCatalog, state).some(site => site.id === target.id), false);
+  for (const mode of modes) {
+    const options = { ...state, catalog: [target], mode, random: () => 0 };
+    assert.equal(chooseActivity(options), null);
+    assert.equal(chooseWebsite(options), null);
+  }
+  state = unblockActivity(state, target.id);
+  assert.equal(filterWebsites(websiteCatalog, state).find(site => site.id === target.id).canonicalUrl, target.launch.url);
+  assert.equal(chooseWebsite({ ...state, catalog: [target], random: () => 0 }), target);
+  assert.deepEqual(state.likedIds, []);
+  assert.deepEqual(state.recent, []);
+  assert.deepEqual(state.launched, []);
+});
+
+it('round-trips scoped preferences, feedback and bounded histories without changing a separate profile', () => {
+  const memory = () => {
+    const data = new Map();
+    return { getItem: key => data.get(key) ?? null, setItem: (key, value) => data.set(key, value) };
+  };
+  const first = memory(), second = memory();
+  let state = normalizeActivityRecommendation(null);
+  state = { ...state, websitePreferences: { recency: 'strong', favorLikes: false, diversify: false } };
+  state = blockActivity(toggleActivityLike(state, sites[1].id), sites[0].id);
+  for (let index = 0; index < 120; index++) {
+    const id = sites[1 + index % (sites.length - 1)].id;
+    state = rememberActivityLaunch(rememberRecommendation(state, id), id);
+  }
+  assert.equal(saveActivityRecommendation(state, first), true);
+  assert.deepEqual(loadActivityRecommendation(first), state);
+  assert.equal(state.recent.length, 50);
+  assert.equal(state.launched.length, 50);
+  assert.deepEqual(loadActivityRecommendation(second), normalizeActivityRecommendation(null));
+  assert.equal(chooseWebsite({ ...loadActivityRecommendation(first), catalog: [sites[0]], random: () => 0 }), null);
+});
+
+it('keeps directory category eligibility identical to roulette after individual restoration', () => {
+  const category = sites[0].category;
+  const ids = sites.filter(site => site.category === category).map(site => site.id);
+  let state = normalizeActivityRecommendation(null);
+  for (const id of ids) state = blockActivity(state, id);
+  const check = () => {
+    const directoryIds = filterWebsites(websiteCatalog, { ...state, category }).map(site => site.id).sort();
+    const rouletteIds = websitePool(activityCatalog, state.blockedIds, category).pool.map(site => site.id).sort();
+    assert.deepEqual(directoryIds, rouletteIds);
+    return rouletteIds;
+  };
+  assert.deepEqual(check(), []);
+  state = unblockActivity(state, ids[0]);
+  assert.deepEqual(check(), [ids[0]]);
+  assert.deepEqual(state.blockedIds, ids.slice(1));
+  assert.deepEqual(state.recent, []);
 });

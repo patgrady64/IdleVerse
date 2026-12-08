@@ -1,13 +1,14 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 07.05 — Recommendation algorithm regression testing
+## Current status — Phase 07.CP — Website roulette completion checkpoint
 
-**Last updated:** 2026-12-08 14:24:25 UTC
+**Last updated:** 2026-12-08 14:37:51 UTC
 
-- Owner confirmed Phase 07.04: 351 tests passed and all nine manual checks completed.
-- Phase 07.05 adds eight deterministic regression tests; expected total: 359 tests across 41 files.
-- No recommendation behavior, Firebase configuration, or storage changes. Next: Phase 07 completion checkpoint.
+- Owner confirmed the Phase 07.05 tests pass (359 expected tests across 41 files).
+- Checkpoint adds three cross-feature regression tests and corrects stale Phase 06B footer labels. Expected total: 362 tests across 41 files.
+- See [Phase 07 checkpoint](docs/phase-07-checkpoint.md) for acceptance checks, limitations and commit/tag instructions. No scoring or storage changes.
+- Next: Phase 08 website favorites and collections, then Phase 24 The Mystery Room.
 
 ### Earlier development status (historical notes)
 
@@ -675,3 +676,32 @@ Next: theme customization and settings.
 - All eight new test bodies passed independently using Node test runner with only the runner import substituted. The full Vitest/React suite, lint and production build still require the owner’s local dependencies. Expected 359 tests across 41 files.
 - Retrospectively dated all 54 previous releases using original patch archive metadata. New entries use UTC timestamps; exact historical time zones and installation times are not known.
 - Install `IdleVerse_Phase_07_Step_05_Patch.zip` over 07.04; version 07.05. Run `npm run check`. No new dependencies, package changes, schema changes or Firebase changes. Next: Phase 07 completion checkpoint, then Phase 08 collections and Phase 24 Mystery Room. Public-launch security and account deletion remain separate requirements.
+
+
+### Phase 07.CP — Website roulette completion checkpoint
+
+**Updated:** 2026-12-08 14:37:51 UTC
+
+- Owner reported the 07.05 tests pass. Added three regression tests for shared directory/roulette identity and exclusions after history clearing, isolated storage round-trip with 50-entry bounded histories, and identical category eligibility after explicit individual restoration. All 11 tests in the recommendation regression file passed via Node's test runner with only the runner import substituted; full `npm run check` still requires local verification. Expected 362 tests across 41 files.
+- Dashboard marker is 07.CP; sidebar and page footer now identify Phase 07 rather than the older Phase 06B. No changes to scoring, application dependencies, Firebase rules, or persistence schemas.
+- [Checkpoint documentation](docs/phase-07-checkpoint.md) records acceptance criteria, smoke checks, known limitations and optional release tag. Install `IdleVerse_Phase_07_Checkpoint.zip` over 07.05. After local checks pass, commit and push; next IV-08-01 website favorites, followed by custom collections, history, import/export, feedback and blocked items, and checkpoint. Phase 24 Mystery Room follows Phase 08.
+- Random mode is the uniform alternative (except immediate-repeat protection); Smart recency Off disables recency only, retaining independently enabled weighting. Recency is history-order based, not wall-clock based. No live external destination, Firebase emulator, or formal public-release security audit is asserted here. Public launch and account deletion remain separate requirements.
+
+
+### Phase 07.CP.a — Account dialog test readiness
+
+**Updated:** 2026-12-08 14:41:56 UTC
+
+- Owner reported the password visibility test failed in `openAccount` at the accessible dialog lookup, before its password assertions. The same failure reproduced in the isolated local test. The helper now waits for the named accessible open dialog and its visible ready-state email field and enabled sign-in button together. Account initialization replaces the scoped shell; the prior label-only wait could finish before the new native dialog was accessible. This is a targeted test synchronization fix, not a confirmed runtime defect or a change to password behavior.
+- Added a regression test that holds the mocked authentication observer in the loading state, opens the dialog, resolves the guest session and checks that one accessible open sign-in dialog remains. Existing password visibility and clearing assertions are unchanged. Signed-in account helpers also await their named accessible dialog.
+- Install `IdleVerse_Phase_07_Checkpoint_Account_Test_Fix.zip` over 07.CP. Dashboard marker stays 07.CP because no application source changed. Run `npx vitest run tests/AccountInterface.test.jsx -t "supports password visibility|keeps the sign-in dialog open"`, then `npm run check`. Expected 363 tests in 41 files (21 in AccountInterface). Source syntax and archive integrity checked; full runtime verification requires local dependencies. If the accessible dialog still fails to open, investigate the actual modal lifecycle instead of weakening assertions. No package, storage, Firebase or application source changes.
+
+
+### Phase 08.01 — Website favorites
+
+**Updated:** 2026-12-08 14:46:32 UTC
+
+- Owner reported all tests passed after 07.CP.a (363 expected). Phase 07 application checkpoint verified; Firebase emulator/live testing and public launch requirements remain separate.
+- Added a gold star Save/Saved toggle in the website directory and dedicated website roulette, and a Website favorites tab in The Rabbit Hole. Saved sites reuse searchable directory cards and filters. Favorites are separate from recommendation Likes and world favorites; they do not affect selection weights. Blocked saved sites remain in the library, marked blocked, with removal and explicit restore controls but no launch link. Restoring does not remove the saved status. The library lists known catalog sites only; unknown saved IDs are preserved in storage for future catalog recovery. No custom URLs or custom collections yet.
+- Optional `websiteFavoriteIds` in the existing account-scoped recommendation record stores up to 500 unique validated IDs, omits an empty array, and preserves old record defaults. Invalid optional favorite data does not wipe valid blocks in local normalization; backup and cloud validation reject malformed favorites. No new keys, database migration, dependencies or rules. Existing backup and opt-in snapshot sync support the field. Update every device before synchronizing: old versions can discard new optional fields. Simultaneous-tab edits remain unsupported. No change to scoring or history.
+- Added five persistence/scoring/backup tests and three UI tests. 30 standalone assertions passed, and JS/JSX/MJS and CSS syntax and ZIP integrity checked. Full Vitest, React, lint, build and live cloud verification remain local. Expected 371 tests across 43 files. Install `IdleVerse_Phase_08_Step_01_Patch.zip` over 07.CP.a. Dashboard marker 08.01. Next: custom collections (IV-08-02), then history, import/export, feedback management and checkpoint; Phase 24 Mystery Room follows.
