@@ -1,10 +1,33 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Phase 06B.01: deny all client reads and writes until per-account
-    // authorization and data validation have been implemented and tested.
-    match /{document=**} {
-      allow read, write: if false;
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid
+        && request.auth.token.email_verified == true;
     }
+    function knownSection(section) {
+      return section in ['preferences', 'worldActivity', 'activitySessions',
+        'activityStatistics', 'recommendations', 'websiteCollections',
+        'gameProgress', 'mysteryProgress'];
+    }
+    function validRecord() {
+      let d = request.resource.data;
+      return d.keys().hasAll(['schemaVersion', 'revision', 'updatedAt', 'payload'])
+        && d.keys().hasOnly(['schemaVersion', 'revision', 'updatedAt', 'payload'])
+        && d.schemaVersion is int && d.schemaVersion == 1
+        && d.revision is int && d.revision >= 1 && d.revision <= 2147483647
+        && d.updatedAt == request.time
+        && d.payload is string && d.payload.size() <= 200000;
+    }
+    match /users/{uid}/state/{section} {
+      allow get: if owner(uid) && knownSection(section);
+      allow create: if owner(uid) && knownSection(section) && validRecord()
+        && request.resource.data.revision == 1;
+      allow update: if owner(uid) && knownSection(section) && validRecord()
+        && request.resource.data.revision == resource.data.revision + 1;
+      // No enumeration or deletion until explicit account management is implemented.
+      allow list, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
   }
 }
