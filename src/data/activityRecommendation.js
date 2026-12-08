@@ -1,3 +1,5 @@
+import { normalizeWebsiteCollections, validWebsiteCollections } from './websiteCollections.js';
+
 export const ACTIVITY_RECOMMENDATION_KEY = 'idleverse:activity-recommendation:v1';
 export const RECOMMENDATION_LIMIT = 50;
 export const WEBSITE_FAVORITE_LIMIT = 500;
@@ -31,7 +33,8 @@ function validBaseRecommendation(value) {
 const validWebsiteFavorites = ids => uniqueIds(ids) && ids.length <= WEBSITE_FAVORITE_LIMIT;
 export function isActivityRecommendation(value) {
   return validBaseRecommendation(value) && (!Object.hasOwn(value, 'websitePreferences') || validWebsitePreferences(value.websitePreferences))
-    && (!Object.hasOwn(value, 'websiteFavoriteIds') || validWebsiteFavorites(value.websiteFavoriteIds));
+    && (!Object.hasOwn(value, 'websiteFavoriteIds') || validWebsiteFavorites(value.websiteFavoriteIds))
+    && (!Object.hasOwn(value, 'websiteCollections') || validWebsiteCollections(value.websiteCollections));
 }
 export function normalizeActivityRecommendation(value) {
   if (!validBaseRecommendation(value)) return { mode: 'smart', useFavorites: true, recent: [], blockedIds: [], likedIds: [], launched: [] };
@@ -40,6 +43,8 @@ export function normalizeActivityRecommendation(value) {
   // Keep old/default records canonical; malformed optional settings cannot erase blocks.
   if (Object.keys(DEFAULT_WEBSITE_PREFERENCES).some(key => websitePreferences[key] !== DEFAULT_WEBSITE_PREFERENCES[key])) result.websitePreferences = websitePreferences;
   if (validWebsiteFavorites(value.websiteFavoriteIds) && value.websiteFavoriteIds.length) result.websiteFavoriteIds = [...value.websiteFavoriteIds];
+  const collections = normalizeWebsiteCollections(value.websiteCollections);
+  if (collections.length) result.websiteCollections = collections;
   return result;
 }
 export function loadActivityRecommendation(storage) {
