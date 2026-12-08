@@ -1,4 +1,9 @@
 const paths = {
+  coffee: 'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM17 10h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v4m5-4v4',
+  'chevron-down': 'm6 9 6 6 6-6',
+  sliders: 'M4 7h9m4 0h3M4 12h3m4 0h9M4 17h11m4 0h1M13 5v4M7 10v4m8 1v4',
+  grid: 'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',
+  list: 'M9 5h12M9 12h12M9 19h12M3 5h1M3 12h1M3 19h1',
   'thumbs-up': 'M7 11v10H3V11h4ZM7 12l5-9c3 0 3 3 2 7h5a2 2 0 0 1 2 2.4l-1.5 7A2 2 0 0 1 17.5 21H7',
   'thumbs-down': 'M7 13v-10H3v10h4ZM7 12l5 9c3 0 3-3 2-7h5a2 2 0 0 0 2-2.4l-1.5-7A2 2 0 0 0 17.5 3H7',
   star: 'm12 2 3 6.5 7 .8-5.2 4.8 1.4 7-6.2-3.5-6.2 3.5 1.4-7L2 9.3l7-.8Z',

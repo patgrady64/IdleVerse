@@ -1,0 +1,20 @@
+.iv-root .iv-footer { align-items: center; }
+.iv-root .iv-footer .iv-support-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 14px;
+  border: 1px solid #d6ae55;
+  border-radius: 10px;
+  background: #ffdd83;
+  color: #30230e;
+  font-size: 12px;
+  font-weight: 650;
+  text-decoration: none;
+  line-height: 1.4;
+}
+.iv-root .iv-footer .iv-support-link:hover { background: #ffe7a6; border-color: #b38735; }
+.iv-root .iv-footer .iv-support-link:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 3px; }
+.iv-root .iv-support-external { font-size: 14px; margin-left: 2px; }

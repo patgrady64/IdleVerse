@@ -2,6 +2,7 @@ import { useId } from 'react';
 import VerseDialog from './VerseDialog.jsx';
 import VerseButton from './VerseButton.jsx';
 import { DEFAULT_THEME, themes } from '../data/themes.js';
+import { readFirebaseConfig } from '../services/cloud/publicConfig.js';
 
 export default function VerseSettings({ theme, onThemeChange, motionEnabled, onMotionChange, tracker, onClearStatistics, onDataManagement, onClose }) {
   const groupId = useId();
@@ -29,6 +30,7 @@ export default function VerseSettings({ theme, onThemeChange, motionEnabled, onM
         <VerseButton variant="secondary" aria-label="Cosmic motion in settings" aria-pressed={motionEnabled} onClick={() => onMotionChange(value => !value)}>{motionEnabled ? 'On' : 'Off'}</VerseButton>
       </div>
       {tracker && <div className="iv-settings-motion"><div><strong>Activity statistics</strong><p>Optional local tracking of world visits and visible time. Pausing keeps existing statistics.</p></div><VerseButton variant="secondary" aria-label="Activity tracking in settings" aria-pressed={tracker.statistics.enabled} onClick={() => tracker.setEnabled(!tracker.statistics.enabled)}>{tracker.statistics.enabled ? 'On' : 'Off'}</VerseButton><VerseButton variant="ghost" onClick={onClearStatistics}>Clear statistics</VerseButton></div>}
+      <div className="iv-settings-motion"><div><strong>Cloud accounts</strong><p>{readFirebaseConfig() ? 'Firebase web configuration present. Authentication service ready; sign-in interface and cloud synchronization are not enabled yet.' : 'Guest mode. Cloud accounts are not configured; your progress stays on this browser.'}</p></div></div>
       {onDataManagement && <div className="iv-settings-motion"><div><strong>Data management</strong><p>Export, restore or reset locally saved IdleVerse data.</p></div><VerseButton variant="secondary" onClick={onDataManagement}>Manage data</VerseButton></div>}
     </VerseDialog>
   );
