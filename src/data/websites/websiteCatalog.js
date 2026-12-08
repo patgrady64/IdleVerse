@@ -55,7 +55,7 @@ function searchText(value) {
   return value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
 }
 
-export function filterWebsites(catalog, { query = '', category = 'all', tag = 'all', sort = 'title', blockedIds = [], showBlocked = false, maxMinutes = null, maxEnergy = 'any', status = 'all', likedIds = [], launched = [] } = {}) {
+export function filterWebsites(catalog, { query = '', category = 'all', tag = 'all', sort = 'title', blockedIds = [], showBlocked = false, maxMinutes = null, maxEnergy = 'any', status = 'all', review = 'all', likedIds = [], launched = [] } = {}) {
   const blocked = new Set(blockedIds), liked = new Set(likedIds), recent = new Set(launched);
   const phrase = searchText(query);
   const words = phrase.split(/\s+/).filter(Boolean);
@@ -70,6 +70,7 @@ export function filterWebsites(catalog, { query = '', category = 'all', tag = 'a
     const haystack = searchText([site.title, site.description, site.category, site.canonicalUrl, ...site.tags].join(' '));
     return (showBlocked || !blocked.has(site.id))
       && (category === 'all' || site.category === category) && (tag === 'all' || site.tags.includes(tag))
+      && (review === 'all' || (review === 'checked' && site.reviewedOn !== null) || (review === 'pending' && site.reviewedOn === null))
       && (maxMinutes === null || site.minMinutes <= maxMinutes)
       && (maxEnergy === 'any' || energyLevels.indexOf(site.energy) <= energyLevels.indexOf(maxEnergy))
       && (status === 'all' || (status === 'liked' && liked.has(site.id)) || (status === 'recent' && recent.has(site.id)) || (status === 'not-recent' && !recent.has(site.id)))

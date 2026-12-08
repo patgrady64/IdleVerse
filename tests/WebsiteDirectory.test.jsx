@@ -112,3 +112,25 @@ it('switches between grid and list without losing filters or results', () => {
   fireEvent.click(screen.getByRole('button', { name: 'Grid view' }));
   expect(screen.getByRole('article').parentElement).toHaveAttribute('data-view', 'grid');
 });
+
+it('exposes historical review counts and unknown assessments in a collapsible panel', () => {
+  render(<WebsiteDirectory />);
+  const summary = screen.getByText('Catalog review and quality', { exact: false });
+  const panel = summary.closest('details');
+  fireEvent.click(summary);
+  expect(within(panel).getByText('50 of 50 pages checked')).toBeInTheDocument();
+  expect(within(panel).getByText('Advertising unknown')).toBeInTheDocument();
+  expect(within(panel).getByText(/No structural issues found/)).toBeInTheDocument();
+});
+
+it('filters checked and pending websites and resets review filtering', () => {
+  render(<WebsiteDirectory catalog={[websiteCatalog[0], { ...websiteCatalog[1], reviewedOn: null }]} />);
+  const select = screen.getByLabelText('Page review status');
+  fireEvent.change(select, { target: { value: 'pending' } });
+  expect(screen.getAllByRole('article')).toHaveLength(1);
+  expect(screen.getByRole('heading', { name: websiteCatalog[1].title })).toBeInTheDocument();
+  fireEvent.change(select, { target: { value: 'checked' } });
+  expect(screen.getByRole('heading', { name: websiteCatalog[0].title })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Reset directory filters' }));
+  expect(screen.getAllByRole('article')).toHaveLength(2);
+});
