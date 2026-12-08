@@ -1,8 +1,9 @@
 import WorldPage from '../../layouts/WorldPage.jsx';
+import WebsiteDirectory from './WebsiteDirectory.jsx';
+import '../../styles/website-directory.css';
 
-const activities = ['Website roulette', 'Internet oddities', 'Favorites & discovery history'];
+const activities = ['Website roulette', 'Internet oddities', 'Website collections'];
 
-// Independent world entry point. Future activity code belongs in this feature.
 export default function World(props) {
-  return <WorldPage {...props} activities={activities} number={1} />;
+  return <WorldPage {...props} activities={activities} number={1}><WebsiteDirectory /></WorldPage>;
 }

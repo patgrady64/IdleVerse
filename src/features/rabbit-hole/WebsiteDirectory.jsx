@@ -1,0 +1,56 @@
+import { useRef, useState } from 'react';
+import VerseButton from '../../components/VerseButton.jsx';
+import VerseIcon from '../../components/VerseIcon.jsx';
+import { websiteCatalog, filterWebsites } from '../../data/websites/websiteCatalog.js';
+import { blockActivity, loadActivityRecommendation, rememberActivityLaunch, saveActivityRecommendation, toggleActivityLike, unblockActivity } from '../../data/activityRecommendation.js';
+
+export default function WebsiteDirectory({ catalog = websiteCatalog }) {
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState('all');
+  const [tag, setTag] = useState('all');
+  const [sort, setSort] = useState('title');
+  const [showBlocked, setShowBlocked] = useState(false);
+  const [preferences, setPreferences] = useState(loadActivityRecommendation);
+  const [saved, setSaved] = useState(true);
+  const [feedback, setFeedback] = useState('');
+  const searchRef = useRef(null);
+  const categories = [...new Set(catalog.map(site => site.category))].sort();
+  const tags = [...new Set(catalog.flatMap(site => site.tags))].sort();
+  const matches = filterWebsites(catalog, { query, category, tag, sort, blockedIds: preferences.blockedIds, showBlocked });
+  const blockedCount = catalog.filter(site => preferences.blockedIds.includes(site.id)).length;
+  function update(next, message) {
+    setPreferences(next);
+    setSaved(saveActivityRecommendation(next));
+    if (message) setFeedback(message);
+  }
+  function resetFilters() { setQuery(''); setCategory('all'); setTag('all'); setSort('title'); }
+  return <section className="iv-website-directory" aria-label="Website directory">
+    <div className="iv-directory-heading"><div><p className="iv-kicker"><VerseIcon name="orbit" size={18} /> DISCOVER THE WEB</p><h3>Website directory</h3><p>Browse interesting destinations across IdleVerse. Every link opens in a new tab.</p></div><span className="iv-directory-total">{catalog.length} websites</span></div>
+    <div className="iv-directory-filters">
+      <label className="iv-directory-search">Search websites<input ref={searchRef} type="search" value={query} placeholder="Search names, descriptions, tags…" onChange={event => setQuery(event.target.value)} /></label>
+      <label>Website category<select value={category} onChange={event => setCategory(event.target.value)}><option value="all">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
+      <label>Website tag<select value={tag} onChange={event => setTag(event.target.value)}><option value="all">All tags</option>{tags.map(item => <option key={item}>{item}</option>)}</select></label>
+      <label>Sort websites<select value={sort} onChange={event => setSort(event.target.value)}><option value="title">Name A–Z</option><option value="time">Shortest suggested time</option></select></label>
+      <div className="iv-directory-filter-actions"><label><input type="checkbox" checked={showBlocked} onChange={event => setShowBlocked(event.target.checked)} /> Show blocked websites ({blockedCount})</label><VerseButton variant="ghost" onClick={resetFilters}>Reset directory filters</VerseButton></div>
+    </div>
+    <p className="iv-directory-note" aria-live="polite">{matches.length} of {catalog.length} websites shown</p>
+    {feedback && <p className="iv-directory-note" aria-live="polite">{feedback}</p>}
+    {!saved && <p role="alert">Could not save changes. They apply while this page is open; shared preferences may not persist.</p>}
+    {!matches.length ? <div className="iv-directory-empty"><VerseIcon name="search" size={32} /><h4>No websites match</h4><p>Try another search, reset filters or show blocked websites to restore one.</p><VerseButton variant="secondary" onClick={resetFilters}>Clear search and filters</VerseButton></div> : <div className="iv-directory-grid">{matches.map(site => {
+      const blocked = preferences.blockedIds.includes(site.id);
+      const liked = preferences.likedIds.includes(site.id);
+      return <article key={site.id} className="iv-directory-card" data-blocked={blocked}>
+        <div className="iv-directory-card-top"><span><VerseIcon name="orbit" size={18} /> {site.category}</span><span>{site.minMinutes}+ min · {site.energy}</span></div>
+        <h4>{site.title}</h4><p className="iv-directory-domain">{new URL(site.canonicalUrl).hostname}</p><p>{site.description}</p>
+        <div className="iv-directory-tags">{site.tags.map(item => <button type="button" key={item} aria-label={`Filter by ${item}`} onClick={() => setTag(item)}>{item}</button>)}</div>
+        <p className="iv-directory-review">{site.reviewedOn ? `Reviewed ${site.reviewedOn}` : 'Detailed review pending'} · Link only</p>
+        <div className="iv-directory-actions">{blocked ? <><span className="iv-directory-note">Blocked from roulette</span><VerseButton variant="secondary" aria-label={`Restore ${site.title}`} onClick={() => update(unblockActivity(preferences, site.id), `${site.title} restored to roulette.`)}>Restore</VerseButton></> : <>
+          <a className="iv-button iv-button--primary" href={site.canonicalUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${site.title}`} onClick={() => update(rememberActivityLaunch(preferences, site.id))}>Open website <span aria-hidden="true">↗</span></a>
+          <VerseButton variant="secondary" aria-label={`Like ${site.title}`} title={liked ? 'Remove like' : 'Like activity'} aria-pressed={liked} onClick={() => update(toggleActivityLike(preferences, site.id), liked ? `${site.title} removed from likes.` : `${site.title} liked.`)}><VerseIcon name="thumbs-up" size={17} /></VerseButton>
+          <VerseButton variant="secondary" aria-label={`Block ${site.title}`} title="Never suggest again" onClick={() => { update(blockActivity(preferences, site.id), `${site.title} blocked from roulette.`); searchRef.current?.focus(); }}><VerseIcon name="thumbs-down" size={17} /></VerseButton>
+        </>}</div>
+      </article>;
+    })}</div>}
+    <p className="iv-directory-note">External websites may contain ads, require accounts or change without notice. Likes, blocks and launch clicks use the same local records as Universal Bored Button. No external sites are embedded.</p>
+  </section>;
+}

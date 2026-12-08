@@ -1,0 +1,60 @@
+import { fireEvent, screen, within } from '@testing-library/react';
+import { beforeEach, afterEach, describe, expect, it } from 'vitest';
+import { render } from './renderWithRouter.jsx';
+import IdleVerseApp from '../src/app/IdleVerseApp.jsx';
+import WebsiteDirectory from '../src/features/rabbit-hole/WebsiteDirectory.jsx';
+import { ACTIVITY_RECOMMENDATION_KEY, loadActivityRecommendation, saveActivityRecommendation } from '../src/data/activityRecommendation.js';
+import { websiteCatalog } from '../src/data/websites/websiteCatalog.js';
+import { chooseActivity } from '../src/engines/recommendation/chooseActivity.js';
+import { activityCatalog } from '../src/data/activityCatalog.js';
+
+beforeEach(() => localStorage.removeItem(ACTIVITY_RECOMMENDATION_KEY));
+afterEach(() => localStorage.removeItem(ACTIVITY_RECOMMENDATION_KEY));
+
+describe('Rabbit Hole directory', () => {
+  it('opens a real directory from the embedded world route', async () => {
+    render(<IdleVerseApp embedded basePath="/idleverse" />, { initialEntries: ['/idleverse/rabbit-hole'] });
+    const directory = await screen.findByRole('region', { name: 'Website directory' });
+    expect(within(directory).getAllByRole('article')).toHaveLength(websiteCatalog.length);
+    expect(screen.getByRole('link', { name: 'Back to overview' })).toHaveAttribute('href', '/idleverse');
+  });
+  it('combines search and filters, handles no matches and resets them', () => {
+    render(<WebsiteDirectory />);
+    fireEvent.change(screen.getByLabelText('Search websites'), { target: { value: 'jigsaw' } });
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+    expect(screen.getByRole('heading', { name: 'Jigsaw Planet' })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Website category'), { target: { value: 'Discover' } });
+    expect(screen.getByRole('heading', { name: 'No websites match' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Clear search and filters' }));
+    expect(screen.getAllByRole('article')).toHaveLength(websiteCatalog.length);
+    fireEvent.change(screen.getByLabelText('Website tag'), { target: { value: 'jigsaw' } });
+    expect(screen.getAllByRole('article')).toHaveLength(1);
+  });
+  it('shares permanent blocks with roulette and restores an excluded website', () => {
+    render(<WebsiteDirectory />);
+    fireEvent.click(screen.getByRole('button', { name: 'Block The Useless Web' }));
+    expect(screen.queryByRole('heading', { name: 'The Useless Web' })).not.toBeInTheDocument();
+    const prefs = loadActivityRecommendation();
+    expect(prefs.blockedIds).toContain('useless-web');
+    expect(chooseActivity({ catalog: activityCatalog.filter(a => a.id === 'useless-web'), ...prefs })).toBeNull();
+    fireEvent.click(screen.getByRole('checkbox', { name: /Show blocked websites/ }));
+    expect(screen.queryByRole('link', { name: 'Open The Useless Web' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Restore The Useless Web' }));
+    expect(screen.getByRole('link', { name: 'Open The Useless Web' })).toBeInTheDocument();
+    expect(loadActivityRecommendation().blockedIds).not.toContain('useless-web');
+  });
+  it('reads existing roulette exclusions and records likes and explicit launch clicks', () => {
+    saveActivityRecommendation({ ...loadActivityRecommendation(), blockedIds: ['useless-web'] });
+    render(<WebsiteDirectory />);
+    expect(screen.queryByRole('heading', { name: 'The Useless Web' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Like Jigsaw Planet' }));
+    expect(loadActivityRecommendation().likedIds).toContain('jigsaw-planet');
+    const link = screen.getByRole('link', { name: 'Open Jigsaw Planet' });
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    // Prevent jsdom navigation while exercising the real click handler.
+    link.addEventListener('click', event => event.preventDefault(), { once: true });
+    fireEvent.click(link);
+    expect(loadActivityRecommendation().launched[0]).toBe('jigsaw-planet');
+  });
+});
