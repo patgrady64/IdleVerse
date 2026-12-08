@@ -1,7 +1,15 @@
 # IdleVerse
 A universe of possibilities. A PGDevHouse creation.
 
-## Current status — Phase 06, Step 05a — Website directory filter polish
+## Current status — Phase 07.05 — Recommendation algorithm regression testing
+
+**Last updated:** 2026-12-08 14:24:25 UTC
+
+- Owner confirmed Phase 07.04: 351 tests passed and all nine manual checks completed.
+- Phase 07.05 adds eight deterministic regression tests; expected total: 359 tests across 41 files.
+- No recommendation behavior, Firebase configuration, or storage changes. Next: Phase 07 completion checkpoint.
+
+### Earlier development status (historical notes)
 
 - Phase 00: Owner confirmed the scaffold, Git setup and five integration tests. Final CI status was not independently verified.
 - Phase 01, Step 1: Original cosmic branding, matching favicon, responsive dashboard preview and ten world cards supplied.
@@ -35,7 +43,7 @@ A universe of possibilities. A PGDevHouse creation.
 - Phase 05.03: Smart and Random roulette, bounded recommendation history and optional favorite-world weighting supplied for verification.
 
 ## Getting started
-React and JavaScript/JSX, Vite. No TypeScript, no backend or accounts.
+React and JavaScript/JSX, Vite. No TypeScript. Optional Firebase authentication and opt-in cloud sync; guest mode remains available.
 
 Use Node.js 22.13+ (22.x LTS) or 24 LTS. From this directory:
 
@@ -109,27 +117,33 @@ git commit -m "Initial IdleVerse project scaffold"
 Review staged files before committing. Create an empty GitHub repository, configure its `origin` remote and push `main` when ready. Never commit secrets or access tokens.
 
 ## Development workflow
-Every project update must include an updated `README.md` describing changes, setup or migration instructions where applicable, testing status and the next development step. Keep IdleVerse independent from PGDevHouse until the planned integration phase.
+Every project update must include an updated `README.md` with the update date, time and explicit time zone (UTC), changes, setup or migration instructions where applicable, testing status and the next development step. Use ISO-style `YYYY-MM-DD HH:MM:SS UTC` timestamps for new releases and update the current status timestamp. Historical dates are taken from the original ZIP member metadata; the ZIP format does not establish a time zone, so historical times are not asserted. Keep IdleVerse independent from PGDevHouse until the planned integration phase.
 
 ## Change history
-- Phase 00, Step 1: Initial React/Vite scaffold, placeholder feature directories and integration notes.
-- Phase 00, Step 2: Added or restored root Git ignore rules and documented repository setup. No application code changes.
-- Phase 00, Step 3: Added Vitest configuration, React Testing Library setup and two launch-screen smoke tests; documented npm scripts and local verification. No UI changes.
 
-- Step 3 compatibility fix: Pinned Vitest 4.1.12 and Jest DOM 6.9.1; original smoke tests passed locally.
-- Phase 00, Step 4: Added embedded root option, unique accessible heading IDs, three integration smoke tests and documented the host contract. No new dependencies or intended visual changes.
+Historical release dates below are the calendar dates recorded in the original patch archives (54 distinct releases, excluding the duplicate 06B.07 recovery archive). These are archive dates, not verified installation or Git commit dates. Historical time zones and exact installation times are unknown. New releases record UTC timestamps.
+- **2026-12-07** — Phase 00, Step 1: Initial React/Vite scaffold, placeholder feature directories and integration notes.
+- **2026-12-07** — Phase 00, Step 2: Added or restored root Git ignore rules and documented repository setup. No application code changes.
+- **2026-12-07** — Phase 00, Step 3: Added Vitest configuration, React Testing Library setup and two launch-screen smoke tests; documented npm scripts and local verification. No UI changes.
 
-- Phase 00, Step 5: Added GitHub Actions continuous integration and documented the combined npm check script; no new dependencies or UI changes.
+- **2026-12-07 (associated Step 3 release; separate fix date unverified)** — Step 3 compatibility fix: Pinned Vitest 4.1.12 and Jest DOM 6.9.1; original smoke tests passed locally.
+- **2026-12-07** — Phase 00, Step 4: Added embedded root option, unique accessible heading IDs, three integration smoke tests and documented the host contract. No new dependencies or intended visual changes.
 
-- Phase 01, Step 1: Original logo, favicon and SVG space artwork; scoped responsive dashboard CSS; world metadata, local preview interactions and four new tests. No new dependencies.
+- **2026-12-07** — Phase 00, Step 5: Added GitHub Actions continuous integration and documented the combined npm check script; no new dependencies or UI changes.
+
+- **2026-12-07** — Phase 01, Step 1: Original logo, favicon and SVG space artwork; scoped responsive dashboard CSS; world metadata, local preview interactions and four new tests. No new dependencies.
 
 ## Phase 01 visual foundation
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 Apply the changed-files ZIP to the existing project root, replacing matching files. Keep your current package.json, package-lock.json and installed dependencies. No install step is needed for this patch. Run `npm run check` (nine expected tests) and `npm run dev`. Check the desktop and narrow/mobile layouts, filters, random preview button and navigation. See `docs/design-system.md` for the design contract.
 
 The original artwork is local SVG. The site remains standalone and keeps its embedded root contract. The Bored Button currently previews worlds, not real activities; game/puzzle/coloring engines, routing and persistence are future steps. Browser runtime and automated checks must be verified locally if the packaging environment cannot install dependencies.
 
 ## Phase 01, Step 2 — Cosmic motion
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 Apply this changed-files patch over the working Step 1 dashboard. No new dependencies, no package.json or lockfile changes. Use `npm run dev` and `npm run check`. Expect 13 tests across two test files.
 
@@ -144,6 +158,8 @@ Next: extend the design token and reusable UI system without changing the approv
 
 ## Phase 01, Step 2a — Starfield visibility fix
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Replaced 24 tiny stars with 32 larger stars (2–4 px), including eight brighter cross-shaped highlights. Shortened independent twinkle cycles to approximately 2.4–4.8 seconds with stronger opacity and scale variation.
 - Moved decorative effects above the planet artwork and below text and interactive controls; narrowed the fade mask. Mobile effects remain slightly muted.
 - Existing motion preference and reduced-motion support are unchanged. Motion Off or system Reduce Motion leaves a static starfield.
@@ -154,6 +170,8 @@ Next: Typography, design tokens and reusable UI components.
 
 
 ## Phase 01, Step 3 — Shared design system
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Preserves the approved dashboard, original art, world filters, and Step 2a starfield. No new dependencies or package changes.
 - Extracted scoped color, typography, spacing, focus and radius tokens into `src/styles/tokens.css`; the dashboard now consumes these without changing the existing sizes or palette. Uses the existing local/system font stack, no remote font downloads.
@@ -166,6 +184,8 @@ Next: accessible dialogs, notifications and tooltips, followed by theme customiz
 
 ## Phase 01, Step 4 — Dialogs, notifications and tooltips
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Added `VerseDialog`, `VerseTooltip`, `VerseToast`, and `VerseInfoPanel` as reusable React/JavaScript components. Native modal dialogs use `showModal()` for browser-managed modality, focus containment and Escape; cleanup restores previous focus. The DOM-only fallback is for tests, not a full legacy-browser modal. Tooltips can be opened with hover or keyboard focus and dismissed with Escape. Toasts use a mounted polite live region and remain visible until dismissed.
 - The new **Help** button in the top bar opens a practical dashboard guide. Its **Reset view…** action opens a confirmation. Confirming restores All worlds and closes the current preview; it does not reset the saved motion preference or delete data. Cancel leaves the view unchanged. A dismissible notification confirms a successful reset.
 - Scoped overlay CSS preserves the approved dashboard, art, starfield and motion preferences. No new dependencies, routes, package changes or PGDevHouse changes.
@@ -176,6 +196,8 @@ Next: theme customization and settings.
 
 ## Phase 01, Step 4a — Help visibility recovery
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Cumulative Step 3 and Step 4 patch for an already working Step 2a dashboard. Restores the shared components, overlay styles and Help control; preserves the starfield and motion settings.
 - Added visible `Design preview · 01.04` build marker to identify the updated dashboard.
 - Extract into the existing project root, run `grep -n iv-help-button src/app/IdleVerseApp.jsx`, then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Open http://localhost:5180/. A new port uses a separate browser storage origin; return to the usual localhost port once verified.
@@ -184,6 +206,8 @@ Next: theme customization and settings.
 
 
 ## Phase 01, Step 5 — Theme selection and settings
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Added Midnight Cosmic (the original default), Aurora, Crimson Nebula, Deep Ocean, Golden Eclipse and Starlight. Alternate themes change shared surfaces, buttons, accent colors and the hero artwork tint; Starlight retains a dark cosmic banner for readable artwork and star contrast. World identities remain color-coded.
 - New Settings button beside Help, with live theme previews, native radio selection, keyboard focus indicators, a Restore default theme control and synchronized cosmic motion setting. Theme selection saves immediately to localStorage (`idleverse:preferences:theme:v1`); invalid values fall back to Midnight Cosmic and blocked storage does not prevent session use. Restoring the default does not change motion, filters or world previews. Existing Help and reset behavior are preserved.
@@ -195,6 +219,8 @@ Next: theme customization and settings.
 
 ## Phase 01 completion and Phase 02, Step 1 — Route manifest
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Phase 01 complete based on owner confirmation of the 29 passing tests and nine appearance checks. No formal browser accessibility audit or independent CI verification was performed.
 - `src/app/routeManifest.js` derives ten world routes from `src/data/worlds.js`, adds the overview index, and provides ID/path lookups. All paths are relative to the application mount; unknown paths return null. Route entries and arrays are frozen. Activity routes remain planned until the router and feature modules are implemented.
 - No existing UI source, dependencies, lockfile, saved preferences or PGDevHouse files changed. The dashboard still displays 01.05 because the visual application is unchanged.
@@ -204,6 +230,8 @@ Next: theme customization and settings.
 
 
 ## Phase 02, Step 2 — Functional page navigation
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Adds `react-router-dom` v7 as a runtime dependency. The patch intentionally does not replace package.json or package-lock.json because they contain local testing scripts and resolved dependencies. After extraction, run `npm install react-router-dom@7` to update both; commit both files. No TypeScript is introduced.
 - Standalone `App.jsx` owns `BrowserRouter`. `IdleVerseApp` consumes the existing router and accepts `basePath` (default `/`) and `embedded` so PGDevHouse can later host the feature at `/idleverse/*` with `basePath="/idleverse"`, without creating a nested router. Route lookup and links share `routeNavigation.js` and the route manifest. Direct URLs and browser history are supported; production hosts must serve the SPA HTML for feature routes.
@@ -215,6 +243,8 @@ Next: theme customization and settings.
 
 ## Phase 02, Step 3 — Universal search and compact navigation
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Added the Search control to the top bar and a searchable, accessible modal. Command+K (macOS) and Control+K (Windows/Linux) open or close it. Search matches world names, categories, descriptions and activity keywords (e.g. Sudoku, coloring, digital forensics); matching a planned activity leads to its world page rather than a non-existent game. Empty search shows all eleven destinations. Arrow Down moves into results, Arrow Up returns to the input from the first result, Enter opens the first result from the input or activates the focused result button, and Escape closes the native modal.
 - Desktop Collapse/Expand control gives the existing sidebar a compact icon-only mode while preserving accessible link names and hover titles. Mobile keeps the existing hamburger menu. The compact mode is session-only for now; persisted preferences can be added in the settings phase. Search shares existing themes and modal motion behavior. Embedded mode handles the shortcut only when focus is inside IdleVerse, to avoid taking over the host site's shortcut. No external content is fetched.
 - Install over verified Step 02.02: stop Vite, run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_02_Step_03_Patch.zip -d .` from the project root, then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Open http://localhost:5180/ and look for version 02.03. No dependency changes; package.json and lockfile remain untouched.
@@ -224,6 +254,8 @@ Next: theme customization and settings.
 
 
 ## Phase 02, Step 4 — Lost in Space and page recovery
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Unknown paths display a themed, accessible Lost in space (404) page with original inline cosmic artwork, a Back to overview link, Find a world search and three suggested destinations. Typo matching uses bounded edit distance against the mount-relative world paths; unrelated paths receive curated defaults. Suggestions use only valid routes, preserve the `/idleverse` host prefix and never display the raw URL.
 - A keyed React error boundary protects the page content (overview and world pages), leaving sidebar, settings, Help and search outside the boundary. A render or lifecycle failure displays Signal interrupted; Try again remounts the failed subtree, and switching routes resets the boundary. The recovery page receives keyboard focus and a successful retry focuses the recovered page heading if present. Retry does not guarantee recovery or preserve unsaved component state. Event-handler errors, asynchronous promise errors and failures in the shared shell are not caught by this boundary; future activity engines need their own handling. No automatic retries, storage deletion, crash reporting or test-only crash buttons in production.
@@ -236,6 +268,8 @@ Next: theme customization and settings.
 
 ## Phase 02, Step 5 — On-demand world loading
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - The route registry remains eager and lightweight for navigation/search. Ten world-specific feature entry points (`src/features/<world>/World.jsx`) are now imported through `React.lazy` with explicit dynamic import paths (`src/app/lazyWorlds.js`). Vite can split them into independent async chunks and a shared layout chunk. The dashboard and recovery views remain eager, and the world metadata is still available for navigation. Individual activities are placeholders until later phases. No new dependencies or backend changes.
 - `VersePageSuspense` wraps the lazy world content inside the existing page error boundary, keeping the sidebar, search, Help and appearance settings mounted. It displays an accessible status and themed placeholder during real loading; there are no artificial timers. Reuses the existing cosmic spinner and its reduced-motion handling. Loaded modules are reused during the browser session. Lazy world headings receive focus on mount without taking it from an open modal. A chunk failure reaches the existing recovery view. React.lazy caches a rejected loader, so retry may not resolve a failed download; refresh the page if it persists. No automatic reloads or saved-data deletion.
 - Install over verified Step 02.04: stop Vite, run `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_02_Step_05_Patch.zip -d .` in the project root and restart using `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version marker 02.05. No package.json or lockfile changes.
@@ -245,6 +279,8 @@ Next: theme customization and settings.
 
 
 ## Phase 02 checkpoint / Phase 03, Step 1 — Dashboard quick access
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Phase 02 complete based on owner-reported passing tests and all nine manual navigation checks. The checkpoint does not claim independently verified CI or production performance measurements.
 - The original cosmic hero, filters, ten activity cards, search, themes, Help, error recovery and lazy pages remain intact. Added a Quick access section with favorite worlds and the six most recently visited unique world destinations, ordered newest first. Star buttons are separate accessible buttons, not nested inside the navigation links. Clicking a star never navigates. Favorite shortcuts and recent links use the existing base-path-aware route helper. Unknown routes and the overview are not recorded.
@@ -257,6 +293,8 @@ Next: theme customization and settings.
 
 ## Phase 03, Step 2 — Featured discoveries
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Added Discover something new below the existing ten-world grid so the hero, Quick access and world navigation keep their placement. Daily Discovery rotates through all ten worlds based on the local calendar day, recalculated when the overview renders. Three distinct recommended worlds use favorite categories and recent history, excluding the daily world and favorited destinations where enough alternatives exist. No randomness, fake statistics, server calls or new tracking. Recent history only contains up to six worlds; "Not in your recent worlds" does not mean never visited. Daily rotation is independent of the active category filter and does not change the Bored Button. World previews are labeled as such because activity engines are not implemented yet.
 - Recommendations update when favorites or recent history change. Uses the existing local storage schema and base-path-aware route helper. The shelf uses scoped theme tokens and adapts to smaller containers. The actual website directory and external browser games are deferred to their planned phases; no fabricated links or playable activities are included. A daily pick changes at the next overview render after local midnight, not via a background timer.
 - Install from the IdleVerse root after stopping Vite: `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_03_Step_02_Patch.zip -d .` then `npm run dev -- --host localhost --port 5180 --strictPort --force`. Version 03.02. No new dependencies or changes to package.json, lockfile or PGDevHouse.
@@ -265,6 +303,8 @@ Next: theme customization and settings.
 
 
 ## Phase 03, Step 3 — Continue where you left off
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Adds a Continue where you left off shelf after Quick access. It shows only actual unfinished activity records, not world visits or simulated progress. The Workshop now contains a functioning creative scratchpad (one draft, maximum 20,000 UTF-16 code units). Type a story idea or scene; edits save synchronously as you type, and the homepage Resume link returns to the editor. Emptying the text removes the resume entry. The creative scratchpad is an early vertical slice of the future Workshop; the remaining activities are still planned.
 - A dedicated, versioned localStorage key `idleverse:activities:sessions:v1` holds validated records with stable IDs, type, version, last update timestamp and activity payload. The activity registry currently supports only the writing-draft type; each future puzzle/game/art engine needs an explicit validator and integration. Unknown or invalid records are ignored. The app does not overwrite unsupported or corrupt data just by opening it. No server, account, new dependency or package.json/lockfile replacement. Favorites and recent visits remain independent. Resume links use the host-aware route helper.
@@ -275,6 +315,8 @@ Next: theme customization and settings.
 
 ## Phase 03, Step 4 — Dashboard customization and shortcuts
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Added a Customize dashboard button directly below the original cosmic hero. The default layout retains the four existing sections in their original order, comfortable cards and no pinned shortcuts. Move sections up/down, hide or restore Quick access, Continue where you left off and Discover something new, or select compact spacing. The welcome banner and world grid always remain available. Compact mode changes dashboard spacing and cards, not activity pages or the current theme.
 - Pin up to four world destinations in a separate shortcut row beneath the banner. Pins are independent from favorites and respect the standalone or host route prefix. Changes take effect immediately. Restore default layout resets only dashboard ordering, visibility, card density and pins. It does not remove favorites, visits, drafts, themes or motion preferences. Help > Reset view still only resets navigation/filter state.
 - Versioned browser-local storage key `idleverse:dashboard:layout:v1`; normalization removes unknown/duplicate entries, restores missing section IDs and enforces the pin limit. Storage write failures keep preferences usable in the current session and show a warning in the customization dialog. No account, backend, synchronization or new dependency. Use the same hostname and port to retain preferences. Clearing browser data removes them.
@@ -283,6 +325,8 @@ Next: theme customization and settings.
 - Packaging validation: direct Node data assertions, JS/JSX syntax, CSS parsing and archive integrity. React runtime tests and the Vite build require the local npm environment. Next: Dashboard activity statistics, using real activity data rather than simulated metrics.
 
 ## Phase 03, Step 5 — Local activity statistics
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Adds an optional, reorderable Activity statistics dashboard shelf, using actual world visits, approximate visible world time, distinct worlds explored, seven local calendar days of visit counts and the five most visited worlds. No fabricated historical metrics. Statistics tracking is off by default and begins only when enabled from the shelf or Settings. Pausing retains previously recorded data; hiding the shelf does not pause tracking. Favorites, recent history and draft persistence are independent.
 - Dedicated browser-local key `idleverse:dashboard:statistics:v1`, with validated records, lifetime world totals and at most 90 daily aggregates. No account, server, network calls or new dependencies. Clear statistics requires confirmation, preserves tracking preference and leaves other data alone. Changes remain session-only if writes fail.
@@ -295,6 +339,8 @@ Next: theme customization and settings.
 
 ## Phase 04, Step 1 — Versioned IndexedDB schema
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Phase 03 checkpoint recorded: 95 tests across 15 files passed on the owner’s Mac, and the ten manual statistics checks are complete. Lint, build and CI were not separately reported.
 - Adds `src/services/storage/schema.js` and `database.js`, defining the dedicated `idleverse:local` Dexie database and seven stores: settings, activities, favorites, sessions, saves, art and xpLedger. Initial schema v1 is fixed for future migrations. The factory configures the database lazily; production UI does not open it yet. See `docs/storage.md` for keys, indexes, limitations and upgrade rules.
 - Existing localStorage data remains in place. No migrations, duplicate writes, destructive resets or UI changes. The displayed dashboard version remains 03.05 intentionally. PGDevHouse is unchanged.
@@ -304,6 +350,8 @@ Next: theme customization and settings.
 - Packaging checks: JavaScript syntax, schema assertions, archive integrity. npm registry DNS was unavailable in the packaging environment; real Dexie tests, lint and build must run locally. Next: Async repositories and safe storage access.
 
 ## Phase 04, Step 2 — Centralized asynchronous storage repositories
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Phase 04.01 verified on the owner's Mac: 16 test files and 102 tests passed. Lint, build and CI were not separately reported.
 - Added `src/services/storage/repositories.js` with an injectable factory and lazy shared accessor. Seven repository interfaces cover preferences, activity metadata, favorites, sessions, game/puzzle saves, artwork and XP events. Reads return records (or null for missing keys); writes reject on failure. No database schema changes or new dependencies.
@@ -315,6 +363,8 @@ Next: theme customization and settings.
 
 ## Phase 04, Step 3 — Persistent application preferences
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Phase 04.02 verified on the owner's Mac: 17 test files and 112 tests passed. Lint, build and CI were not separately reported.
 - Centralized theme, cosmic motion, dashboard layout and compact sidebar preferences in `src/services/storage/preferences.js` and `src/hooks/useStoredPreference.js`. The sidebar now remembers its collapsed/expanded state across browser refreshes. Existing raw theme/motion strings and JSON dashboard layout are preserved; mobile menu state stays temporary. The visible dashboard version is 04.03.
 - Explicit changes save synchronously to the existing origin-local storage keys and are then mirrored asynchronously into the IndexedDB settings repository under the same keys, with normalized typed values. Each key's mirrors are serialized in this application instance; failures do not invalidate a successful local write. Initial reads do not write defaults or overwrite an existing database record. If localStorage cannot be written, changes remain in memory and are not mirrored in this step. IndexedDB reads, migration of unchanged data, reconciliation and recovery are deferred to 04.04. Favorites, recent worlds, scratchpad and activity statistics continue using their existing paths. No deletion, new dependencies, schema change, package replacement or PGDevHouse changes.
@@ -323,6 +373,8 @@ Next: theme customization and settings.
 - Next: Phase 04.04 — safe migration and storage fallback. Then backup, restore and reset controls.
 
 ## Phase 04, Step 4 — Safe preference migration and recovery
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Phase 04.03 verified on the owner's Mac: 19 test files and 120 tests passed; all ten manual checks were marked complete. Lint, build and CI were not separately reported.
 - On mount, the four allowlisted appearance/layout preferences (theme, motion, dashboard layout and sidebar) now seed missing IndexedDB settings records from valid existing localStorage values. Migration is non-destructive and idempotent; no default rows are created for missing/invalid values. The new transactional `settings.setIfMissing` method protects existing database values, including concurrent seed attempts. No database schema change.
@@ -333,6 +385,8 @@ Next: theme customization and settings.
 - Next: Phase 04.05 — Backup, restore and reset controls with explicit confirmation and validation.
 
 ## Phase 04, Step 5 — Backup, restore and reset
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Phase 04.04 verified on the owner's Mac: 20 test files and 128 tests passed. Lint, build and CI were not separately reported.
 - Open **Settings → Manage data**. Export downloads a versioned JSON file containing the seven known legacy localStorage keys and all seven IndexedDB tables. The format supports JSON values, Blob and ArrayBuffer; unsupported structured-clone types cause an explicit export error. Maximum encoded backup size: 20 MiB. Files are not encrypted; store them privately.
@@ -346,6 +400,8 @@ Next: theme customization and settings.
 
 ## Phase 05, Step 1 — Activity registry and starter preview
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Phase 04 automated checkpoint: 22 test files, 139 tests passed on the owner's Mac. The first nine backup checklist items were marked complete. The final check (restored theme, favorites and scratchpad contents) has not been confirmed; verify if desired using disposable data. Lint, build and CI were not independently reported.
 - `src/data/activityCatalog.js` defines eleven available activities: the native creative scratchpad and ten external destinations. The catalog has stable IDs, owning world, derived category, suggested minimum session time, energy, tags and explicit internal/external launch targets. Metadata is validated and immutable. Existing activity session validators are unchanged. Suggested durations and energy are editorial estimates, not external site requirements.
 - `src/engines/recommendation/chooseActivity.js` supplies uniform selection with injected randomness for tests, empty-catalog handling and immediate repeat prevention. `Try an activity` is a new optional button on the overview banner, opening a preview dialog with a reroll and explicit launch link. Existing “I’m bored” random-world navigation remains intact until the full selector is ready. No feedback/history is stored yet, and rerolling does not count as activity completion. Internal launch respects the host base path. External links open only on explicit click, in a new tab with `noopener noreferrer`; no embedding, site scraping or automatic redirects. External content and availability can change. The two external roulette sites choose their own destinations; IdleVerse does not curate those downstream pages.
@@ -356,6 +412,8 @@ Next: theme customization and settings.
 
 ## Phase 05, Step 1a — Dashboard smoke-test correction
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Local result for 05.01: lint completed; 150 of 151 tests passed across 24 test files, with one outdated dashboard assertion failing. All nine manual activity-preview checks were marked complete. The Recovery tests intentionally log render failures and passed. The build was skipped because the test command failed.
 - Updated `tests/IdleVerseApp.test.jsx` to assert both current discovery buttons rather than the retired Project foundation ready label. The tagline and ten-world assertions remain unchanged. No production code, dependencies or browser data changed.
 - Apply with `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_05_Step_01a_Test_Fix.zip -d .` from the project root. Run `npm run check` (151 tests across 24 files expected). The development server can remain running.
@@ -363,6 +421,8 @@ Next: theme customization and settings.
 
 
 ## Phase 05, Step 2 — Persistent activity filters
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Phase 05.01a verified by the owner: all 151 tests passed. Lint/build/CI were not independently reported.
 - Try an activity now has inclusive time ceilings (5, 15, 30, 60 minutes or unlimited), energy ceilings (low, medium, high or any), multi-select categories and destination filters (anywhere, inside IdleVerse or external websites). Categories combine with OR; other constraints combine with AND. All categories start selected. An empty category selection is valid and returns zero matches. Time and energy metadata are estimates for getting started, not guarantees of completion time.
@@ -374,6 +434,8 @@ Next: theme customization and settings.
 
 ## Phase 05, Step 3 — Weighted activity selection
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Smart roulette is the default in Try an activity. Only eligible activities enter the selection pool. Each unseen activity has a base weight of 4; the three most recent ranks have weights of 0.25, 0.5 and 0.75; older ranks gradually recover up to 3. Category balance divides weight by 1 + 0.25 times the number of matching categories in the last five suggestions. With favorite weighting enabled, a favorite world multiplies weight by 1.5, a related category by 1.25, otherwise 1. All eligible alternatives remain possible; this is weighted randomness, not deterministic sorting. Recency refers to suggestion order, not elapsed wall-clock time.
 - Random roulette ignores the weights and gives eligible alternatives equal probability. Both modes exclude the last suggestion if another eligible item exists, even across reopening. A sole eligible activity remains available. Mode and favorite preference changes apply to the next selection; Surprise me clears filters and selects uniformly once without changing the saved mode. Changing filters retains a still-eligible preview.
 - `idleverse:activity-recommendation:v1` stores mode, favorite preference and up to 50 most recent suggestion IDs locally. Adjacent duplicate IDs are not added. This is suggestion history, not external browsing or completion history. Random mode also retains suggestions so Smart mode can use them later. No tracking is sent to a server. Backup/export/restore/reset allowlist and validation include this key. Older backups without it are accepted. Simultaneous tabs can overwrite one another's history; no cross-tab sync or IndexedDB mirror yet. Feedback and dedicated history controls are planned for 05.05.
@@ -382,6 +444,8 @@ Next: theme customization and settings.
 
 
 ## Phase 05, Step 4 — Cosmic reveal and permanent activity exclusions
+
+**Update date:** 2026-12-07 (original patch archive date).
 
 - Phase 05.03: owner confirmed tests passed (174 expected) and marked all eleven manual checks complete. Lint/build not separately reported.
 - Each roulette result now has a themed cosmic orbit and a short CSS reveal. Selection is immediate, with no artificial timer or extra suggestions generated for animation. Both the system reduced-motion preference and the IdleVerse motion toggle are respected. Existing external launch links and host-relative internal routes remain unchanged.
@@ -392,6 +456,8 @@ Next: theme customization and settings.
 
 ### Phase 05 · Step 05 — Activity feedback and history
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Thumbs-up toggles a persistent activity like. Smart roulette doubles the weight for a liked activity; Random and Surprise me ignore likes. Time, energy, category and destination filters and permanent exclusions still take precedence.
 - Blocking an activity removes its like. Restoring an exclusion does not automatically restore an earlier like. The Liked activities manager allows removing likes without having to encounter an activity again.
 - Activity history has separate newest-first suggestion and explicit launch-click lists (up to 50 entries each). Suggestions are not launches; launches do not indicate successful loading or completion. History links are deliberate launches, not roulette selections, so they bypass filters but never offer a blocked destination. Missing catalog entries are labeled unavailable. Ordinary link activation is tracked; browser context-menu openings are not tracked.
@@ -401,6 +467,8 @@ Next: theme customization and settings.
 
 ## Phase 05 completion / Phase 06.01 — Website catalog foundation
 
+**Update date:** 2026-12-07 (original patch archive date).
+
 - Owner confirmed 193/193 tests across 26 files and completed all 13 manual activity-feedback checks. Phase 05 functionality is accepted; the original random-world button remains separate.
 - Phase 06.01 introduces `src/data/websites/websiteCatalog.js`: stable shared activity ID, title/description, canonical HTTPS URL, official destination source URL, category/world, tags, suggested time/energy, optional editorial rating and reviewed date, license assessment, advertising/restriction observations, and link-only embedding policy. Duplicate IDs or canonical URLs are rejected; meaningful paths, query strings and fragments are retained. Inherited destinations are deliberately marked review pending (null date/rating, unknown ads/restrictions, license not assessed); no new live audit is claimed.
 - Early directory preview in The Rabbit Hole provides all ten existing external destinations (no internal scratchpad), case-insensitive multi-word search, category and tag filters, alphabetical or suggested-duration sorting, matching count and empty state. All links open in protected new tabs without embedding. No new destinations or external network requests are introduced by this patch. The larger 50-site manually reviewed catalog is Phase 06.02.
@@ -408,6 +476,8 @@ Next: theme customization and settings.
 - Install over 05.05: `unzip -o ~/Pat/Downloads/Code/IdleVerse_Phase_06_Step_01_Patch.zip -d .`; restart Vite on localhost:5180. Version 06.01. No dependency changes. Test search, category/tag filters, sorting, empty results, links, likes, block/restore and shared roulette exclusions; run `npm run check` (201 expected tests across 28 files, eight new tests). No PGDevHouse changes.
 
 ### Phase 06 · Step 02 — Expanded website catalog and revised development order
+
+**Update date:** 2026-12-08 (original patch archive date).
 
 - Owner confirmed Step 06.01 tests passed and completed all 15 manual checks. The catalog now contains 50 distinct HTTPS website destinations (40 new) plus the internal creative scratchpad, for 51 activities in the Universal Bored Button. Existing IDs, URLs, saved feedback, and history remain unchanged. New content spans interactive oddities, map exploration, creative tools, puzzles, simulations, quizzes, science and ambient audio.
 - `src/data/websites/expandedDestinations.js` holds the new editorial metadata. The catalog uses one activity identity per destination; directory and roulette share it, including permanent blocks and likes. Duration and energy are estimates. Link-only destinations open in protected new tabs, not iframes. External sites may contain advertising, optional paid features, account restrictions or browser-specific requirements.
@@ -417,6 +487,8 @@ Next: theme customization and settings.
 
 ### Phase 06 · Step 03 — Advanced searchable directory
 
+**Update date:** 2026-12-08 (original patch archive date).
+
 - Owner confirmed all Step 06.02 tests passed (205 expected) and completed all ten manual checks. The Mystery Room remains the next world after the Rabbit Hole phases 06–08, retaining Phase 24 card IDs.
 - Directory search normalizes punctuation, case and diacritics, and matches every search token across title, description, category, tags and canonical URL. Optional relevance sorting favors title matches over tag/description matches; existing A–Z and shortest-duration sorts remain available, alongside Z–A and newest recorded launch first.
 - New filters: maximum suggested starting duration, maximum energy requirement, liked sites, recently launched sites and sites absent from recent launch history. All filters combine with category, tag, text and blocked-site visibility. History means the last 50 explicit launch clicks, not lifetime visits, completion or successful page loads. Existing exclusions are not changed by browsing or resetting filters.
@@ -425,6 +497,8 @@ Next: theme customization and settings.
 
 ### Phase 06 · Step 04 — Shared URL safety and duplicate detection
 
+**Update date:** 2026-12-08 (original patch archive date).
+
 - Owner verified Phase 06.03 (213 tests expected) and completed all 12 manual checks. The Mystery Room remains next after Rabbit Hole Phases 06–08.
 - `src/data/websites/websiteUrl.js` centralizes external destination validation for both activity and website catalogs. Only clean HTTPS URLs on the default port with DNS-style hostnames are accepted; credentials, literal IPs, single-label/local/reserved names, malformed authority/escape syntax, controls and encoded backslashes are rejected. This is a conservative catalog policy, not DNS validation, a malware detector, a redirect check or proof of website safety.
 - Duplicate identity normalizes browser URL syntax and ignores `utm_*`, `gclid`, `fbclid` and `msclkid` query keys and empty query/fragment markers. It retains path case, non-root trailing slashes, subdomains, nonempty fragments, meaningful query ordering and encoding. This heuristic is only used for duplicate detection; launch URLs are never stripped of parameters. Both catalogs reject duplicate destination identities even when IDs differ. No automatic merging, redirect resolution or arbitrary URL rewriting. All existing 50 website IDs and canonical launch URLs are unchanged.
@@ -432,6 +506,8 @@ Next: theme customization and settings.
 - Install `IdleVerse_Phase_06_Step_04_Patch.zip` over 06.03; restart Vite on localhost:5180. Version 06.04. Run `npm run check` (222 tests expected across 29 files, nine new regression tests). Next: catalog quality assurance and Phase 06 checkpoint.
 
 ### Phase 06 · Step 05 — Catalog quality assurance and directory checkpoint
+
+**Update date:** 2026-12-08 (original patch archive date).
 
 - Owner confirmed all Step 06.04 tests passed (222 expected) and completed all six manual checks. The Mystery Room (original Phase 24) remains the next world after Rabbit Hole Phases 06–08.
 - The directory now includes a collapsible Catalog review and quality panel with historical page-check coverage, latest recorded review date, pending checks, unknown advertising/access restrictions, unassessed licenses and unrated entries. The Page review status filter combines with existing search, category, time, energy, history and exclusion filters and resets with the other filters. Existing page-check dates remain unchanged; no fresh external requests or hands-on gameplay/advertising/license audits were performed.
@@ -442,12 +518,16 @@ Next: theme customization and settings.
 
 ### Phase 06 · Step 05a — Directory filter design polish
 
+**Update date:** 2026-12-08 (original patch archive date).
+
 - Owner confirmed Phase 06.05 tests pass (230 expected across 30 files) and completed all eight manual checks. Requested a cleaner, more professional filter interface before proceeding to website roulette.
 - The Rabbit Hole now uses a compact search/category toolbar, custom-styled native selects with consistent heights and theme-aware contrast, a collapsible advanced-filter panel, active filter count and individually removable filter chips. Clearing search preserves other filters; resetting filters preserves grid/list view. Advanced filters start collapsed and remain effective when closed. Sort and segmented icon-only grid/list controls are grouped beside the result count. Keyboard labels, native selects, focus indicators, and hidden panel semantics remain intact. No change to filtering algorithms, catalog IDs, shared feedback, history or storage.
 - Added three UI regression tests (expected 233 total across 30 files) and updated existing tests to open advanced controls. Four catalog assertions passed; all 104 JS/JSX and 18 CSS files parsed. A standalone HTML/CSS fixture rendered in Chromium without horizontal overflow at 320, 360, 660 and 1100px in Midnight and Starlight themes; this is a layout check, not a live React integration test. Full Vitest, lint, build and actual app appearance still need local verification.
 - Install `IdleVerse_Phase_06_Step_05a_Filter_Polish.zip` over 06.05. Version 06.05a. No dependencies or package changes. Next: Phase 07 website roulette, followed by Phase 08 collections and Phase 24 The Mystery Room.
 
 ### Phase 06B · Step 01 — Optional Firebase foundation and creator support
+
+**Update date:** 2026-12-08 (original patch archive date).
 
 - Owner approved a new accounts/cloud phase and requested a Buy Me a Coffee donation button. Insert Phase 06B before 07 without renumbering Trello cards. Sequence: 06B.01 configuration/support; 06B.02 authentication service; 06B.03 login/registration UI; 06B.04 Firestore schema and account-scoped security rules; 06B.05 local/cloud synchronization; 06B.06 explicit guest migration and account isolation; 06B.07 profile and account management; 06B.08 security/sync tests and checkpoint. Then finish 07–08 and build The Mystery Room (24).
 - Install `firebase` using `npm install firebase` in the actual project. Existing package files are not replaced by the patch. Copy `.env.example` to `.env.local` if it does not already exist. Firebase console: create a Spark project, register a Web app (no hosting or Analytics required), copy apiKey, authDomain, projectId, appId and messagingSenderId into their corresponding VITE_FIREBASE_* variables. Keep `.env.local` untracked; Vite variables are public in a browser bundle, never use Admin SDK/service-account credentials there. Set development authorized domain `localhost` in Authentication settings before testing sign-in in later steps. Enable Email/Password and Google providers when ready, use your own support email. No paid plan required for this stage.
@@ -458,6 +538,8 @@ Next: theme customization and settings.
 
 ### Phase 06B · Step 02 — Authentication service
 
+**Update date:** 2026-12-08 (original patch archive date).
+
 - Owner reports ready to continue after Firebase console setup; prior 242-test result and donation URL setup are not yet independently confirmed. Keep existing environment configuration, support link, Spark plan and deny-all Firestore rules unchanged.
 - `src/services/cloud/authService.js` adds explicit lazy Firebase Auth initialization against our named IdleVerse app; email/password registration and login, Google popup login with account chooser, logout, password reset, verification email and account refresh, sign-in state subscription and cleanup. `toAccount` returns a minimal immutable profile rather than the SDK user or credential object. Passwords are never trimmed or saved by IdleVerse. Friendly error mapping omits raw SDK details; unknown password-reset addresses have the same service outcome as known ones. Firebase handles credentials and auth persistence.
 - Default auth persistence is browser-session only, with an explicit `remember: true` option for local persistence. Wait for Firebase's initial auth state before attempting sign-in; sign out before changing accounts. Registration requires six characters minimum and Firebase enforces configured password policy. Verification is explicit rather than bundled into registration. The next UI will serialize requests, display errors and expose the remember-me option. No authentication operations are initiated from the dashboard in this step, and no local activity data is transmitted. Real auth, account-specific local data isolation, cloud sync and Firestore permission changes are not yet wired into the UI. Do not deploy an unlocked Firestore database.
@@ -467,11 +549,15 @@ Next: theme customization and settings.
 
 ### Phase 06B · Step 02a — Filter polish recovery
 
+**Update date:** 2026-12-08 (original patch archive date).
+
 - Owner reported 251 passing tests after 06B.02; targeted Vitest run confirmed AuthService has all 12 tests and WebsiteDirectory has only 11 of the expected 14. The installed directory test file is consistent with the pre-polish version.
 - Restore the matching polished directory component, stylesheet and 14-test suite from 06.05a, plus the icon registry from 06B.01 (includes both filter and coffee icons). No app shell, authentication service, Firebase settings, environment files, rules, package files or stored data changed.
 - Install IdleVerse_Phase_06B_Step_02a_Filter_Recovery.zip over 06B.02. Restart Vite on localhost:5180, confirm Advanced filters starts collapsed, then run npm run check (254 expected tests across 33 files). Version remains 06B.02. Full runtime verification pending. Next: 06B.03 account interface.
 
 ### Phase 06B · Step 03 — Account interface
+
+**Update date:** 2026-12-08 (original patch archive date).
 
 - Owner confirmed the filter recovery works. Preserve all recovered Rabbit Hole files and the existing donation configuration. A top-bar account button now opens a theme-aware accessible account dialog from any world. Email registration (password confirmation), login, Google popup, remember me, password reset, verification request/check, sign-out, password visibility, friendly error feedback and guest browsing are connected to the existing auth service.
 - Configured installations initialize Firebase Auth asynchronously on app mount to restore sessions; unconfigured installations never initialize it. Auth listener unsubscribes on unmount. Connection failures can be retried and do not block the rest of the application. Passwords are cleared from the form on submit and mode changes; no credentials are stored by IdleVerse. Closing the dialog does not cancel an in-flight Firebase operation. Verification email is sent only on explicit request. Remember me defaults to off.
@@ -480,6 +566,8 @@ Next: theme customization and settings.
 - Install `IdleVerse_Phase_06B_Step_03_Patch.zip` over 06B.02a; no package or environment changes. Restart localhost:5180; version 06B.03. Test with your own disposable account and enabled Firebase providers; password reset/verification send real emails. Next: Firestore schema and owner-scoped rules, then account isolation and cloud synchronization. The Mystery Room remains next after Rabbit Hole phases 07–08.
 
 ### Phase 06B · Step 04 — Firestore schema and security rules
+
+**Update date:** 2026-12-08 (original patch archive date).
 
 - Owner confirmed live authentication works and all existing tests pass after correcting environment configuration. Keep `.env.local`, donation settings, polished directory and dependency files unchanged.
 - `src/services/cloud/cloudState.js` defines an explicit, lazy cloud repository for eight named sections at `users/{uid}/state/{section}`. No UI calls it yet; guest/account browsing does not upload progress. Records contain schemaVersion, revision, server updatedAt and a JSON payload (max 200,000 UTF-8 bytes enforced by the client). JSON data must be a plain object, contain no binary data or unsupported values, and have bounded nesting. The server checks envelope types/fields and string length, not JSON semantics; future sync adapters must validate each section's domain schema. No public leaderboard, shared records or large artwork.
@@ -490,6 +578,8 @@ Next: theme customization and settings.
 
 
 ### 06B.05 — Account-specific local storage
+
+**Update date:** 2026-12-08 (original patch archive date).
 
 - Prerequisite: 06B.04 verified (276 passing tests). Install `IdleVerse_Phase_06B_Step_05_Patch.zip` and restart Vite; version marker 06B.05. No new dependencies or environment changes. Expected 286 tests across 36 files (six new namespace/backup tests and four application identity-switch tests).
 - Guest mode retains the nine existing localStorage keys and the original `idleverse:local` IndexedDB database. Signed-in accounts use namespaces derived from the encoded Firebase project ID and UID; the IndexedDB database is separately named for each account. No automatic guest copying. Any data saved before this update remains guest data, even if the user was previously signed in.
@@ -503,16 +593,22 @@ Next: theme customization and settings.
 
 ### 06B.05a — Like button visual polish
 
+**Update date:** 2026-12-08 (original patch archive date).
+
 - Owner verified 06B.05 and reported the thumbs-up selected state was too subtle. Both Rabbit Hole directory and Universal Bored Button now use `VerseLikeButton`: a persistent Like/Liked label, outlined/filled thumb, a high-contrast green selected surface in all themes (deep green with white text in Starlight), and stable accessible toggle names and aria-pressed. No new animations; keyboard focus and reduced-motion behavior are preserved. Directory cards use a full-width launch row and separate feedback row to prevent cramped controls, including list view.
 - No changes to recommendation weights, shared likes/blocks, account isolation, Firebase settings, data schema or dependencies. Install `IdleVerse_Phase_06B_Step_05a_Like_Polish.zip` over 06B.05; version remains 06B.05. Run `npm run check`: expected 288 tests across 36 files (two new toggle-label/state tests). Check like/unlike in both interfaces, reload and switch themes. Full React/lint/build verification remains local. Next: 06B.06 cloud synchronization and explicit guest migration after security rule verification.
 
 ### 06B.05b — Persistent liked-button color fix
+
+**Update date:** 2026-12-08 (original patch archive date).
 
 - Fixed a CSS cascade conflict: the generic non-Midnight secondary-button theme rule matched the liked control with equal specificity and could replace its green background after hover ended. `VerseLikeButton` now uses the bare button variant with dedicated styles for both states. The selected background and filled icon are identical during hover, focus and rest; Starlight retains its high-contrast dark green. Color is driven by saved `aria-pressed` state, not a timeout or transient click state.
 - Applies to Rabbit Hole directory and Universal Bored Button. No storage, Firebase, recommendation or dependency changes. Existing regression tests now also check mouse leave, blur and independent styling. Expected 288 tests across 36 files, unchanged from 06B.05a. Chromium standalone CSS fixture reproduced the old conflict and verified click, hover, pointer exit, blur, filled icon and unlike for both contexts in all six themes. This is a browser style fixture, not a full React runtime test. Full `npm run check` remains local verification.
 - Install `IdleVerse_Phase_06B_Step_05b_Persistent_Like_Fix.zip` over 06B.05a and restart Vite if needed; version remains 06B.05. Verify the green state remains after moving the pointer away, switching views and refreshing, and clears only on unlike (or block/reset). Next: cloud synchronization and explicit guest migration after security rule verification.
 
 ### Phase 06B.06 — Opt-in cloud profile synchronization and guest copy
+
+**Update date:** 2026-12-08 (original patch archive date).
 
 - Install over 06B.05b. The account dialog for verified users now offers Enable cloud sync, Check cloud now, Pause sync, version review and explicit guest copy. Guest browsing, sign-in, local account isolation, persistent Like button styling and donations are unchanged. No new application dependencies or environment variables. Version 06B.06.
 - `profileSync.js` normalizes the nine existing local keys into one versioned `localProfile` JSON snapshot. This is an intentional initial atomic snapshot (200,000 UTF-8 bytes max), not an entire IndexedDB backup. Themes, dashboard, sidebar, motion, world favorites/recent visits, activity sessions/scratchpad, statistics, filters and feedback/history sync. Arbitrary IndexedDB records, binary artwork, future game/mystery saves and credentials do not sync. Four preference mirrors are updated when restoring; other local database tables are untouched. Sync metadata is account scoped, excluded from backups and cleared/paused on local restore or reset.
@@ -522,6 +618,8 @@ Next: theme customization and settings.
 - Next: user profile/account management, account/cloud deletion and security checkpoint, then Rabbit Hole roulette and collections, followed by The Mystery Room (Phase 24).
 
 ### Phase 06B.07 — Private explorer profiles and account management
+
+**Update date:** 2026-12-08 (original patch archive date).
 - The signed-in Account panel now contains a theme-aware private profile, editable Firebase Auth display name, linked sign-in method labels, real browser-local statistics and direct access to the existing scoped data management dialog. No public profile, unique username reservation, remote photo loading or new Firestore records are introduced. Names are validated (2–40 Unicode code points, trimmed, normalized; control/format characters rejected), rendered as React text, and changed only on the expected signed-in UID. Password accounts can explicitly request a Firebase reset email for their own account; federated-only accounts use their provider. Existing sync controls remain visible. No dependency, env or Firestore rules changes.
 - Metrics are saved local counts, not lifetime cross-device totals or proof of completed activities. Recent launch count is bounded by the 50-entry history. Tracking remains optional. Local export/reset is scoped and pauses sync before replacing local progress. No destructive cloud/account deletion is added here: current rules prohibit deletion, and deleting an Auth identity before its data would orphan records. Implement and verify a complete deletion workflow before public launch. No public usernames, profiles, messages or presence are available yet.
 - Roadmap: retain Phase 24 Mystery Room immediately after phases 07–08. Future Nexus expansion (35–44): public profiles and unique usernames; friends/requests; community hub; discussion boards; private messaging; notifications; shared challenges; moderation; reputation; social testing. Build moderation, privacy, reporting, anti-spam and age-appropriate protections before public social access. These are planned only.
@@ -530,6 +628,8 @@ Next: theme customization and settings.
 
 
 ### Phase 06B.08 — Security and release-readiness checkpoint
+
+**Update date:** 2026-12-08 (original patch archive date).
 - Refreshing verified email status now forces a fresh Firebase ID token and rejects a changed account both after reload and after token refresh. Tokens remain inside the SDK; no token is added to account DTOs. Cloud record decoding rejects unexpected fields and over-limit raw UTF-8 payloads before JSON parsing. Rules and allowed sections are unchanged.
 - Five new automated tests (3 Auth, 2 cloud state); expected 316 tests across 38 files if 06B.07 has all 311 tests. The separate local Firestore rules script now has 34 assertions, including bidirectional isolation and denied nested/public writes. Run the emulator with demo-idleverse only. No production rules are deployed by this patch. Version 06B.08; no new mandatory dependencies or environment changes.
 - Install over 06B.07, run `npm run check`, then `npx firebase-tools emulators:exec --config firebase.emulator.json --project demo-idleverse --only firestore "node scripts/check-firestore-rules.mjs"` (install compatible rules testing library and Java 21 if needed). Verify real email verification, two distinct test accounts, two browser profiles for same-account sync, guest isolation, conflict review, pause and offline recovery. Do not test with irreplaceable data. Close other tabs before a restore. Publish only the tested rules; verify the production console matches the local file.
@@ -537,6 +637,8 @@ Next: theme customization and settings.
 - Next development: Phase 07 website roulette, Phase 08 website favorites/collections, Phase 24 Mystery Room, then remaining phases and future Nexus 35–44. Account-deletion and public-launch readiness remain tracked separately.
 
 ### Phase 07.01 — Dedicated website roulette and shared visit history
+
+**Update date:** 2026-12-08 (original patch archive date).
 - Start Phase 07 after the 06B.08 application test checkpoint. Firestore emulator and live account verification remain separate release requirements, along with account deletion and privacy disclosures.
 - The Rabbit Hole has a compact Browse directory / Website roulette switch. The directory remains the default. Roulette uses the 50 existing canonical external activity IDs, the shared Smart/Random engine, existing account-scoped recommendation data, and the persistent green Like button. It never selects internal activities or blocked sites. Changing category clears the current result, does not record a suggestion, and does not affect the universal activity filters. The mode is shared with the Universal Bored Button. No new storage keys, rules, dependencies, or cloud schema changes are introduced.
 - Suggestions are recorded only after an explicit draw (including a replacement after blocking); launches are recorded on explicit link clicks before opening a new tab, not verified visits. Both histories reuse the existing 50-entry records already included in backup and optional cloud sync. The last five website entries of each are shown in the roulette history panel. Category selection and current result are view-local; switching tools remounts their local filters, but saved feedback and history remain shared. Simultaneous tab writes remain unsupported. The existing opt-in cloud sync behavior is unchanged.
@@ -544,15 +646,32 @@ Next: theme customization and settings.
 - Install changed-files ZIP over 06B.08 and run `npm run check`. Expected 324 tests in 39 files (8 new). Full application tests, lint/build and live cloud checks require local verification. Next: Phase 07.02 scoring refinements, 07.03 recency settings, 07.04 tiny-pool behavior, 07.05 reproducible draws and checkpoint; then Phase 08 collections and Phase 24 Mystery Room.
 
 ### Phase 07.02 — Website Smart scoring refinements
+
+**Update date:** 2026-12-08 (original patch archive date).
 - Website roulette extends the existing Smart selection weights with a soft repeat-frequency penalty (last 12 shared suggestions, extra occurrences only), a five-website-launch cooldown (0.40 to 0.88 weight, then no penalty), and a hostname variety factor (last three known external suggestions; leading www. ignored for comparison). These are bounded-history heuristics, not time-based tracking or lifetime analytics. No external requests are needed. The universal activity roulette retains its previous scoring; Random mode remains uniform among eligible alternatives. Likes, favorite affinity, category filters, permanent exclusions and immediate-repeat prevention retain their existing meaning. Every eligible alternative retains a nonzero Smart weight; small pools can still repeat. No new persistence fields, schema, rules or dependencies.
 - UI copy explains the updated Smart scoring. Version 07.02. Install over 07.01 and run `npm run check`; expected 333 tests across 40 files (nine new scoring tests). Verify Smart and Random modes, filtered draws and persistent feedback in Rabbit Hole. Next: configurable recency prioritization. Phase 24 Mystery Room remains after 07–08; public launch security and deletion remain separate requirements.
 
 ### Phase 07.03 — Configurable website Smart preferences
+
+**Update date:** 2026-12-08 (original patch archive date).
 - Expand Smart preferences inside Rabbit Hole website roulette to choose recency Off, Balanced (default), or Strong; separately toggle the liked-site boost and category/hostname variety. Off removes suggestion novelty, repeat frequency and launch cooldown multipliers; Strong squares these multipliers, increasing relative preference for older/unseen sites. Variety remains an independent control; the existing shared favorite-world preference still applies. Random ignores all weighting; exclusions and immediate-repeat protection remain unconditional when alternatives exist. Restoring Smart defaults never clears likes, exclusions or history. Settings changes do not automatically draw a website.
 - Website-only settings are stored as an optional validated `websitePreferences` object in the existing account-scoped activity recommendation record. Defaults are omitted to preserve old record shapes and avoid unnecessary cloud conflicts. Invalid optional local settings normalize independently without erasing valid exclusions. Backups and opt-in profile sync accept validated custom settings; older application versions may drop the new optional property when saving, so update all devices before syncing. No new storage keys, Firestore rules or dependencies. Shared mode and favorite-world preference are unchanged; universal activity scoring is unchanged.
 - Install changed-files ZIP over 07.02. Version 07.03. Run `npm run check`; expected 342 tests across 40 files (4 scoring, 2 persistence, 2 UI, 1 cloud profile). Verify preferences persist, are inactive in Random, and restore defaults preserves feedback. 1,200 seeded draws across all 12 combinations passed standalone Node checks; 131 JS/JSX/MJS and 21 CSS files parsed. Full application suite and live cloud sync still need local verification. Next: tiny-pool and fallback behavior, then algorithm checkpoint; Phase 08 collections and Phase 24 Mystery Room follow. Public-launch security and account deletion remain separate requirements.
 
 ### Phase 07.04 — Small selection pools and explicit recovery
+
+**Update date:** 2026-12-08 (original patch archive date).
 - Category options now show the number of eligible websites. Empty, one-site and two-site pools have specific guidance; the two-site pool alternates in either mode, and the single-site result cannot be rerolled until another eligible website is available. An empty external catalog is distinguished from a fully excluded pool. The strict pool helper computes eligible external destinations, category counts and category-scoped exclusions. Blocking the current result recomputes the pool from the new exclusions before any replacement draw. No automatic category widening, exclusion expiry, fallback to internal activities, or scoring changes.
 - Use all categories is an explicit action when a small category has alternatives elsewhere; it clears the displayed result without drawing or recording history. Restore excluded websites lists the blocked external sites in the selected category (all categories lists all known blocked external sites). Restore one named site at a time, explicitly returning it to both roulette engines. Restoration preserves other exclusions, likes, history, category and current eligible result; it does not restore an old Like or draw automatically. Unknown and internal exclusions remain untouched. Account scope, backup and cloud sync use the existing recommendation record; no schema, dependency, or Firebase changes.
 - Install `IdleVerse_Phase_07_Step_04_Patch.zip` over 07.03. Version 07.04. Run `npm run check`: expected 351 tests across 40 files (4 pool/algorithm tests and 5 UI tests). Verify zero/one/two-site guidance, category widening, individual restoration, unchanged history and guest/account isolation. Standalone Node verification passed 284 pool/recovery assertions and 1,400 attempted draws (including intentionally empty pools); 134 JS/JSX/MJS and 21 CSS files parsed. Full React tests, lint/build and live Firebase checks remain local. Next: 07.05 recommendation algorithm testing, then completion checkpoint, Phase 08 collections and Phase 24 Mystery Room. Public launch security and deletion remain separate requirements.
+
+
+### Phase 07.05 — Recommendation algorithm regression testing
+
+**Updated:** 2026-12-08 14:24:25 UTC
+
+- Owner confirmed 351 tests passed for 07.04 and all nine manual checklist items were completed.
+- Added eight deterministic regression tests covering strict category/exclusion eligibility across all 12 Smart preference combinations and both modes; empty pools; singleton and two-site pools; invalid random values; exact uniform Random intervals and 2:1 Like weighting; reproducible seeded sequences with frozen inputs; and finite positive weights under repeated history. No selection or persistence behavior changed.
+- All eight new test bodies passed independently using Node test runner with only the runner import substituted. The full Vitest/React suite, lint and production build still require the owner’s local dependencies. Expected 359 tests across 41 files.
+- Retrospectively dated all 54 previous releases using original patch archive metadata. New entries use UTC timestamps; exact historical time zones and installation times are not known.
+- Install `IdleVerse_Phase_07_Step_05_Patch.zip` over 07.04; version 07.05. Run `npm run check`. No new dependencies, package changes, schema changes or Firebase changes. Next: Phase 07 completion checkpoint, then Phase 08 collections and Phase 24 Mystery Room. Public-launch security and account deletion remain separate requirements.
