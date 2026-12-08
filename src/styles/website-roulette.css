@@ -1,0 +1,31 @@
+.iv-root .iv-rabbit-views { display:flex; flex-wrap:wrap; gap:5px; width:fit-content; max-width:100%; margin:24px 0 18px; padding:5px; border:1px solid var(--iv-line); background:var(--iv-surface); border-radius:12px; }
+.iv-root .iv-rabbit-views button, .iv-root .iv-web-roll-mode button { display:flex; align-items:center; justify-content:center; gap:9px; padding:10px 15px; background:transparent; color:var(--iv-muted); border:1px solid transparent; border-radius:8px; font:inherit; font-weight:600; cursor:pointer; }
+.iv-root .iv-rabbit-views button[aria-pressed=true], .iv-root .iv-web-roll-mode button[aria-pressed=true] { color:var(--iv-accent); background:color-mix(in srgb,var(--iv-accent) 12%,var(--iv-surface)); border-color:color-mix(in srgb,var(--iv-accent) 32%,transparent); }
+.iv-root .iv-rabbit-views button:focus-visible, .iv-root .iv-web-roll-mode button:focus-visible, .iv-root .iv-web-roll-history summary:focus-visible, .iv-root .iv-web-roll-actions a:focus-visible { outline:2px solid var(--iv-focus); outline-offset:3px; }
+.iv-root .iv-website-roulette { container-type:inline-size; display:grid; gap:16px; margin:18px 0 28px; color:var(--iv-text); }
+.iv-root .iv-web-roll-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+.iv-root .iv-web-roll-heading h3 { font-size:var(--iv-type-section); margin:5px 0; }
+.iv-root .iv-web-roll-heading p:not(.iv-kicker) { color:var(--iv-muted); }
+.iv-root .iv-web-roll-count { color:var(--iv-accent); font-size:12px; font-weight:600; border:1px solid var(--iv-line); padding:8px 12px; border-radius:999px; }
+.iv-root .iv-web-roll-body { display:grid; grid-template-columns:minmax(0, .8fr) minmax(0,1.2fr); border:1px solid var(--iv-line); border-radius:var(--iv-radius-panel); background:var(--iv-surface); overflow:hidden; }
+.iv-root .iv-web-roll-controls { display:flex; flex-direction:column; align-items:stretch; gap:16px; padding:clamp(16px,3vw,28px); min-width:0; }
+.iv-root .iv-web-roll-mode { display:flex; background:var(--iv-bg); border:1px solid var(--iv-line); border-radius:10px; padding:4px; gap:4px; }
+.iv-root .iv-web-roll-mode button { flex:1; padding:10px 6px; min-width:0; }
+.iv-root .iv-web-roll-note { color:var(--iv-muted); font-size:12px; line-height:1.65; margin:0; }
+.iv-root .iv-web-roll-spin { display:flex; align-items:center; justify-content:center; gap:9px; margin-top:auto; min-height:46px; }
+.iv-root .iv-web-roll-result { min-width:0; display:flex; flex-direction:column; justify-content:center; gap:16px; padding:clamp(16px,3vw,28px); background:radial-gradient(ellipse at 80% 0%,color-mix(in srgb,var(--iv-accent) 11%,transparent),transparent 70%),var(--iv-bg); border-inline-start:1px solid var(--iv-line); }
+.iv-root .iv-web-roll-result h4 { font-size:clamp(22px,3vw,30px); margin:0; overflow-wrap:anywhere; }
+.iv-root .iv-web-roll-result p:not(.iv-kicker) { color:var(--iv-muted); line-height:1.65; }
+.iv-root .iv-web-roll-empty { text-align:center; display:grid; gap:12px; justify-items:center; padding:12px 0; }
+.iv-root .iv-web-roll-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.iv-root .iv-web-roll-actions a { flex:1 1 100%; text-decoration:none; display:flex; align-items:center; justify-content:center; gap:8px; }
+.iv-root .iv-web-roll-actions button { flex:1 1 auto; display:flex; gap:7px; align-items:center; justify-content:center; min-height:40px; }
+.iv-root .iv-web-roll-history { padding:15px 18px; border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); background:var(--iv-surface); }
+.iv-root .iv-web-roll-history summary { cursor:pointer; font-weight:600; }
+.iv-root .iv-web-roll-history summary svg { vertical-align:middle; margin-right:6px; }
+.iv-root .iv-web-roll-history-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; margin:16px 0; }
+.iv-root .iv-web-roll-history-grid h4 { font-size:13px; margin:0 0 8px; }
+.iv-root .iv-web-roll-history-grid ol { margin:0; padding-left:22px; color:var(--iv-muted); font-size:13px; }
+.iv-root .iv-web-roll-history-grid li { padding:4px 0; overflow-wrap:anywhere; }
+.iv-root .iv-web-roll-history-grid small { margin-left:8px; }
+@container (max-width:620px) { .iv-root .iv-web-roll-body, .iv-root .iv-web-roll-history-grid { grid-template-columns:1fr; } .iv-root .iv-web-roll-result { border-inline-start:0; border-top:1px solid var(--iv-line); } }

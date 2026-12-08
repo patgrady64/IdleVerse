@@ -1,13 +1,15 @@
+import { useStorageScope } from '../services/storage/StorageScope.jsx';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { STATISTICS_KEY, addActivity, clearStatistics, normalizeStatistics, readStatistics } from '../data/activityStatistics.js';
 
-function load() {
-  try { return { statistics: readStatistics(window.localStorage), durable: true }; }
+function load(storage) {
+  try { return { statistics: readStatistics(storage), durable: true }; }
   catch { return { statistics: normalizeStatistics(null), durable: false }; }
 }
 
 export default function useActivityStatistics(worldId) {
-  const [state, setState] = useState(load);
+  const { storage } = useStorageScope();
+  const [state, setState] = useState(() => load(storage));
   const current = useRef(state.statistics);
   const lastWorld = useRef(null);
   const clearedAt = useRef(0);
@@ -16,10 +18,10 @@ export default function useActivityStatistics(worldId) {
     if (next === current.current) return;
     current.current = next;
     let durable = false;
-    try { window.localStorage.setItem(STATISTICS_KEY, JSON.stringify(next)); durable = true; }
+    try { storage.setItem(STATISTICS_KEY, JSON.stringify(next)); durable = true; }
     catch { /* Statistics remain available for this session. */ }
     setState({ statistics: next, durable });
-  }, []);
+  }, [storage]);
   const enabled = state.statistics.enabled;
 
   useEffect(() => {

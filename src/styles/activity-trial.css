@@ -57,7 +57,6 @@
 
 /* Explicit likes and separate suggestion / launch history. */
 .iv-root .iv-activity-like { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; font-size: 13px; }
-.iv-root .iv-activity-like[aria-pressed=true] { border-color: var(--iv-accent); color: var(--iv-accent); background: rgba(var(--iv-rgb, 153,120,248), .12); }
 .iv-root .iv-activity-history { display: grid; gap: 14px; }
 .iv-root .iv-activity-history section { min-width: 0; }
 .iv-root .iv-activity-history-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px; }

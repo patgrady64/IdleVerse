@@ -73,8 +73,9 @@
 .iv-root .iv-directory-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:auto; }
 .iv-root .iv-directory-tags button { background:var(--iv-bg); border:1px solid var(--iv-line); border-radius:999px; color:var(--iv-accent); font-size:11px; padding:4px 9px; }
 .iv-root .iv-directory-actions { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
-.iv-root .iv-directory-actions a { text-decoration:none; flex:1; white-space:nowrap; }
-.iv-root .iv-directory-actions button[aria-pressed=true] { border-color:var(--iv-accent); color:var(--iv-accent); }
+.iv-root .iv-directory-actions a { text-decoration:none; flex:1 1 100%; white-space:nowrap; }
+.iv-root .iv-directory-actions .iv-like-button { flex:1 1 auto; }
+.iv-root .iv-directory-actions button:not(.iv-like-button) { min-width:44px; }
 .iv-root .iv-directory-empty { display:grid; justify-items:center; gap:10px; text-align:center; margin:16px 0; padding:32px; background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); color:var(--iv-muted); }
 .iv-root .iv-directory-empty h4 { margin:0; color:var(--iv-text); font-size:18px; }
 @container (max-width:480px) {

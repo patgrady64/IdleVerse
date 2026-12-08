@@ -14,7 +14,7 @@ function fixture(value = null) {
 }
 describe('Cloud state foundation', () => {
   it('accepts only supported JSON objects and round-trips nested arrays', () => {
-    expect(CLOUD_SECTIONS).toHaveLength(8);
+    expect(CLOUD_SECTIONS).toHaveLength(9);
     const value = { nested: [[1, true, null, 'hello']] };
     expect(decodeCloudRecord({ ...record(), payload: encodeCloudPayload(value) }).value).toEqual(value);
   });
@@ -78,5 +78,23 @@ describe('Cloud state foundation', () => {
     transaction.get.mockImplementationOnce(async () => { auth.currentUser = { uid: 'bob', emailVerified: true }; return snap(null); });
     await expect(service.save('alice', 'preferences', {}, 0)).rejects.toMatchObject({ code: 'cloud/account-changed' });
     expect(transaction.set).not.toHaveBeenCalled();
+  });
+});
+
+
+describe('Cloud record security regression checks', () => {
+  it('rejects unexpected fields and oversized raw payloads before normalization', () => {
+    expect(() => decodeCloudRecord({ ...record(), extra: true })).toThrow(/Unsupported/);
+    expect(() => decodeCloudRecord({ ...record(), payload: ' '.repeat(200001) + '{}' })).toThrow(/bytes/);
+  });
+  it('does not return a successful write result to a switched identity', async () => {
+    const { auth, service, sdk, transaction } = fixture();
+    sdk.runTransaction.mockImplementationOnce(async (_, callback) => {
+      const result = await callback(transaction);
+      auth.currentUser = { uid: 'bob', emailVerified: true };
+      return result;
+    });
+    await expect(service.save('alice', 'preferences', {}, 0)).rejects.toMatchObject({ code: 'cloud/account-changed' });
+    expect(transaction.set).toHaveBeenCalledWith('users/alice/state/preferences', expect.anything());
   });
 });

@@ -35,5 +35,18 @@ try {
   await assertFails(getDocs(collection(alice, 'users', 'alice', 'state')));
   await assertFails(deleteDoc(ref(alice)));
   await assertFails(setDoc(doc(alice, 'users', 'alice'), { name: 'Alice' }));
-  console.log('22 Firestore emulator rule assertions passed.');
+  await assertSucceeds(setDoc(ref(alice, 'alice', 'localProfile'), data()));
+  await assertSucceeds(getDoc(ref(alice, 'alice', 'localProfile')));
+  await assertFails(getDoc(ref(bob, 'alice', 'localProfile')));
+  await assertFails(setDoc(ref(bob, 'alice', 'localProfile'), data(2)));
+  // Both owners can use their own records, but neither may read or create the other's.
+  await assertSucceeds(setDoc(ref(bob, 'bob', 'localProfile'), data()));
+  await assertSucceeds(getDoc(ref(bob, 'bob', 'localProfile')));
+  await assertFails(getDoc(ref(alice, 'bob', 'localProfile')));
+  await assertFails(setDoc(ref(alice, 'bob', 'mysteryProgress'), data()));
+  await assertFails(getDoc(ref(guest, 'bob', 'localProfile')));
+  await assertFails(deleteDoc(ref(bob, 'alice', 'localProfile')));
+  await assertFails(setDoc(doc(alice, 'publicProfiles', 'alice'), { name: 'Alice' }));
+  await assertFails(setDoc(doc(alice, 'users', 'alice', 'state', 'localProfile', 'extra', 'record'), data()));
+  console.log('34 Firestore emulator rule assertions passed.');
 } finally { await env.cleanup(); }

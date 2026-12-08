@@ -230,3 +230,23 @@ describe('Activity likes and history', () => {
     expect(screen.getByRole('button', { name: 'Clear launches' })).toBeDisabled();
   });
 });
+
+
+it('uses a labeled like toggle in roulette and updates it immediately in both directions', () => {
+  renderTrial({ catalog: [native] });
+  const getLike = () => screen.getByRole('button', { name: 'Like activity' });
+  expect(getLike()).toHaveTextContent(/^Like$/);
+  expect(getLike()).toHaveAttribute('aria-pressed', 'false');
+  fireEvent.click(getLike());
+  expect(getLike()).toHaveTextContent(/^Liked$/);
+  expect(getLike()).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.mouseLeave(getLike());
+  fireEvent.blur(getLike());
+  expect(getLike()).toHaveAttribute('aria-pressed', 'true');
+  expect(getLike()).not.toHaveClass('iv-button--secondary');
+  expect(loadActivityRecommendation().likedIds).toContain(native.id);
+  fireEvent.click(getLike());
+  expect(getLike()).toHaveTextContent(/^Like$/);
+  expect(getLike()).toHaveAttribute('aria-pressed', 'false');
+  expect(loadActivityRecommendation().likedIds).not.toContain(native.id);
+});

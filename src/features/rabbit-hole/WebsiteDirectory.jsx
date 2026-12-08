@@ -1,5 +1,7 @@
+import { useStorageScope } from '../../services/storage/StorageScope.jsx';
 import { useId, useRef, useState } from 'react';
 import VerseButton from '../../components/VerseButton.jsx';
+import VerseLikeButton from '../../components/VerseLikeButton.jsx';
 import VerseIcon from '../../components/VerseIcon.jsx';
 import { activityCatalog } from '../../data/activityCatalog.js';
 import { auditWebsiteCatalog } from '../../data/websites/catalogQuality.js';
@@ -27,7 +29,8 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
   const [review, setReview] = useState('all');
   const [view, setView] = useState('grid');
   const [showBlocked, setShowBlocked] = useState(false);
-  const [preferences, setPreferences] = useState(loadActivityRecommendation);
+  const { storage } = useStorageScope();
+  const [preferences, setPreferences] = useState(() => loadActivityRecommendation(storage));
   const [saved, setSaved] = useState(true);
   const [feedback, setFeedback] = useState('');
   const [advancedOpen, setAdvancedOpen] = useState(false);
@@ -53,7 +56,7 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
   const hasChanges = Boolean(query || activeFilters.length || sort !== 'title');
   function update(next, message) {
     setPreferences(next);
-    setSaved(saveActivityRecommendation(next));
+    setSaved(saveActivityRecommendation(next, storage));
     if (message) setFeedback(message);
   }
   function resetFilters() { setQuery(''); setCategory('all'); setTag('all'); setSort('title'); setMaxMinutes(null); setMaxEnergy('any'); setStatus('all'); setReview('all'); setShowBlocked(false); }
@@ -123,7 +126,7 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
         <p className="iv-directory-review">{site.reviewedOn ? `Page checked ${site.reviewedOn}` : 'Page check pending'} · Link only</p>
         <div className="iv-directory-actions">{blocked ? <><span className="iv-directory-note">Blocked from roulette</span><VerseButton variant="secondary" aria-label={`Restore ${site.title}`} onClick={() => update(unblockActivity(preferences, site.id), `${site.title} restored to roulette.`)}>Restore</VerseButton></> : <>
           <a className="iv-button iv-button--primary" href={site.canonicalUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${site.title}`} onClick={() => update(rememberActivityLaunch(preferences, site.id))}>Open website <span aria-hidden="true">↗</span></a>
-          <VerseButton variant="secondary" aria-label={`Like ${site.title}`} title={liked ? 'Remove like' : 'Like activity'} aria-pressed={liked} onClick={() => update(toggleActivityLike(preferences, site.id), liked ? `${site.title} removed from likes.` : `${site.title} liked.`)}><VerseIcon name="thumbs-up" size={17} /></VerseButton>
+          <VerseLikeButton liked={liked} label={`Like ${site.title}`} onClick={() => update(toggleActivityLike(preferences, site.id), liked ? `${site.title} removed from likes.` : `${site.title} liked.`)} />
           <VerseButton variant="secondary" aria-label={`Block ${site.title}`} title="Never suggest again" onClick={() => { update(blockActivity(preferences, site.id), `${site.title} blocked from roulette.`); searchRef.current?.focus(); }}><VerseIcon name="thumbs-down" size={17} /></VerseButton>
         </>}</div>
       </article>;

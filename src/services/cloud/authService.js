@@ -22,6 +22,8 @@ const messages = {
   'auth/account-exists-with-different-credential': 'Try the sign-in method you originally used for this account.',
   'auth/no-current-user': 'Sign in before performing this action.',
   'auth/invalid-api-key': 'Cloud account configuration is invalid. Contact support.',
+  'auth/invalid-display-name': 'Enter a display name between 2 and 40 characters without control characters.',
+  'auth/account-changed': 'Your account changed. Reopen your profile and try again.',
   'auth/already-signed-in': 'Sign out before signing in to another account.',
 };
 
@@ -54,6 +56,12 @@ function emailAddress(value) {
   const email = typeof value === 'string' ? value.trim() : '';
   if (!/^[^\s@]+@[^\s@]+$/.test(email)) throw new IdleVerseAuthError('auth/invalid-email');
   return email;
+}
+
+export function validateDisplayName(value) {
+  const name = typeof value === 'string' ? value.trim().normalize('NFC') : '';
+  if ([...name].length < 2 || [...name].length > 40 || /[\p{Cc}\p{Cf}\p{Zl}\p{Zp}]/u.test(name)) throw new IdleVerseAuthError('auth/invalid-display-name');
+  return name;
 }
 
 function checkPassword(value, registration = false) {
@@ -130,7 +138,32 @@ export function createAuthService(auth, sdk) {
         await auth.authStateReady();
         const user = requireUser();
         await sdk.reload(user);
+        if (auth.currentUser?.uid !== user.uid) throw new IdleVerseAuthError('auth/account-changed');
+        // Firestore rules use the token claim, not only the refreshed User object.
+        if (auth.currentUser.emailVerified === true) await sdk.getIdToken(auth.currentUser, true);
+        if (auth.currentUser?.uid !== user.uid) throw new IdleVerseAuthError('auth/account-changed');
         return toAccount(auth.currentUser);
+      });
+    },
+    async changeDisplayName(uid, value) {
+      return run(async () => {
+        const displayName = validateDisplayName(value);
+        await auth.authStateReady();
+        const user = requireUser();
+        if (user.uid !== uid) throw new IdleVerseAuthError('auth/account-changed');
+        await sdk.updateProfile(user, { displayName });
+        if (auth.currentUser?.uid !== uid) throw new IdleVerseAuthError('auth/account-changed');
+        return toAccount(auth.currentUser);
+      });
+    },
+    async requestAccountPasswordReset(uid) {
+      return run(async () => {
+        await auth.authStateReady();
+        const user = requireUser();
+        if (user.uid !== uid) throw new IdleVerseAuthError('auth/account-changed');
+        if (!user.providerData?.some(provider => provider.providerId === 'password')) throw new IdleVerseAuthError('auth/operation-not-allowed');
+        await sdk.sendPasswordResetEmail(auth, emailAddress(user.email));
+        if (auth.currentUser?.uid !== uid) throw new IdleVerseAuthError('auth/account-changed');
       });
     },
     async signOut() {

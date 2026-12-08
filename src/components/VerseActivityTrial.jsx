@@ -1,7 +1,9 @@
+import { useStorageScope } from '../services/storage/StorageScope.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import VerseDialog from './VerseDialog.jsx';
 import VerseButton from './VerseButton.jsx';
+import VerseLikeButton from './VerseLikeButton.jsx';
 import VerseIcon from './VerseIcon.jsx';
 import { activityCatalog } from '../data/activityCatalog.js';
 import { activityCategories, defaultActivityFilters, filterActivities, loadActivityFilters, normalizeActivityFilters, saveActivityFilters, timeOptions } from '../data/activityFilters.js';
@@ -10,15 +12,16 @@ import { blockActivity, clearActivityHistory, excludeBlockedActivities, loadActi
 import { getRouteHref } from '../app/routeNavigation.js';
 
 export default function VerseActivityTrial({ basePath = '/', onClose, catalog = activityCatalog, random = Math.random, favoriteWorlds = [] }) {
-  const [filters, setFilters] = useState(loadActivityFilters);
+  const { storage } = useStorageScope();
+  const [filters, setFilters] = useState(() => loadActivityFilters(storage));
   const [selection, setSelection] = useState(() => {
-    const preferences = loadActivityRecommendation();
+    const preferences = loadActivityRecommendation(storage);
     const selected = chooseActivity({ catalog: filterActivities(catalog, filters), previousId: preferences.recent[0], random, ...preferences, favoriteWorlds, referenceCatalog: catalog });
     return { selected, preferences: rememberRecommendation(preferences, selected?.id) };
   });
   const { selected, preferences } = selection;
   const [recommendationSaved, setRecommendationSaved] = useState(true);
-  useEffect(() => { setRecommendationSaved(saveActivityRecommendation(preferences)); }, [preferences]);
+  useEffect(() => { setRecommendationSaved(saveActivityRecommendation(preferences, storage)); }, [preferences, storage]);
   const [saved, setSaved] = useState(true);
   const [showBlocked, setShowBlocked] = useState(false);
   const [showHistory, setShowHistory] = useState(false);
@@ -54,7 +57,7 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
   function recordLaunch(id) {
     const nextPreferences = rememberActivityLaunch(preferences, id);
     // Persist before a native navigation can unmount the dialog.
-    setRecommendationSaved(saveActivityRecommendation(nextPreferences));
+    setRecommendationSaved(saveActivityRecommendation(nextPreferences, storage));
     setSelection({ selected, preferences: nextPreferences });
   }
   function toggleLike(id) {
@@ -86,7 +89,7 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
     const normalized = normalizeActivityFilters(next);
     const pool = filterActivities(allowed, normalized);
     setFilters(normalized);
-    setSaved(saveActivityFilters(normalized));
+    setSaved(saveActivityFilters(normalized, storage));
     if (reroll || !pool.some(activity => activity.id === current?.id)) pick(pool, reroll ? 'random' : preferences.mode);
   }
   function toggleCategory(category, checked) {
@@ -126,7 +129,7 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
       <div className="iv-activity-tags"><span>{current.category}</span><span>Try for {current.minMinutes}+ min</span><span>{current.energy} energy</span></div>
       {external && <p className="iv-activity-external">Opens {new URL(current.launch.url).hostname} in a new tab. External sites have their own content, privacy practices and availability.</p>}
       </div>
-      <VerseButton className="iv-activity-like" variant="secondary" aria-label="Like activity" aria-pressed={preferences.likedIds.includes(current.id)} onClick={() => toggleLike(current.id)}><VerseIcon name="thumbs-up" size={17} /> {preferences.likedIds.includes(current.id) ? 'Liked · Remove like' : 'Like activity'}</VerseButton>
+      <VerseLikeButton className="iv-activity-like" liked={preferences.likedIds.includes(current.id)} onClick={() => toggleLike(current.id)} />
       <VerseButton className="iv-activity-dislike" variant="secondary" onClick={dislikeCurrent}><VerseIcon name="thumbs-down" size={17} /> Not interested · Never suggest again</VerseButton>
     </div> : <p role="status">{!catalog.length ? 'No activities are available yet. Return to your worlds to explore.' : !allowed.length ? 'All activities are blocked. Restore an activity below to use roulette again.' : 'No activities match your filters. Change the filters or choose Surprise me. Blocked activities will remain excluded.'}</p>}
     <div className="iv-activity-blocklist">

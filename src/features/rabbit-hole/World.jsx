@@ -1,9 +1,20 @@
+import { useState } from 'react';
 import WorldPage from '../../layouts/WorldPage.jsx';
+import VerseIcon from '../../components/VerseIcon.jsx';
 import WebsiteDirectory from './WebsiteDirectory.jsx';
+import WebsiteRoulette from './WebsiteRoulette.jsx';
 import '../../styles/website-directory.css';
+import '../../styles/website-roulette.css';
 
-const activities = ['Website roulette', 'Internet oddities', 'Website collections'];
+const activities = ['Internet oddities', 'Website collections'];
 
 export default function World(props) {
-  return <WorldPage {...props} activities={activities} number={1}><WebsiteDirectory /></WorldPage>;
+  const [view, setView] = useState('directory');
+  return <WorldPage {...props} activities={activities} number={1}>
+    <div className="iv-rabbit-views" role="group" aria-label="Rabbit Hole tools">
+      <button type="button" aria-pressed={view === 'directory'} onClick={() => setView('directory')}><VerseIcon name="grid" size={19}/> Browse directory</button>
+      <button type="button" aria-pressed={view === 'roulette'} onClick={() => setView('roulette')}><VerseIcon name="shuffle" size={19}/> Website roulette</button>
+    </div>
+    {view === 'directory' ? <WebsiteDirectory /> : <WebsiteRoulette />}
+  </WorldPage>;
 }

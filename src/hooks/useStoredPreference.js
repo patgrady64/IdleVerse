@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { preferenceStore } from '../services/storage/preferences.js';
+import { useStorageScope } from '../services/storage/StorageScope.jsx';
 
 // Explicit writes are immediate; asynchronous recovery cannot replace a newer choice.
 export default function useStoredPreference(key) {
+  const { preferences: preferenceStore } = useStorageScope();
   const [value, setValue] = useState(() => preferenceStore.read(key));
   const [durable, setDurable] = useState(true);
   const current = useRef(value);
@@ -21,7 +22,7 @@ export default function useStoredPreference(key) {
       setDurable(result.durable);
     });
     return () => { active = false; mounted.current = false; };
-  }, [key]);
+  }, [key, preferenceStore]);
   function update(next) {
     const started = ++revision.current;
     const result = preferenceStore.write(key, typeof next === 'function' ? next(current.current) : next);

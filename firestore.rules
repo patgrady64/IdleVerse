@@ -8,7 +8,7 @@ service cloud.firestore {
     function knownSection(section) {
       return section in ['preferences', 'worldActivity', 'activitySessions',
         'activityStatistics', 'recommendations', 'websiteCollections',
-        'gameProgress', 'mysteryProgress'];
+        'gameProgress', 'mysteryProgress', 'localProfile'];
     }
     function validRecord() {
       let d = request.resource.data;

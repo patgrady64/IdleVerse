@@ -16,7 +16,9 @@ function fixture() {
     signInWithPopup: vi.fn().mockResolvedValue({ user }),
     sendPasswordResetEmail: vi.fn().mockResolvedValue(undefined),
     sendEmailVerification: vi.fn().mockResolvedValue(undefined),
+    updateProfile: vi.fn(async (target, update) => Object.assign(target, update)),
     reload: vi.fn().mockResolvedValue(undefined),
+    getIdToken: vi.fn().mockResolvedValue("private-id-token"),
     signOut: vi.fn().mockResolvedValue(undefined),
     onAuthStateChanged: vi.fn().mockReturnValue(unsubscribe),
   };
@@ -105,5 +107,68 @@ describe('IdleVerse authentication service', () => {
     sdk.setPersistence.mockRejectedValueOnce({ code: 'auth/network-request-failed' });
     await expect(service.signInWithGoogle()).rejects.toMatchObject({ code: 'auth/network-request-failed' });
     expect(sdk.signInWithPopup).not.toHaveBeenCalled();
+  });
+});
+
+
+describe('Private profile account operations', () => {
+  it('updates only the expected signed-in user’s display name', async () => {
+    const { auth, sdk, service } = fixture();
+    auth.currentUser = { ...user };
+    expect(await service.changeDisplayName(user.uid, '  Nova Explorer  ')).toMatchObject({ displayName: 'Nova Explorer', uid: user.uid });
+    expect(sdk.updateProfile).toHaveBeenCalledWith(auth.currentUser, { displayName: 'Nova Explorer' });
+  });
+  it('rejects invalid names and mismatched identities before writing', async () => {
+    const { auth, sdk, service } = fixture();
+    auth.currentUser = { ...user };
+    for (const name of ['', 'a', 'x'.repeat(41), 'a\u0000b', 'ab\u202Ecd']) await expect(service.changeDisplayName(user.uid, name)).rejects.toMatchObject({ code: 'auth/invalid-display-name' });
+    await expect(service.changeDisplayName('other', 'Explorer')).rejects.toMatchObject({ code: 'auth/account-changed' });
+    expect(sdk.updateProfile).not.toHaveBeenCalled();
+  });
+  it('rejects a late profile response after switching accounts', async () => {
+    const { auth, sdk, service } = fixture();
+    auth.currentUser = { ...user };
+    sdk.updateProfile.mockImplementationOnce(async () => { auth.currentUser = { ...user, uid: 'other' }; });
+    await expect(service.changeDisplayName(user.uid, 'Explorer')).rejects.toMatchObject({ code: 'auth/account-changed' });
+  });
+  it('sends a password reset only for the intended password account', async () => {
+    const { auth, sdk, service } = fixture();
+    auth.currentUser = { ...user };
+    await service.requestAccountPasswordReset(user.uid);
+    expect(sdk.sendPasswordResetEmail).toHaveBeenCalledWith(auth, user.email);
+    await expect(service.requestAccountPasswordReset('other')).rejects.toMatchObject({ code: 'auth/account-changed' });
+    auth.currentUser = { ...user, providerData: [{ providerId: 'google.com' }] };
+    await expect(service.requestAccountPasswordReset(user.uid)).rejects.toMatchObject({ code: 'auth/operation-not-allowed' });
+    expect(sdk.sendPasswordResetEmail).toHaveBeenCalledOnce();
+  });
+});
+
+
+describe('Verification token security', () => {
+  it('refreshes the ID token after verified email reload without exposing the token', async () => {
+    const { auth, sdk, service } = fixture();
+    auth.currentUser = { ...user };
+    sdk.reload.mockImplementationOnce(async target => { target.emailVerified = true; });
+    const account = await service.refreshAccount();
+    expect(account.emailVerified).toBe(true);
+    expect(sdk.getIdToken).toHaveBeenCalledWith(auth.currentUser, true);
+    expect(account).not.toHaveProperty('idToken');
+    expect(JSON.stringify(account)).not.toContain('private-id-token');
+  });
+  it('does not force-refresh a token for an unverified address', async () => {
+    const { auth, sdk, service } = fixture();
+    auth.currentUser = { ...user, emailVerified: false };
+    expect(await service.refreshAccount()).toMatchObject({ emailVerified: false });
+    expect(sdk.getIdToken).not.toHaveBeenCalled();
+  });
+  it('rejects account changes during reload or token refresh', async () => {
+    const { auth, sdk, service } = fixture();
+    auth.currentUser = { ...user, emailVerified: true };
+    sdk.reload.mockImplementationOnce(async () => { auth.currentUser = null; });
+    await expect(service.refreshAccount()).rejects.toMatchObject({ code: 'auth/account-changed' });
+    expect(sdk.getIdToken).not.toHaveBeenCalled();
+    auth.currentUser = { ...user, emailVerified: true };
+    sdk.getIdToken.mockImplementationOnce(async () => { auth.currentUser = { ...user, uid: 'other' }; });
+    await expect(service.refreshAccount()).rejects.toMatchObject({ code: 'auth/account-changed' });
   });
 });

@@ -17,7 +17,7 @@ export function activityWeights(catalog, { recent = [], favoriteWorlds = [], use
 }
 
 // Random mode ignores ranking but still prevents an immediate repeat.
-export function chooseActivity({ catalog = activityCatalog, previousId = null, random = Math.random, mode = 'random', recent = [], favoriteWorlds = [], useFavorites = true, likedIds = [], referenceCatalog = activityCatalog, blockedIds = [] } = {}) {
+export function chooseActivity({ catalog = activityCatalog, previousId = null, random = Math.random, mode = 'random', recent = [], favoriteWorlds = [], useFavorites = true, likedIds = [], referenceCatalog = activityCatalog, blockedIds = [], weightActivities = activityWeights } = {}) {
   const allowed = excludeBlockedActivities(catalog, blockedIds);
   if (!allowed.length) return null;
   const alternatives = allowed.filter(activity => activity.id !== previousId);
@@ -25,7 +25,7 @@ export function chooseActivity({ catalog = activityCatalog, previousId = null, r
   const value = random();
   if (!Number.isFinite(value) || value < 0 || value >= 1) throw new RangeError('Random source must return a number in [0, 1)');
   if (mode !== 'smart') return pool[Math.floor(value * pool.length)];
-  const weights = activityWeights(pool, { recent, favoriteWorlds, useFavorites, likedIds, referenceCatalog });
+  const weights = weightActivities(pool, { recent, favoriteWorlds, useFavorites, likedIds, referenceCatalog });
   let remaining = value * weights.reduce((sum, weight) => sum + weight, 0);
   for (let index = 0; index < pool.length; index++) {
     remaining -= weights[index];

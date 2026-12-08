@@ -53,7 +53,7 @@ function decode(value, depth = 0) {
   }
   return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, decode(item, depth + 1)]));
 }
-function checkLocal(key, raw) {
+export function checkLocal(key, raw) {
   if (typeof raw !== 'string') invalid('Invalid local preference value.');
   if (key === THEME_STORAGE_KEY) { if (!isTheme(raw)) invalid('Invalid saved theme.'); return; }
   if (key === MOTION_STORAGE_KEY) { if (!['on','off'].includes(raw)) invalid('Invalid motion preference.'); return; }

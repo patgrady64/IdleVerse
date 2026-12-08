@@ -5,7 +5,7 @@ export const CLOUD_SCHEMA_VERSION = 1;
 export const CLOUD_MAX_BYTES = 200000;
 export const CLOUD_SECTIONS = Object.freeze([
   'preferences', 'worldActivity', 'activitySessions', 'activityStatistics',
-  'recommendations', 'websiteCollections', 'gameProgress', 'mysteryProgress',
+  'recommendations', 'websiteCollections', 'gameProgress', 'mysteryProgress', 'localProfile',
 ]);
 const MAX_REVISION = 2147483647;
 const reserved = new Set(['__proto__', 'constructor', 'prototype']);
@@ -49,8 +49,10 @@ function revisionValid(value, min = 1) {
   return Number.isInteger(value) && value >= min && value <= MAX_REVISION;
 }
 export function decodeCloudRecord(record) {
-  if (!plain(record) || record.schemaVersion !== CLOUD_SCHEMA_VERSION || !revisionValid(record.revision)
+  if (!plain(record) || Object.keys(record).length !== 4 || !['schemaVersion', 'revision', 'updatedAt', 'payload'].every(key => Object.hasOwn(record, key))
+      || record.schemaVersion !== CLOUD_SCHEMA_VERSION || !revisionValid(record.revision)
       || typeof record.payload !== 'string' || typeof record.updatedAt?.toMillis !== 'function') throw invalid('Unsupported cloud record.');
+  if (new TextEncoder().encode(record.payload).length > CLOUD_MAX_BYTES) throw invalid('Cloud section exceeds 200,000 UTF-8 bytes.');
   let value;
   try { value = JSON.parse(record.payload); } catch { throw invalid('Corrupt cloud payload.'); }
   encodeCloudPayload(value);

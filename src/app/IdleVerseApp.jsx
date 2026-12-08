@@ -27,6 +27,10 @@ import VerseInfoPanel from '../components/VerseInfoPanel.jsx';
 import VerseSettings from '../components/VerseSettings.jsx';
 import VerseAccount from '../components/VerseAccount.jsx';
 import useIdleVerseAccount from '../hooks/useIdleVerseAccount.js';
+import useCloudSync from '../hooks/useCloudSync.js';
+import { readFirebaseConfig } from '../services/cloud/publicConfig.js';
+import { accountStorageId } from '../services/storage/accountScope.js';
+import { StorageScope, getAccountScope, createPendingScope } from '../services/storage/StorageScope.jsx';
 import VerseSupportLink from '../components/VerseSupportLink.jsx';
 import VerseDataManagement from '../components/VerseDataManagement.jsx';
 import VerseActivityTrial from '../components/VerseActivityTrial.jsx';
@@ -56,15 +60,29 @@ import '../styles/activity-trial.css';
 import '../styles/support.css';
 import '../styles/account.css';
 
-export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) {
+export default function IdleVerseApp(props = {}) {
+  const auth = useIdleVerseAccount();
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [pendingScope] = useState(createPendingScope);
+  const accountId = auth.account ? accountStorageId(readFirebaseConfig().projectId, auth.account.uid) : null;
+  const initializing = auth.status === 'loading';
+  const identity = initializing ? 'pending' : accountId === null ? 'guest' : `account:${accountId}`;
+  // Remount every data-bearing hook and activity on an identity transition.
+  // The account dialog stays open, but its previous identity's form state does not.
+  return <StorageScope.Provider key={identity} value={initializing ? pendingScope : getAccountScope(accountId)}>
+    <IdleVerseShell {...props} auth={auth} accountOpen={accountOpen} setAccountOpen={setAccountOpen}/>
+  </StorageScope.Provider>;
+}
+
+function IdleVerseShell({ embedded = false, basePath = '/', auth, accountOpen, setAccountOpen }) {
   const titleId = useId();
   const navId = useId();
   const [category, setCategory] = useState('All worlds');
   const [menuOpen, setMenuOpen] = useState(false);
   const { value: sidebarCollapsed, update: setSidebarCollapsed } = useStoredPreference(SIDEBAR_STORAGE_KEY);
   const rootRef = useRef(null);
-  const [dialog, setDialog] = useState(null);
-  const auth = useIdleVerseAccount();
+  const [localDialog, setDialog] = useState(null);
+  const dialog = accountOpen ? 'account' : localDialog;
   const [notification, setNotification] = useState(null);
   const [motionEnabled, setMotionEnabled] = useCosmicMotion();
   const [theme, setTheme] = useVerseTheme();
@@ -75,6 +93,7 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
   const navigate = useNavigate();
   const route = getRouteForLocation(pathname, basePath);
   const isOverview = route?.kind === 'overview';
+  const sync = useCloudSync(auth.account, isOverview, accountOpen);
   const activity = useWorldActivity(route?.kind === 'world' ? route.id : null);
   const activitySessions = useActivitySessions();
   const tracker = useActivityStatistics(dialog !== 'data' && route?.kind === 'world' ? route.id : null);
@@ -145,7 +164,8 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
           <div className="iv-sidebar-footer"><div className="iv-footer-mark"><VerseIcon name="spark" size={17} /></div><div><strong>PGDevHouse</strong><p>Dashboard preview · Phase 06B</p></div></div>
         </aside>
         <div className="iv-main">
-          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><VerseButton className="iv-account-trigger" aria-label={auth.account ? 'Your account' : 'Sign in or create account'} onClick={() => setDialog('account')}><VerseIcon name="user" size={17}/><span>{auth.account ? 'Account' : 'Sign in'}</span></VerseButton><span className="iv-live"><span /> Dashboard preview · 06B.04</span></div></header>
+          <header className="iv-topbar"><span className="iv-breadcrumb">Universe <VerseIcon name="chevron" size={14} /> {route?.name ?? 'Lost in space'}</span><div className="iv-topbar-actions"><VerseButton className="iv-search-trigger" aria-label="Search IdleVerse" aria-keyshortcuts="Meta+K Control+K" onClick={() => setDialog('search')}><VerseIcon name="search" size={16} /><span>Search</span><kbd>⌘ K</kbd></VerseButton><VerseButton className="iv-motion-toggle" aria-label="Motion: cosmic animations" title="Allow animations (system reduced motion takes precedence)" aria-pressed={motionEnabled} onClick={() => setMotionEnabled(value => !value)}><VerseIcon name="spark" size={15} /><span>Motion: {motionEnabled ? 'On' : 'Off'}</span></VerseButton><VerseTooltip text="Learn how IdleVerse works and reset the current view."><VerseButton className="iv-help-button" onClick={() => setDialog('help')}><span aria-hidden="true">?</span> Help</VerseButton></VerseTooltip><VerseButton className="iv-settings-button" onClick={() => setDialog('settings')}><span aria-hidden="true">⚙</span> Settings</VerseButton><VerseButton className="iv-account-trigger" aria-label={auth.account ? 'Your account' : 'Sign in or create account'} onClick={() => { setDialog(null); setAccountOpen(true); }}><VerseIcon name="user" size={17}/><span>{auth.account ? 'Account' : 'Sign in'}</span></VerseButton><span className="iv-live"><span /> Dashboard preview · 07.02</span></div></header>
+          {auth.status === 'loading' && <p className="iv-account-note">Restoring account session. Changes made before the account is ready are temporary.</p>}
           <div ref={pageRef}>
           <VerseErrorBoundary key={pathname} onRecovered={() => pageRef.current?.querySelector('[data-iv-page-heading]')?.focus()} renderFallback={retry => <RecoveryPage pathname={pathname} basePath={basePath} overviewHref={overviewHref} onSearch={() => setDialog('search')} onRetry={retry} />}>
           {isOverview ? <>
@@ -172,15 +192,15 @@ export default function IdleVerseApp({ embedded = false, basePath = '/' } = {}) 
           </> : LazyWorld ? <VersePageSuspense worldName={route.name}><LazyWorld key={route.id} world={route} overviewHref={overviewHref} activitySessions={activitySessions} /></VersePageSuspense> : <RecoveryPage pathname={pathname} basePath={basePath} overviewHref={overviewHref} onSearch={() => setDialog('search')} />}
           </VerseErrorBoundary>
           </div>
-          <footer className="iv-footer"><span>A PGDevHouse creation · IdleVerse</span><VerseSupportLink /><span>Phase 06B · Account foundation</span></footer>
+          <footer className="iv-footer"><span>A PGDevHouse creation · IdleVerse</span><VerseSupportLink /><span>Phase 06B · Explorer profiles</span></footer>
         </div>
       </div>
-      {dialog === 'account' && <VerseAccount auth={auth} onClose={() => setDialog(null)} />}
+      {dialog === 'account' && <VerseAccount auth={auth} sync={sync} onManageData={() => { setAccountOpen(false); home(); setDialog('data'); }} onClose={() => { setAccountOpen(false); rootRef.current?.querySelector('.iv-account-trigger')?.focus(); }} />}
       {dialog === 'activity-trial' && <VerseActivityTrial favoriteWorlds={activity.favorites} basePath={basePath} onClose={() => setDialog(null)} />}
       {dialog === 'dashboard' && <VerseDashboardSettings preferences={dashboard.preferences} durable={dashboard.durable} onChange={dashboard.update} onClose={() => setDialog(null)} />}
       {dialog === 'search' && <VerseSearch onClose={() => setDialog(null)} onSelect={openSearchResult} />}
       {dialog === 'settings' && <VerseSettings theme={theme} onThemeChange={setTheme} motionEnabled={motionEnabled} onMotionChange={setMotionEnabled} tracker={tracker} onClearStatistics={() => setDialog('clear-statistics')} onDataManagement={() => { home(); setDialog('data'); }} onClose={() => setDialog(null)} />}
-      {dialog === 'data' && <VerseDataManagement onClose={() => setDialog('settings')} />}
+      {dialog === 'data' && <VerseDataManagement beforeReplace={() => sync.pause({ forget: true })} onClose={() => setDialog('settings')} />}
       {dialog === 'help' && <VerseDialog key="help" title="Welcome to IdleVerse" description="A universe of activities, at your own pace." onClose={() => setDialog(null)} actions={<><VerseButton variant="secondary" onClick={() => setDialog('reset')}>Reset view…</VerseButton><VerseButton variant="primary" data-iv-initial-focus onClick={() => setDialog(null)}>Got it</VerseButton></>}>
         <VerseInfoPanel title="Explore your worlds">Choose an activity card or use a category filter to find a world that interests you.</VerseInfoPanel>
         <VerseInfoPanel title="Search anywhere">Press Command + K (Mac) or Control + K (Windows/Linux) to find a world by name or interest.</VerseInfoPanel>

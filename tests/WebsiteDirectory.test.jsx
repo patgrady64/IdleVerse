@@ -184,3 +184,27 @@ it('shows a tag filter chip when selecting a card tag without opening advanced f
   fireEvent.click(screen.getByRole('button', { name: 'Remove filter: Tag: jigsaw' }));
   expect(screen.getAllByRole('article')).toHaveLength(websiteCatalog.length);
 });
+
+
+it('shows an explicit liked state in grid and list views and restores it on remount', () => {
+  const result = render(<WebsiteDirectory />);
+  const getLike = () => screen.getByRole('button', { name: 'Like Jigsaw Planet' });
+  expect(getLike()).toHaveTextContent(/^Like$/);
+  expect(getLike()).toHaveAttribute('aria-pressed', 'false');
+  fireEvent.click(getLike());
+  expect(getLike()).toHaveTextContent(/^Liked$/);
+  expect(getLike()).toHaveAttribute('aria-pressed', 'true');
+  fireEvent.mouseLeave(getLike());
+  fireEvent.blur(getLike());
+  expect(getLike()).toHaveAttribute('aria-pressed', 'true');
+  expect(getLike()).not.toHaveClass('iv-button--secondary');
+  fireEvent.click(screen.getByRole('button', { name: 'List view' }));
+  expect(getLike()).toHaveTextContent(/^Liked$/);
+  result.unmount();
+  render(<WebsiteDirectory />);
+  expect(getLike()).toHaveTextContent(/^Liked$/);
+  fireEvent.click(getLike());
+  expect(getLike()).toHaveTextContent(/^Like$/);
+  expect(getLike()).toHaveAttribute('aria-pressed', 'false');
+  expect(loadActivityRecommendation().likedIds).not.toContain('jigsaw-planet');
+});
