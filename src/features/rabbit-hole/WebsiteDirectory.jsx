@@ -1,10 +1,20 @@
-import { useRef, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import VerseButton from '../../components/VerseButton.jsx';
 import VerseIcon from '../../components/VerseIcon.jsx';
 import { activityCatalog } from '../../data/activityCatalog.js';
 import { auditWebsiteCatalog } from '../../data/websites/catalogQuality.js';
 import { websiteCatalog, filterWebsites } from '../../data/websites/websiteCatalog.js';
 import { blockActivity, loadActivityRecommendation, rememberActivityLaunch, saveActivityRecommendation, toggleActivityLike, unblockActivity } from '../../data/activityRecommendation.js';
+
+function DirectorySelect({ label, value, onChange, children, className = '' }) {
+  return <label className={`iv-directory-field ${className}`}>
+    <span className="iv-directory-field-label">{label}</span>
+    <span className="iv-directory-select-wrap">
+      <select value={value} onChange={onChange}>{children}</select>
+      <VerseIcon name="chevron-down" size={15} />
+    </span>
+  </label>;
+}
 
 export default function WebsiteDirectory({ catalog = websiteCatalog }) {
   const [query, setQuery] = useState('');
@@ -20,13 +30,27 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
   const [preferences, setPreferences] = useState(loadActivityRecommendation);
   const [saved, setSaved] = useState(true);
   const [feedback, setFeedback] = useState('');
+  const [advancedOpen, setAdvancedOpen] = useState(false);
   const searchRef = useRef(null);
+  const searchId = useId();
+  const advancedId = useId();
   const categories = [...new Set(catalog.map(site => site.category))].sort();
   const tags = [...new Set(catalog.flatMap(site => site.tags))].sort();
   // Custom catalogs are supported by the directory; only audit their corresponding activities.
   const quality = auditWebsiteCatalog(catalog, catalog === websiteCatalog ? activityCatalog : activityCatalog.filter(activity => catalog.some(site => site.id === activity.id)));
   const matches = filterWebsites(catalog, { query, category, tag, sort, blockedIds: preferences.blockedIds, showBlocked, maxMinutes, maxEnergy, status, review, likedIds: preferences.likedIds, launched: preferences.launched });
   const blockedCount = catalog.filter(site => preferences.blockedIds.includes(site.id)).length;
+  const activeFilters = [
+    category !== 'all' && { key: 'category', label: category, clear: () => setCategory('all') },
+    tag !== 'all' && { key: 'tag', label: `Tag: ${tag}`, clear: () => setTag('all') },
+    maxMinutes !== null && { key: 'time', label: `Up to ${maxMinutes} min`, clear: () => setMaxMinutes(null) },
+    maxEnergy !== 'any' && { key: 'energy', label: { low: 'Low energy', medium: 'Low or medium energy', high: 'Up to high energy' }[maxEnergy], clear: () => setMaxEnergy('any') },
+    status !== 'all' && { key: 'status', label: { liked: 'Liked websites', recent: 'Recently launched', 'not-recent': 'Not recently launched' }[status], clear: () => setStatus('all') },
+    review !== 'all' && { key: 'review', label: review === 'checked' ? 'Page check recorded' : 'Page check pending', clear: () => setReview('all') },
+    showBlocked && { key: 'blocked', label: 'Showing blocked websites', clear: () => setShowBlocked(false) },
+  ].filter(Boolean);
+  const advancedCount = activeFilters.filter(item => item.key !== 'category').length;
+  const hasChanges = Boolean(query || activeFilters.length || sort !== 'title');
   function update(next, message) {
     setPreferences(next);
     setSaved(saveActivityRecommendation(next));
@@ -44,17 +68,48 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
       </div>
     </details>
     <div className="iv-directory-filters">
-      <label className="iv-directory-search">Search websites<input ref={searchRef} type="search" value={query} placeholder="Search names, descriptions, tags…" onChange={event => setQuery(event.target.value)} /></label>
-      <label>Website category<select value={category} onChange={event => setCategory(event.target.value)}><option value="all">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
-      <label>Website tag<select value={tag} onChange={event => setTag(event.target.value)}><option value="all">All tags</option>{tags.map(item => <option key={item}>{item}</option>)}</select></label>
-      <label>Sort websites<select value={sort} onChange={event => setSort(event.target.value)}><option value="title">Name A–Z</option><option value="title-desc">Name Z–A</option><option value="time">Shortest suggested time</option><option value="relevance">Search relevance</option><option value="recent">Recently launched first</option></select></label>
-      <label>Available time<select value={maxMinutes ?? 'any'} onChange={event => setMaxMinutes(event.target.value === 'any' ? null : Number(event.target.value))}><option value="any">Any time</option>{[5, 10, 15, 30, 60].map(minutes => <option key={minutes} value={minutes}>{minutes} minutes or less</option>)}</select></label>
-      <label>Energy level<select value={maxEnergy} onChange={event => setMaxEnergy(event.target.value)}><option value="any">Any energy</option><option value="low">Low only</option><option value="medium">Low or medium</option><option value="high">Up to high</option></select></label>
-      <label>Website activity<select value={status} onChange={event => setStatus(event.target.value)}><option value="all">All websites</option><option value="liked">Liked websites</option><option value="recent">Recently launched</option><option value="not-recent">Not in recent launch history</option></select></label>
-      <label>Page review status<select value={review} onChange={event => setReview(event.target.value)}><option value="all">All review statuses</option><option value="checked">Page check recorded</option><option value="pending">Page check pending</option></select></label>
-      <div className="iv-directory-filter-actions"><label><input type="checkbox" checked={showBlocked} onChange={event => setShowBlocked(event.target.checked)} /> Show blocked websites ({blockedCount})</label><VerseButton variant="ghost" onClick={resetFilters}>Reset directory filters</VerseButton></div>
+      <div className="iv-directory-filter-main">
+        <div className="iv-directory-search">
+          <label className="iv-directory-field-label" htmlFor={searchId}>Search websites</label>
+          <div className="iv-directory-search-box">
+            <VerseIcon name="search" size={19} />
+            <input id={searchId} ref={searchRef} type="search" value={query} placeholder="Search websites, topics, tags…" onChange={event => setQuery(event.target.value)} />
+            {query && <button type="button" className="iv-directory-clear-search" aria-label="Clear website search" onClick={() => { setQuery(''); searchRef.current?.focus(); }}><VerseIcon name="close" size={16} /></button>}
+          </div>
+        </div>
+        <DirectorySelect className="iv-directory-category" label="Website category" value={category} onChange={event => setCategory(event.target.value)}><option value="all">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</DirectorySelect>
+        <button type="button" className="iv-directory-advanced-toggle" aria-expanded={advancedOpen} aria-controls={advancedId} onClick={() => setAdvancedOpen(value => !value)}>
+          <VerseIcon name="sliders" size={18} /><span>Advanced filters</span>{advancedCount > 0 && <span className="iv-directory-filter-count" aria-label={`${advancedCount} active advanced filters`}>{advancedCount}</span>}<VerseIcon name="chevron-down" size={14} />
+        </button>
+      </div>
+      <div id={advancedId} className="iv-directory-advanced" hidden={!advancedOpen}>
+        <div className="iv-directory-advanced-fields">
+          <DirectorySelect label="Website tag" value={tag} onChange={event => setTag(event.target.value)}><option value="all">All tags</option>{tags.map(item => <option key={item}>{item}</option>)}</DirectorySelect>
+          <DirectorySelect label="Available time" value={maxMinutes ?? 'any'} onChange={event => setMaxMinutes(event.target.value === 'any' ? null : Number(event.target.value))}><option value="any">Any time</option>{[5, 10, 15, 30, 60].map(minutes => <option key={minutes} value={minutes}>{minutes} minutes or less</option>)}</DirectorySelect>
+          <DirectorySelect label="Energy level" value={maxEnergy} onChange={event => setMaxEnergy(event.target.value)}><option value="any">Any energy</option><option value="low">Low only</option><option value="medium">Low or medium</option><option value="high">Up to high</option></DirectorySelect>
+          <DirectorySelect label="Website activity" value={status} onChange={event => setStatus(event.target.value)}><option value="all">All websites</option><option value="liked">Liked websites</option><option value="recent">Recently launched</option><option value="not-recent">Not in recent launch history</option></DirectorySelect>
+          <DirectorySelect label="Page review status" value={review} onChange={event => setReview(event.target.value)}><option value="all">All review statuses</option><option value="checked">Page check recorded</option><option value="pending">Page check pending</option></DirectorySelect>
+        </div>
+        <label className="iv-directory-blocked-toggle"><input type="checkbox" checked={showBlocked} onChange={event => setShowBlocked(event.target.checked)} /><span>Show blocked websites ({blockedCount})</span></label>
+      </div>
+      {hasChanges && <div className="iv-directory-filter-summary">
+        <div className="iv-directory-active-filters" role="group" aria-label="Active website filters">
+          {activeFilters.map(item => <button type="button" key={item.key} aria-label={`Remove filter: ${item.label}`} onClick={() => { item.clear(); searchRef.current?.focus(); }}><span>{item.label}</span><VerseIcon name="close" size={13} /></button>)}
+          {!activeFilters.length && <span className="iv-directory-note">{query ? 'Search active' : 'Custom sort'}</span>}
+        </div>
+        <button className="iv-directory-reset" type="button" onClick={() => { resetFilters(); searchRef.current?.focus(); }}>Reset directory filters</button>
+      </div>}
     </div>
-    <div className="iv-directory-results-bar"><p className="iv-directory-note" aria-live="polite">{matches.length} of {catalog.length} websites shown</p><div className="iv-directory-view" role="group" aria-label="Directory view"><VerseButton variant="secondary" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>Grid view</VerseButton><VerseButton variant="secondary" aria-pressed={view === 'list'} onClick={() => setView('list')}>List view</VerseButton></div></div>
+    <div className="iv-directory-results-bar">
+      <p className="iv-directory-note" aria-live="polite"><strong>{matches.length}</strong> of {catalog.length} websites shown</p>
+      <div className="iv-directory-result-controls">
+        <DirectorySelect className="iv-directory-sort" label="Sort websites" value={sort} onChange={event => setSort(event.target.value)}><option value="title">Name A–Z</option><option value="title-desc">Name Z–A</option><option value="time">Shortest suggested time</option><option value="relevance">Search relevance</option><option value="recent">Recently launched first</option></DirectorySelect>
+        <div className="iv-directory-view" role="group" aria-label="Directory view">
+          <button type="button" aria-label="Grid view" title="Grid view" aria-pressed={view === 'grid'} onClick={() => setView('grid')}><VerseIcon name="grid" size={18} /></button>
+          <button type="button" aria-label="List view" title="List view" aria-pressed={view === 'list'} onClick={() => setView('list')}><VerseIcon name="list" size={18} /></button>
+        </div>
+      </div>
+    </div>
     {status === 'recent' || status === 'not-recent' || sort === 'recent' ? <p className="iv-directory-note">Based on your last 50 launch clicks, not lifetime visits or confirmed page loads.</p> : null}
     {feedback && <p className="iv-directory-note" aria-live="polite">{feedback}</p>}
     {!saved && <p role="alert">Could not save changes. They apply while this page is open; shared preferences may not persist.</p>}

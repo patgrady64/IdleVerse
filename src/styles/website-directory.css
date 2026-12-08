@@ -3,13 +3,65 @@
 .iv-root .iv-directory-heading h3 { font-size:var(--iv-type-section); margin:6px 0; letter-spacing:-.03em; }
 .iv-root .iv-directory-heading p:not(.iv-kicker), .iv-root .iv-directory-note { color:var(--iv-muted); font-size:13px; }
 .iv-root .iv-directory-total { border:1px solid var(--iv-line); border-radius:999px; padding:7px 12px; color:var(--iv-accent); font-size:12px; }
-.iv-root .iv-directory-filters { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); padding:18px; margin-bottom:12px; }
-.iv-root .iv-directory-filters label { display:grid; gap:6px; color:var(--iv-text); font-size:12px; min-width:0; }
-.iv-root .iv-directory-search, .iv-root .iv-directory-filter-actions { grid-column:1/-1; }
-.iv-root .iv-directory-filters :is(input[type=search],select) { min-width:0; width:100%; font:inherit; color:var(--iv-text); background:var(--iv-bg); border:1px solid var(--iv-line); border-radius:var(--iv-radius-control); padding:10px; }
-.iv-root .iv-directory-filters :is(input,select):focus-visible { outline:2px solid var(--iv-focus); outline-offset:2px; }
-.iv-root .iv-directory-filter-actions { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; }
-.iv-root .iv-directory-filter-actions label { display:flex; align-items:center; }
+/* Compact browse toolbar: progressive disclosure, native accessible selects and theme tokens. */
+.iv-root .iv-directory-filters {
+  --iv-filter-border: color-mix(in srgb, var(--iv-muted) 24%, transparent);
+  --iv-filter-hover: color-mix(in srgb, var(--iv-accent) 9%, var(--iv-surface));
+  background: var(--iv-surface); border: 1px solid var(--iv-line); border-radius: var(--iv-radius-card);
+  padding: 16px; margin-bottom: 16px; min-width: 0;
+}
+.iv-root .iv-directory-filter-main { display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
+.iv-root .iv-directory-search { display: grid; gap: 6px; flex: 3 1 240px; min-width: 0; }
+.iv-root .iv-directory-field { display: grid; gap: 6px; min-width: 0; }
+.iv-root .iv-directory-category { flex: 1 1 160px; }
+.iv-root .iv-directory-field-label { color: var(--iv-muted); font-size: 12px; font-weight: 600; letter-spacing: .01em; }
+.iv-root .iv-directory-search-box, .iv-root .iv-directory-select-wrap {
+  position: relative; display: flex; align-items: center; min-width: 0;
+  border: 1px solid color-mix(in srgb, var(--iv-muted) 24%, transparent);
+  border-radius: 9px; background: var(--iv-bg); color: var(--iv-muted);
+  min-height: 44px;
+}
+.iv-root .iv-directory-search-box { padding-inline: 12px 6px; gap: 10px; }
+.iv-root .iv-directory-search-box > svg { flex: none; }
+.iv-root .iv-directory-search-box input {
+  appearance: none; border: 0; background: transparent; color: var(--iv-text); font: inherit;
+  font-size: 14px; min-width: 0; width: 100%; flex: 1; min-height: 42px; padding: 8px 0; outline: none;
+}
+.iv-root .iv-directory-search-box input::placeholder { color: var(--iv-muted); opacity: 1; }
+.iv-root .iv-directory-search-box input::-webkit-search-cancel-button { display: none; }
+.iv-root .iv-directory-search-box:focus-within { border-color: var(--iv-focus); outline: 2px solid var(--iv-focus); outline-offset: 2px; }
+.iv-root .iv-directory-select-wrap select {
+  appearance: none; border: 0; border-radius: inherit; background: transparent; color: var(--iv-text);
+  font: inherit; font-size: 13px; width: 100%; min-width: 0; min-height: 42px; padding: 8px 34px 8px 12px; cursor: pointer;
+  text-overflow: ellipsis;
+}
+.iv-root .iv-directory-select-wrap > svg { position: absolute; inset-inline-end: 12px; pointer-events: none; }
+.iv-root .iv-directory-select-wrap select option { background: var(--iv-surface); color: var(--iv-text); }
+.iv-root .iv-directory-select-wrap select:focus-visible, .iv-root .iv-directory-blocked-toggle input:focus-visible { outline: 2px solid var(--iv-focus); outline-offset: 2px; }
+.iv-root .iv-directory-select-wrap:hover, .iv-root .iv-directory-search-box:hover { border-color: var(--iv-accent); }
+.iv-root .iv-directory-clear-search { display: grid; place-items: center; flex: none; width: 32px; height: 32px; padding: 0; background: transparent; border: 0; border-radius: 6px; color: var(--iv-muted); }
+.iv-root .iv-directory-clear-search:hover { background: var(--iv-filter-hover); color: var(--iv-text); }
+.iv-root .iv-directory-advanced-toggle {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; flex: 0 0 auto;
+  padding: 8px 12px; border: 1px solid var(--iv-filter-border); border-radius: 9px; background: var(--iv-bg);
+  color: var(--iv-text); font-size: 13px; font-weight: 600;
+}
+.iv-root .iv-directory-advanced-toggle:hover, .iv-root .iv-directory-advanced-toggle[aria-expanded=true] { border-color: var(--iv-accent); background: var(--iv-filter-hover); color: var(--iv-accent); }
+.iv-root .iv-directory-advanced-toggle[aria-expanded=true] > svg:last-child { transform: rotate(180deg); }
+.iv-root .iv-directory-filter-count { display: grid; place-items: center; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 6px; background: var(--iv-accent); color: var(--iv-bg); font-size: 11px; font-weight: 750; }
+.iv-root .iv-directory-advanced[hidden] { display: none; }
+.iv-root .iv-directory-advanced { border-top: 1px solid var(--iv-line); margin-top: 16px; padding-top: 16px; display: grid; gap: 14px; }
+.iv-root .iv-directory-advanced-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr)); gap: 14px; }
+.iv-root .iv-directory-blocked-toggle { display: inline-flex; align-items: center; justify-self: start; gap: 9px; min-height: 36px; font-size: 13px; color: var(--iv-muted); cursor: pointer; }
+.iv-root .iv-directory-blocked-toggle input { width: 17px; height: 17px; margin: 0; accent-color: var(--iv-accent); cursor: pointer; }
+.iv-root .iv-directory-filter-summary { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--iv-line); padding-top: 12px; margin-top: 14px; }
+.iv-root .iv-directory-active-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; min-width: 0; flex: 1 1 180px; }
+.iv-root .iv-directory-active-filters button { display: inline-flex; align-items: center; gap: 7px; min-height: 30px; max-width: 100%; padding: 4px 9px; color: var(--iv-accent); background: var(--iv-filter-hover); border: 1px solid color-mix(in srgb, var(--iv-accent) 30%, transparent); border-radius: 7px; font-size: 12px; }
+.iv-root .iv-directory-active-filters button span { overflow-wrap: anywhere; }
+.iv-root .iv-directory-active-filters button svg { flex: none; }
+.iv-root .iv-directory-active-filters button:hover { border-color: var(--iv-accent); }
+.iv-root .iv-directory-reset { background: transparent; border: 0; padding: 7px 2px; color: var(--iv-muted); font-size: 12px; font-weight: 600; }
+.iv-root .iv-directory-reset:hover { color: var(--iv-accent); text-decoration: underline; }
 .iv-root .iv-directory-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:15px; margin:14px 0; }
 .iv-root .iv-directory-card { display:flex; flex-direction:column; gap:10px; min-width:0; background:radial-gradient(ellipse at 100% 0%,rgba(var(--iv-rgb),.10),transparent 65%),var(--iv-surface); border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); padding:18px; }
 .iv-root .iv-directory-card[data-blocked=true] { border-style:dashed; }
@@ -25,11 +77,23 @@
 .iv-root .iv-directory-actions button[aria-pressed=true] { border-color:var(--iv-accent); color:var(--iv-accent); }
 .iv-root .iv-directory-empty { display:grid; justify-items:center; gap:10px; text-align:center; margin:16px 0; padding:32px; background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:var(--iv-radius-card); color:var(--iv-muted); }
 .iv-root .iv-directory-empty h4 { margin:0; color:var(--iv-text); font-size:18px; }
-@container (max-width:600px) { .iv-root .iv-directory-filters { grid-template-columns:1fr; } }
-
-.iv-root .iv-directory-results-bar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
-.iv-root .iv-directory-view { display:flex; gap:6px; flex-wrap:wrap; }
-.iv-root .iv-directory-view button[aria-pressed=true] { border-color:var(--iv-accent); color:var(--iv-accent); background:rgba(var(--iv-rgb),.12); }
+@container (max-width:480px) {
+  .iv-root .iv-directory-filters { padding: 12px; }
+  .iv-root .iv-directory-search { flex-basis: 100%; }
+  .iv-root .iv-directory-category { flex-basis: 100%; }
+  .iv-root .iv-directory-advanced-toggle { width: 100%; }
+}
+.iv-root .iv-directory-results-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.iv-root .iv-directory-results-bar strong { color: var(--iv-text); font-weight: 700; }
+.iv-root .iv-directory-result-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; min-width: 0; }
+.iv-root .iv-directory-sort { display: flex; align-items: center; gap: 8px; flex: 1 1 auto; }
+.iv-root .iv-directory-sort .iv-directory-field-label { white-space: nowrap; }
+.iv-root .iv-directory-sort .iv-directory-select-wrap { min-height: 38px; max-width: 210px; }
+.iv-root .iv-directory-sort select { min-height: 36px; font-size: 12px; }
+.iv-root .iv-directory-view { display: inline-flex; gap: 3px; flex: none; background: var(--iv-bg); border: 1px solid color-mix(in srgb, var(--iv-muted) 24%, transparent); border-radius: 9px; padding: 3px; }
+.iv-root .iv-directory-view button { display: grid; place-items: center; width: 36px; height: 32px; padding: 0; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--iv-muted); }
+.iv-root .iv-directory-view button:hover { color: var(--iv-accent); }
+.iv-root .iv-directory-view button[aria-pressed=true] { border-color: color-mix(in srgb, var(--iv-accent) 30%, transparent); color: var(--iv-accent); background: color-mix(in srgb, var(--iv-accent) 12%, var(--iv-surface)); }
 .iv-root .iv-directory-grid[data-view=list] { grid-template-columns:1fr; }
 @container (min-width:760px) {
   .iv-root .iv-directory-grid[data-view=list] .iv-directory-card { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(190px,auto); align-items:center; column-gap:20px; row-gap:6px; }

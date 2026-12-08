@@ -27,6 +27,7 @@ describe('Rabbit Hole directory', () => {
     expect(screen.getByRole('heading', { name: 'No websites match' })).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Clear search and filters' }));
     expect(screen.getAllByRole('article')).toHaveLength(websiteCatalog.length);
+    fireEvent.click(screen.getByRole('button', { name: /Advanced filters/i }));
     fireEvent.change(screen.getByLabelText('Website tag'), { target: { value: 'jigsaw' } });
     expect(screen.getAllByRole('article')).toHaveLength(1);
   });
@@ -37,6 +38,7 @@ describe('Rabbit Hole directory', () => {
     const prefs = loadActivityRecommendation();
     expect(prefs.blockedIds).toContain('useless-web');
     expect(chooseActivity({ catalog: activityCatalog.filter(a => a.id === 'useless-web'), ...prefs })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: /Advanced filters/i }));
     fireEvent.click(screen.getByRole('checkbox', { name: /Show blocked websites/ }));
     expect(screen.queryByRole('link', { name: 'Open The Useless Web' })).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Restore The Useless Web' }));
@@ -73,6 +75,7 @@ it('shares a newly added website exclusion with the universal catalog', () => {
 
 it('combines time and energy caps and resets all search filters', () => {
   render(<WebsiteDirectory />);
+  fireEvent.click(screen.getByRole('button', { name: /Advanced filters/i }));
   fireEvent.change(screen.getByLabelText('Available time'), { target: { value: '5' } });
   fireEvent.change(screen.getByLabelText('Energy level'), { target: { value: 'low' } });
   expect(screen.queryByRole('heading', { name: 'Jigsaw Planet' })).not.toBeInTheDocument();
@@ -85,6 +88,7 @@ it('combines time and energy caps and resets all search filters', () => {
 it('filters liked sites and updates results immediately when a like is removed', () => {
   saveActivityRecommendation({ ...loadActivityRecommendation(), likedIds: ['piskel'] });
   render(<WebsiteDirectory />);
+  fireEvent.click(screen.getByRole('button', { name: /Advanced filters/i }));
   fireEvent.change(screen.getByLabelText('Website activity'), { target: { value: 'liked' } });
   expect(screen.getAllByRole('article')).toHaveLength(1);
   fireEvent.click(screen.getByRole('button', { name: 'Like Piskel' }));
@@ -94,6 +98,7 @@ it('filters liked sites and updates results immediately when a like is removed',
 it('filters and sorts recorded launch clicks using shared history', () => {
   saveActivityRecommendation({ ...loadActivityRecommendation(), launched: ['piskel', 'neal-fun'] });
   render(<WebsiteDirectory />);
+  fireEvent.click(screen.getByRole('button', { name: /Advanced filters/i }));
   fireEvent.change(screen.getByLabelText('Website activity'), { target: { value: 'recent' } });
   fireEvent.change(screen.getByLabelText('Sort websites'), { target: { value: 'recent' } });
   expect(screen.getAllByRole('article')).toHaveLength(2);
@@ -125,6 +130,7 @@ it('exposes historical review counts and unknown assessments in a collapsible pa
 
 it('filters checked and pending websites and resets review filtering', () => {
   render(<WebsiteDirectory catalog={[websiteCatalog[0], { ...websiteCatalog[1], reviewedOn: null }]} />);
+  fireEvent.click(screen.getByRole('button', { name: /Advanced filters/i }));
   const select = screen.getByLabelText('Page review status');
   fireEvent.change(select, { target: { value: 'pending' } });
   expect(screen.getAllByRole('article')).toHaveLength(1);
@@ -133,4 +139,48 @@ it('filters checked and pending websites and resets review filtering', () => {
   expect(screen.getByRole('heading', { name: websiteCatalog[0].title })).toBeInTheDocument();
   fireEvent.click(screen.getByRole('button', { name: 'Reset directory filters' }));
   expect(screen.getAllByRole('article')).toHaveLength(2);
+});
+
+
+it('keeps advanced controls collapsed initially and preserves active filters when closing', () => {
+  render(<WebsiteDirectory />);
+  const toggle = screen.getByRole('button', { name: /Advanced filters/i });
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.queryByRole('combobox', { name: 'Available time' })).not.toBeInTheDocument();
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute('aria-expanded', 'true');
+  fireEvent.change(screen.getByRole('combobox', { name: 'Available time' }), { target: { value: '5' } });
+  fireEvent.change(screen.getByRole('combobox', { name: 'Energy level' }), { target: { value: 'low' } });
+  const count = screen.getAllByRole('article').length;
+  fireEvent.click(toggle);
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getAllByRole('article')).toHaveLength(count);
+  expect(screen.getByLabelText('2 active advanced filters')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: 'Remove filter: Up to 5 min' })).toBeInTheDocument();
+  fireEvent.click(toggle);
+  expect(screen.getByRole('combobox', { name: 'Available time' })).toHaveValue('5');
+});
+
+it('removes individual filter chips and clears search independently', () => {
+  render(<WebsiteDirectory />);
+  fireEvent.change(screen.getByLabelText('Website category'), { target: { value: 'Discover' } });
+  fireEvent.change(screen.getByLabelText('Search websites'), { target: { value: 'neal fun' } });
+  expect(screen.getAllByRole('article')).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Clear website search' }));
+  expect(screen.getByLabelText('Search websites')).toHaveValue('');
+  expect(screen.getByLabelText('Website category')).toHaveValue('Discover');
+  expect(screen.getByLabelText('Search websites')).toHaveFocus();
+  fireEvent.click(screen.getByRole('button', { name: 'Remove filter: Discover' }));
+  expect(screen.getByLabelText('Website category')).toHaveValue('all');
+  expect(screen.getAllByRole('article')).toHaveLength(websiteCatalog.length);
+});
+
+it('shows a tag filter chip when selecting a card tag without opening advanced filters', () => {
+  render(<WebsiteDirectory />);
+  const toggle = screen.getByRole('button', { name: /Advanced filters/i });
+  fireEvent.click(screen.getByRole('button', { name: 'Filter by jigsaw' }));
+  expect(toggle).toHaveAttribute('aria-expanded', 'false');
+  expect(screen.getAllByRole('article')).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Remove filter: Tag: jigsaw' }));
+  expect(screen.getAllByRole('article')).toHaveLength(websiteCatalog.length);
 });
