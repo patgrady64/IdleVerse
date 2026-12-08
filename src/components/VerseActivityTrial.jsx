@@ -158,6 +158,6 @@ export default function VerseActivityTrial({ basePath = '/', onClose, catalog = 
         <section aria-label="Launch history"><div className="iv-activity-history-heading"><h3>Recently launched ({preferences.launched.length})</h3><VerseButton variant="ghost" disabled={!preferences.launched.length} onClick={() => clearHistory('launches')}>Clear launches</VerseButton></div>{historyList(preferences.launched, 'launches')}</section>
       </div>}
     </div>
-    <p className="iv-activity-external">{catalog.length} starter activities · Your filters are saved locally when storage is available.</p>
+    <p className="iv-activity-external">{catalog.length} available activities · Your filters are saved locally when storage is available.</p>
   </VerseDialog>;
 }

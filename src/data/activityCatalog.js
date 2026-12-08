@@ -1,4 +1,5 @@
 import { worlds } from './worlds.js';
+import { expandedDestinations } from './websites/expandedDestinations.js';
 import { SCRATCHPAD_ID } from './activitySessions.js';
 
 // Activity discovery metadata is independent of save-data validators.
@@ -55,6 +56,7 @@ export const activityCatalog = createActivityCatalog([
   external('stellarium', 'Stellarium Web', 'Explore constellations, planets and the night sky in an online planetarium.', 'observatory', 10, 'low', ['astronomy', 'science', 'space'], 'https://stellarium.com/sky/'),
   external('music-lab', 'Chrome Music Lab', 'Experiment with sound, rhythm and music through interactive tools.', 'workshop', 5, 'medium', ['music', 'art', 'experiments'], 'https://musiclab.chromeexperiments.com/'),
   external('sandspiel', 'Sandspiel', 'Experiment with a falling-sand simulation at your own pace.', 'sanctuary', 5, 'low', ['sandbox', 'simulation', 'relax'], 'https://sandspiel.club/'),
+  ...expandedDestinations.map(entry => external(...entry)),
 ]);
 
 export function getActivityById(id) {

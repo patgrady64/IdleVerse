@@ -6,9 +6,10 @@ const entry = { activity: external[0], source: external[0].launch.url, rating: n
 
 describe('Website catalog', () => {
   it('shares stable IDs and destinations with external activities and excludes internal activities', () => {
+    expect(websiteCatalog).toHaveLength(50);
     expect(websiteCatalog.map(site => site.id)).toEqual(external.map(activity => activity.id));
     expect(websiteCatalog.map(site => site.canonicalUrl)).toEqual(external.map(activity => activity.launch.url));
-    expect(websiteCatalog.every(site => site.embedding === 'link-only' && site.reviewedOn === null && site.rating === null)).toBe(true);
+    expect(websiteCatalog.every(site => site.embedding === 'link-only' && site.reviewedOn === '2026-12-07' && site.rating === null && site.ads === 'unknown' && site.restrictions === 'unknown')).toBe(true);
     expect(Object.isFrozen(websiteCatalog) && Object.isFrozen(websiteCatalog[0].tags)).toBe(true);
   });
   it('preserves meaningful paths, query and fragments and rejects unsafe URLs', () => {
@@ -27,5 +28,20 @@ describe('Website catalog', () => {
     expect(filterWebsites(websiteCatalog, { blockedIds: ['useless-web'], showBlocked: true })).toHaveLength(websiteCatalog.length);
     expect(filterWebsites(websiteCatalog, { sort: 'time' })[0].id).toBe('useless-web');
     expect(filterWebsites(websiteCatalog, { query: 'no such website xyz' })).toEqual([]);
+  });
+});
+
+
+describe('Expanded destinations', () => {
+  it('keeps the original IDs and provides forty additional unique HTTPS destinations', () => {
+    expect(external.slice(0, 10).map(a => a.id)).toEqual(['useless-web','bored-button','neal-fun','crazygames','jigsaw-planet','silk-art','chess-puzzles','stellarium','music-lab','sandspiel']);
+    expect(external.slice(10)).toHaveLength(40);
+    expect(new Set(websiteCatalog.map(site => site.canonicalUrl)).size).toBe(50);
+    expect(websiteCatalog.every(site => site.source === site.canonicalUrl && site.license === 'Not assessed')).toBe(true);
+  });
+  it('makes new destinations searchable by title and topic and keeps exclusions effective', () => {
+    expect(filterWebsites(websiteCatalog, { query: 'piskel pixel-art' }).map(site => site.id)).toEqual(['piskel']);
+    expect(filterWebsites(websiteCatalog, { query: 'piskel', blockedIds: ['piskel'] })).toEqual([]);
+    expect(filterWebsites(websiteCatalog, { query: 'piskel', blockedIds: ['piskel'], showBlocked: true })[0].id).toBe('piskel');
   });
 });

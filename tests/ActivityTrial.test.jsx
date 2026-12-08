@@ -28,7 +28,7 @@ describe('Early activity preview', () => {
     renderApp(<IdleVerseApp />);
     fireEvent.click(screen.getByRole('button', { name: 'Try an activity' }));
     const dialog = screen.getByRole('dialog', { name: 'Try an activity' });
-    expect(within(dialog).getByText(/11 starter activities/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/51 available activities/)).toBeInTheDocument();
     fireEvent.click(within(dialog).getByRole('button', { name: 'Close dialog' }));
     expect(screen.getByRole('button', { name: /I.m bored/i })).toBeInTheDocument();
   });
@@ -65,12 +65,12 @@ describe('Activity preview filters', () => {
   it('updates matches immediately and never launches an excluded destination', () => {
     renderTrial();
     fireEvent.change(screen.getByLabelText('Destination'), { target: { value: 'external' } });
-    expect(screen.getByText('10 of 11 matching activities')).toBeInTheDocument();
+    expect(screen.getByText('50 of 51 matching activities')).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: website.title })).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Start activity' })).not.toBeInTheDocument();
     fireEvent.change(screen.getByLabelText('Available time'), { target: { value: '5' } });
     fireEvent.change(screen.getByLabelText('Energy level'), { target: { value: 'low' } });
-    expect(screen.getByText('5 of 11 matching activities')).toBeInTheDocument();
+    expect(screen.getByText('23 of 51 matching activities')).toBeInTheDocument();
   });
   it('allows zero matches and surprise mode explicitly resets filters', () => {
     renderTrial();
@@ -78,7 +78,7 @@ describe('Activity preview filters', () => {
     expect(screen.getByRole('status')).toHaveTextContent('No activities match');
     expect(screen.queryByRole('link')).not.toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Surprise me' }));
-    expect(screen.getByText('11 of 11 matching activities')).toBeInTheDocument();
+    expect(screen.getByText('51 of 51 matching activities')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Start activity' })).toBeInTheDocument();
   });
   it('restores preferences when reopening the dialog', () => {
@@ -90,10 +90,10 @@ describe('Activity preview filters', () => {
     render(<MemoryRouter><VerseActivityTrial {...props} /></MemoryRouter>);
     expect(screen.getByLabelText('Destination')).toHaveValue('internal');
     expect(screen.getByLabelText('Available time')).toHaveValue('15');
-    expect(screen.getByText('1 of 11 matching activities')).toBeInTheDocument();
+    expect(screen.getByText('1 of 51 matching activities')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Try another' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'Reset filters' }));
-    expect(screen.getByText('11 of 11 matching activities')).toBeInTheDocument();
+    expect(screen.getByText('51 of 51 matching activities')).toBeInTheDocument();
   });
 });
 

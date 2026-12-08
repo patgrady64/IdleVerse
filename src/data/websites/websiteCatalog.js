@@ -38,9 +38,22 @@ export function createWebsiteCatalog(entries) {
   }));
 }
 
-// Inherited destinations are not newly reviewed for advertising, access or licensing.
+// Page-level destination review only; advertising, access and licensing remain unassessed.
+// Explicit snapshot: future catalog additions are not automatically labeled reviewed.
+const checkedOnDecember7 = new Set([
+  'useless-web', 'bored-button', 'neal-fun', 'crazygames', 'jigsaw-planet',
+  'silk-art', 'chess-puzzles', 'stellarium', 'music-lab', 'sandspiel',
+  'pointer-pointer', 'eel-slap', 'koalas-to-the-max', 'window-swap', 'radio-garden',
+  'mapcrunch', 'true-size', 'quick-draw', 'autodraw', 'photopea',
+  'piskel', 'incredibox-demo', 'typatone', 'game-2048', 'sudoku-com',
+  'nonograms-org', 'slitherlink', 'hitori', 'hashi', 'tents-puzzle',
+  'minesweeper-web', 'line-rider', 'falling-falling', 'desmos', 'phet',
+  'evolution-of-trust', 'loopy', 'inaturalist-explore', 'zooniverse', 'atlas-obscura',
+  'earthcam', 'earth-nullschool', 'flightradar24', 'space-jam-1996', 'project-gutenberg',
+  'jetpunk', 'human-benchmark', 'soft-murmur', 'mynoise', 'rainy-mood',
+]);
 export const websiteCatalog = createWebsiteCatalog(activityCatalog.filter(activity => activity.launch.kind === 'external').map(activity => ({
-  activity, source: activity.launch.url, rating: null, license: 'Not assessed', reviewedOn: null, ads: 'unknown', restrictions: 'unknown',
+  activity, source: activity.launch.url, rating: null, license: 'Not assessed', reviewedOn: checkedOnDecember7.has(activity.id) ? '2026-12-07' : null, ads: 'unknown', restrictions: 'unknown',
 })));
 
 export function filterWebsites(catalog, { query = '', category = 'all', tag = 'all', sort = 'title', blockedIds = [], showBlocked = false } = {}) {

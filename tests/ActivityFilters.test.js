@@ -3,6 +3,7 @@ import { activityCatalog } from '../src/data/activityCatalog.js';
 import { ACTIVITY_FILTERS_KEY, defaultActivityFilters, filterActivities, isActivityFilters, loadActivityFilters, normalizeActivityFilters, saveActivityFilters } from '../src/data/activityFilters.js';
 import { chooseActivity } from '../src/engines/recommendation/chooseActivity.js';
 
+const starterCatalog = activityCatalog.slice(0, 11);
 const filters = overrides => ({ ...defaultActivityFilters, ...overrides });
 const ids = pool => pool.map(item => item.id);
 function memoryStorage() {
@@ -15,12 +16,12 @@ describe('Activity filters', () => {
     expect(normalizeActivityFilters(null)).toEqual(defaultActivityFilters);
   });
   it('uses inclusive time and energy ceilings', () => {
-    const pool = filterActivities(activityCatalog, filters({ maxMinutes: 5, maxEnergy: 'low' }));
+    const pool = filterActivities(starterCatalog, filters({ maxMinutes: 5, maxEnergy: 'low' }));
     expect(ids(pool)).toEqual(['workshop-scratchpad','useless-web','bored-button','neal-fun','silk-art','sandspiel']);
     expect(filterActivities(activityCatalog, filters({ maxEnergy: 'medium' })).some(item => item.energy === 'high')).toBe(false);
   });
   it('combines categories with OR and other filters with AND', () => {
-    expect(ids(filterActivities(activityCatalog, filters({ categories: ['Create','Relax'], destination: 'external', maxEnergy: 'low' })))).toEqual(['silk-art','sandspiel']);
+    expect(ids(filterActivities(starterCatalog, filters({ categories: ['Create','Relax'], destination: 'external', maxEnergy: 'low' })))).toEqual(['silk-art','sandspiel']);
   });
   it('restricts destinations and never substitutes nonmatching activities', () => {
     expect(ids(filterActivities(activityCatalog, filters({ destination: 'internal' })))).toEqual(['workshop-scratchpad']);
@@ -52,4 +53,17 @@ describe('Activity filters', () => {
     expect(loadActivityFilters(blocked)).toEqual(defaultActivityFilters);
     expect(saveActivityFilters(defaultActivityFilters, blocked)).toBe(false);
   });
+});
+
+
+it('filters the entire expanded catalog and excludes a newly added destination in both modes', () => {
+  const pool = filterActivities(activityCatalog, filters({ maxMinutes: 5, maxEnergy: 'low', destination: 'external' }));
+  expect(pool).toHaveLength(23);
+  expect(pool.some(a => a.id === 'pointer-pointer')).toBe(true);
+  expect(pool.every(a => a.launch.kind === 'external' && a.energy === 'low' && a.minMinutes <= 5)).toBe(true);
+  for (const mode of ['smart', 'random']) {
+    const onlyNew = pool.filter(a => a.id === 'pointer-pointer');
+    expect(chooseActivity({ catalog: onlyNew, mode, random: () => 0 })?.id).toBe('pointer-pointer');
+    expect(chooseActivity({ catalog: onlyNew, mode, blockedIds: ['pointer-pointer'], random: () => 0 })).toBeNull();
+  }
 });

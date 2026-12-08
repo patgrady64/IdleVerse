@@ -43,7 +43,7 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
         <div className="iv-directory-card-top"><span><VerseIcon name="orbit" size={18} /> {site.category}</span><span>{site.minMinutes}+ min · {site.energy}</span></div>
         <h4>{site.title}</h4><p className="iv-directory-domain">{new URL(site.canonicalUrl).hostname}</p><p>{site.description}</p>
         <div className="iv-directory-tags">{site.tags.map(item => <button type="button" key={item} aria-label={`Filter by ${item}`} onClick={() => setTag(item)}>{item}</button>)}</div>
-        <p className="iv-directory-review">{site.reviewedOn ? `Reviewed ${site.reviewedOn}` : 'Detailed review pending'} · Link only</p>
+        <p className="iv-directory-review">{site.reviewedOn ? `Page checked ${site.reviewedOn}` : 'Detailed review pending'} · Link only</p>
         <div className="iv-directory-actions">{blocked ? <><span className="iv-directory-note">Blocked from roulette</span><VerseButton variant="secondary" aria-label={`Restore ${site.title}`} onClick={() => update(unblockActivity(preferences, site.id), `${site.title} restored to roulette.`)}>Restore</VerseButton></> : <>
           <a className="iv-button iv-button--primary" href={site.canonicalUrl} target="_blank" rel="noopener noreferrer" aria-label={`Open ${site.title}`} onClick={() => update(rememberActivityLaunch(preferences, site.id))}>Open website <span aria-hidden="true">↗</span></a>
           <VerseButton variant="secondary" aria-label={`Like ${site.title}`} title={liked ? 'Remove like' : 'Like activity'} aria-pressed={liked} onClick={() => update(toggleActivityLike(preferences, site.id), liked ? `${site.title} removed from likes.` : `${site.title} liked.`)}><VerseIcon name="thumbs-up" size={17} /></VerseButton>
@@ -51,6 +51,6 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
         </>}</div>
       </article>;
     })}</div>}
-    <p className="iv-directory-note">External websites may contain ads, require accounts or change without notice. Likes, blocks and launch clicks use the same local records as Universal Bored Button. No external sites are embedded.</p>
+    <p className="iv-directory-note">Page checks do not verify interactive functionality, advertising, account requirements or licensing. External websites may change without notice. Likes, blocks and launch clicks use the same local records as Universal Bored Button. No external sites are embedded.</p>
   </section>;
 }

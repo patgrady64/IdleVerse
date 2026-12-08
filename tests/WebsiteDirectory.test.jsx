@@ -58,3 +58,15 @@ describe('Rabbit Hole directory', () => {
     expect(loadActivityRecommendation().launched[0]).toBe('jigsaw-planet');
   });
 });
+
+
+it('shares a newly added website exclusion with the universal catalog', () => {
+  render(<WebsiteDirectory />);
+  fireEvent.change(screen.getByLabelText('Search websites'), { target: { value: 'pointerpointer.com' } });
+  expect(screen.getAllByRole('article')).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Block Pointer Pointer' }));
+  const prefs = loadActivityRecommendation();
+  expect(prefs.blockedIds).toContain('pointer-pointer');
+  expect(chooseActivity({ catalog: activityCatalog.filter(a => a.id === 'pointer-pointer'), ...prefs })).toBeNull();
+  expect(screen.getByRole('heading', { name: 'No websites match' })).toBeInTheDocument();
+});

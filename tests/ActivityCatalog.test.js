@@ -7,9 +7,9 @@ const native = activityCatalog[0];
 const website = activityCatalog[1];
 
 describe('Activity discovery catalog', () => {
-  it('contains eleven distinct available activities, not placeholder world pages', () => {
-    expect(activityCatalog).toHaveLength(11);
-    expect(new Set(activityCatalog.map(item => item.id)).size).toBe(11);
+  it('contains 51 distinct available activities, not placeholder world pages', () => {
+    expect(activityCatalog).toHaveLength(51);
+    expect(new Set(activityCatalog.map(item => item.id)).size).toBe(51);
     expect(activityCatalog.filter(item => item.launch.kind === 'internal').map(item => item.id)).toEqual(['workshop-scratchpad']);
     expect(activityCatalog.every(item => energyLevels.includes(item.energy) && item.minMinutes > 0)).toBe(true);
   });
