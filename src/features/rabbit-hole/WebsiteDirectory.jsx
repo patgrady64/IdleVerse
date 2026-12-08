@@ -9,6 +9,10 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
   const [category, setCategory] = useState('all');
   const [tag, setTag] = useState('all');
   const [sort, setSort] = useState('title');
+  const [maxMinutes, setMaxMinutes] = useState(null);
+  const [maxEnergy, setMaxEnergy] = useState('any');
+  const [status, setStatus] = useState('all');
+  const [view, setView] = useState('grid');
   const [showBlocked, setShowBlocked] = useState(false);
   const [preferences, setPreferences] = useState(loadActivityRecommendation);
   const [saved, setSaved] = useState(true);
@@ -16,27 +20,31 @@ export default function WebsiteDirectory({ catalog = websiteCatalog }) {
   const searchRef = useRef(null);
   const categories = [...new Set(catalog.map(site => site.category))].sort();
   const tags = [...new Set(catalog.flatMap(site => site.tags))].sort();
-  const matches = filterWebsites(catalog, { query, category, tag, sort, blockedIds: preferences.blockedIds, showBlocked });
+  const matches = filterWebsites(catalog, { query, category, tag, sort, blockedIds: preferences.blockedIds, showBlocked, maxMinutes, maxEnergy, status, likedIds: preferences.likedIds, launched: preferences.launched });
   const blockedCount = catalog.filter(site => preferences.blockedIds.includes(site.id)).length;
   function update(next, message) {
     setPreferences(next);
     setSaved(saveActivityRecommendation(next));
     if (message) setFeedback(message);
   }
-  function resetFilters() { setQuery(''); setCategory('all'); setTag('all'); setSort('title'); }
+  function resetFilters() { setQuery(''); setCategory('all'); setTag('all'); setSort('title'); setMaxMinutes(null); setMaxEnergy('any'); setStatus('all'); setShowBlocked(false); }
   return <section className="iv-website-directory" aria-label="Website directory">
     <div className="iv-directory-heading"><div><p className="iv-kicker"><VerseIcon name="orbit" size={18} /> DISCOVER THE WEB</p><h3>Website directory</h3><p>Browse interesting destinations across IdleVerse. Every link opens in a new tab.</p></div><span className="iv-directory-total">{catalog.length} websites</span></div>
     <div className="iv-directory-filters">
       <label className="iv-directory-search">Search websites<input ref={searchRef} type="search" value={query} placeholder="Search names, descriptions, tags…" onChange={event => setQuery(event.target.value)} /></label>
       <label>Website category<select value={category} onChange={event => setCategory(event.target.value)}><option value="all">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select></label>
       <label>Website tag<select value={tag} onChange={event => setTag(event.target.value)}><option value="all">All tags</option>{tags.map(item => <option key={item}>{item}</option>)}</select></label>
-      <label>Sort websites<select value={sort} onChange={event => setSort(event.target.value)}><option value="title">Name A–Z</option><option value="time">Shortest suggested time</option></select></label>
+      <label>Sort websites<select value={sort} onChange={event => setSort(event.target.value)}><option value="title">Name A–Z</option><option value="title-desc">Name Z–A</option><option value="time">Shortest suggested time</option><option value="relevance">Search relevance</option><option value="recent">Recently launched first</option></select></label>
+      <label>Available time<select value={maxMinutes ?? 'any'} onChange={event => setMaxMinutes(event.target.value === 'any' ? null : Number(event.target.value))}><option value="any">Any time</option>{[5, 10, 15, 30, 60].map(minutes => <option key={minutes} value={minutes}>{minutes} minutes or less</option>)}</select></label>
+      <label>Energy level<select value={maxEnergy} onChange={event => setMaxEnergy(event.target.value)}><option value="any">Any energy</option><option value="low">Low only</option><option value="medium">Low or medium</option><option value="high">Up to high</option></select></label>
+      <label>Website activity<select value={status} onChange={event => setStatus(event.target.value)}><option value="all">All websites</option><option value="liked">Liked websites</option><option value="recent">Recently launched</option><option value="not-recent">Not in recent launch history</option></select></label>
       <div className="iv-directory-filter-actions"><label><input type="checkbox" checked={showBlocked} onChange={event => setShowBlocked(event.target.checked)} /> Show blocked websites ({blockedCount})</label><VerseButton variant="ghost" onClick={resetFilters}>Reset directory filters</VerseButton></div>
     </div>
-    <p className="iv-directory-note" aria-live="polite">{matches.length} of {catalog.length} websites shown</p>
+    <div className="iv-directory-results-bar"><p className="iv-directory-note" aria-live="polite">{matches.length} of {catalog.length} websites shown</p><div className="iv-directory-view" role="group" aria-label="Directory view"><VerseButton variant="secondary" aria-pressed={view === 'grid'} onClick={() => setView('grid')}>Grid view</VerseButton><VerseButton variant="secondary" aria-pressed={view === 'list'} onClick={() => setView('list')}>List view</VerseButton></div></div>
+    {status === 'recent' || status === 'not-recent' || sort === 'recent' ? <p className="iv-directory-note">Based on your last 50 launch clicks, not lifetime visits or confirmed page loads.</p> : null}
     {feedback && <p className="iv-directory-note" aria-live="polite">{feedback}</p>}
     {!saved && <p role="alert">Could not save changes. They apply while this page is open; shared preferences may not persist.</p>}
-    {!matches.length ? <div className="iv-directory-empty"><VerseIcon name="search" size={32} /><h4>No websites match</h4><p>Try another search, reset filters or show blocked websites to restore one.</p><VerseButton variant="secondary" onClick={resetFilters}>Clear search and filters</VerseButton></div> : <div className="iv-directory-grid">{matches.map(site => {
+    {!matches.length ? <div className="iv-directory-empty"><VerseIcon name="search" size={32} /><h4>No websites match</h4><p>Try another search, reset filters or show blocked websites to restore one.</p><VerseButton variant="secondary" onClick={resetFilters}>Clear search and filters</VerseButton></div> : <div className="iv-directory-grid" data-view={view}>{matches.map(site => {
       const blocked = preferences.blockedIds.includes(site.id);
       const liked = preferences.likedIds.includes(site.id);
       return <article key={site.id} className="iv-directory-card" data-blocked={blocked}>

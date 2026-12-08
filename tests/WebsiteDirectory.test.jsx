@@ -70,3 +70,45 @@ it('shares a newly added website exclusion with the universal catalog', () => {
   expect(chooseActivity({ catalog: activityCatalog.filter(a => a.id === 'pointer-pointer'), ...prefs })).toBeNull();
   expect(screen.getByRole('heading', { name: 'No websites match' })).toBeInTheDocument();
 });
+
+it('combines time and energy caps and resets all search filters', () => {
+  render(<WebsiteDirectory />);
+  fireEvent.change(screen.getByLabelText('Available time'), { target: { value: '5' } });
+  fireEvent.change(screen.getByLabelText('Energy level'), { target: { value: 'low' } });
+  expect(screen.queryByRole('heading', { name: 'Jigsaw Planet' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('heading', { name: 'Lichess puzzles' })).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { name: 'The Useless Web' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Reset directory filters' }));
+  expect(screen.getAllByRole('article')).toHaveLength(websiteCatalog.length);
+});
+
+it('filters liked sites and updates results immediately when a like is removed', () => {
+  saveActivityRecommendation({ ...loadActivityRecommendation(), likedIds: ['piskel'] });
+  render(<WebsiteDirectory />);
+  fireEvent.change(screen.getByLabelText('Website activity'), { target: { value: 'liked' } });
+  expect(screen.getAllByRole('article')).toHaveLength(1);
+  fireEvent.click(screen.getByRole('button', { name: 'Like Piskel' }));
+  expect(screen.getByRole('heading', { name: 'No websites match' })).toBeInTheDocument();
+});
+
+it('filters and sorts recorded launch clicks using shared history', () => {
+  saveActivityRecommendation({ ...loadActivityRecommendation(), launched: ['piskel', 'neal-fun'] });
+  render(<WebsiteDirectory />);
+  fireEvent.change(screen.getByLabelText('Website activity'), { target: { value: 'recent' } });
+  fireEvent.change(screen.getByLabelText('Sort websites'), { target: { value: 'recent' } });
+  expect(screen.getAllByRole('article')).toHaveLength(2);
+  expect(within(screen.getAllByRole('article')[0]).getByRole('heading', { name: 'Piskel' })).toBeInTheDocument();
+  fireEvent.change(screen.getByLabelText('Website activity'), { target: { value: 'not-recent' } });
+  expect(screen.getAllByRole('article')).toHaveLength(48);
+});
+
+it('switches between grid and list without losing filters or results', () => {
+  render(<WebsiteDirectory />);
+  fireEvent.change(screen.getByLabelText('Search websites'), { target: { value: 'neal fun' } });
+  fireEvent.click(screen.getByRole('button', { name: 'List view' }));
+  expect(screen.getByRole('button', { name: 'List view' })).toHaveAttribute('aria-pressed', 'true');
+  expect(screen.getByRole('article').parentElement).toHaveAttribute('data-view', 'list');
+  expect(screen.getByRole('heading', { name: 'Neal.fun' })).toBeInTheDocument();
+  fireEvent.click(screen.getByRole('button', { name: 'Grid view' }));
+  expect(screen.getByRole('article').parentElement).toHaveAttribute('data-view', 'grid');
+});

@@ -45,3 +45,26 @@ describe('Expanded destinations', () => {
     expect(filterWebsites(websiteCatalog, { query: 'piskel', blockedIds: ['piskel'], showBlocked: true })[0].id).toBe('piskel');
   });
 });
+
+describe('Advanced directory browsing', () => {
+  it('normalizes punctuation and accents and ranks title matches first', () => {
+    expect(filterWebsites(websiteCatalog, { query: 'neal fun', sort: 'relevance' })[0].id).toBe('neal-fun');
+    expect(filterWebsites(websiteCatalog, { query: 'PÍSKEL pixel art' }).map(site => site.id)).toEqual(['piskel']);
+  });
+  it('applies time and energy caps together with other filters', () => {
+    const result = filterWebsites(websiteCatalog, { maxMinutes: 5, maxEnergy: 'low', blockedIds: ['useless-web'] });
+    expect(result.length).toBeGreaterThan(0);
+    expect(result.every(site => site.minMinutes <= 5 && site.energy === 'low' && site.id !== 'useless-web')).toBe(true);
+    expect(result.some(site => site.id === 'jigsaw-planet')).toBe(false);
+  });
+  it('uses shared likes and bounded launch history without overriding blocks', () => {
+    const options = { likedIds: ['piskel', 'neal-fun'], launched: ['neal-fun', 'piskel', 'neal-fun'], blockedIds: ['piskel'] };
+    expect(filterWebsites(websiteCatalog, { ...options, status: 'liked' }).map(site => site.id)).toEqual(['neal-fun']);
+    expect(filterWebsites(websiteCatalog, { ...options, status: 'recent' }).map(site => site.id)).toEqual(['neal-fun']);
+    expect(filterWebsites(websiteCatalog, { ...options, status: 'not-recent' })).toHaveLength(48);
+  });
+  it('sorts by newest launch click or reversed alphabetical order', () => {
+    expect(filterWebsites(websiteCatalog, { sort: 'recent', launched: ['piskel', 'neal-fun', 'piskel'] }).slice(0, 2).map(site => site.id)).toEqual(['piskel', 'neal-fun']);
+    expect(filterWebsites(websiteCatalog, { sort: 'title-desc' })).toEqual([...filterWebsites(websiteCatalog)].reverse());
+  });
+});

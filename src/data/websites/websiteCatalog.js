@@ -1,4 +1,4 @@
-import { activityCatalog } from '../activityCatalog.js';
+import { activityCatalog, energyLevels } from '../activityCatalog.js';
 
 const text = (value, field) => {
   if (typeof value !== 'string' || !value.trim()) throw new TypeError(`Invalid ${field}`);
@@ -56,11 +56,38 @@ export const websiteCatalog = createWebsiteCatalog(activityCatalog.filter(activi
   activity, source: activity.launch.url, rating: null, license: 'Not assessed', reviewedOn: checkedOnDecember7.has(activity.id) ? '2026-12-07' : null, ads: 'unknown', restrictions: 'unknown',
 })));
 
-export function filterWebsites(catalog, { query = '', category = 'all', tag = 'all', sort = 'title', blockedIds = [], showBlocked = false } = {}) {
-  const blocked = new Set(blockedIds);
-  const words = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
+// Normalize punctuation and diacritics so e.g. "neal fun" and "pixel art" work.
+function searchText(value) {
+  return value.normalize('NFKD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+}
+
+export function filterWebsites(catalog, { query = '', category = 'all', tag = 'all', sort = 'title', blockedIds = [], showBlocked = false, maxMinutes = null, maxEnergy = 'any', status = 'all', likedIds = [], launched = [] } = {}) {
+  const blocked = new Set(blockedIds), liked = new Set(likedIds), recent = new Set(launched);
+  const phrase = searchText(query);
+  const words = phrase.split(/\s+/).filter(Boolean);
+  const score = site => {
+    if (!phrase) return 0;
+    const title = searchText(site.title);
+    return (title === phrase ? 100 : title.startsWith(phrase) ? 40 : title.includes(phrase) ? 20 : 0)
+      + words.reduce((sum, word) => sum + (title.includes(word) ? 5 : 0) + (site.tags.some(item => searchText(item).includes(word)) ? 2 : 0), 0);
+  };
+  const alphabetical = (a, b) => a.title.localeCompare(b.title) || a.id.localeCompare(b.id);
   return catalog.filter(site => {
-    const haystack = [site.title, site.description, site.category, site.canonicalUrl, ...site.tags].join(' ').toLowerCase();
-    return (showBlocked || !blocked.has(site.id)) && (category === 'all' || site.category === category) && (tag === 'all' || site.tags.includes(tag)) && words.every(word => haystack.includes(word));
-  }).sort((a, b) => (sort === 'time' ? a.minMinutes - b.minMinutes : 0) || a.title.localeCompare(b.title) || a.id.localeCompare(b.id));
+    const haystack = searchText([site.title, site.description, site.category, site.canonicalUrl, ...site.tags].join(' '));
+    return (showBlocked || !blocked.has(site.id))
+      && (category === 'all' || site.category === category) && (tag === 'all' || site.tags.includes(tag))
+      && (maxMinutes === null || site.minMinutes <= maxMinutes)
+      && (maxEnergy === 'any' || energyLevels.indexOf(site.energy) <= energyLevels.indexOf(maxEnergy))
+      && (status === 'all' || (status === 'liked' && liked.has(site.id)) || (status === 'recent' && recent.has(site.id)) || (status === 'not-recent' && !recent.has(site.id)))
+      && words.every(word => haystack.includes(word));
+  }).sort((a, b) => {
+    if (sort === 'title-desc') return -alphabetical(a, b);
+    if (sort === 'time') return a.minMinutes - b.minMinutes || alphabetical(a, b);
+    if (sort === 'relevance') return score(b) - score(a) || alphabetical(a, b);
+    if (sort === 'recent') {
+      const rank = site => recent.has(site.id) ? launched.indexOf(site.id) : Infinity;
+      return rank(a) - rank(b) || alphabetical(a, b);
+    }
+    return alphabetical(a, b);
+  });
 }
