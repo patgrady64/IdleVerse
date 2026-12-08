@@ -46,3 +46,14 @@
 .iv-root .iv-web-roll-option small { color:var(--iv-muted); font-size:12px; line-height:1.5; }
 .iv-root .iv-web-roll-preference-fields:disabled { opacity:.65; }
 .iv-root .iv-web-roll-preference-fields:disabled .iv-web-roll-option { cursor:default; }
+
+.iv-root .iv-web-roll-recovery, .iv-root .iv-web-roll-restore { display:grid; gap:8px; padding:12px; border:1px solid var(--iv-line); background:var(--iv-bg); border-radius:10px; }
+.iv-root .iv-web-roll-recovery strong, .iv-root .iv-web-roll-restore summary { font-size:13px; font-weight:650; }
+.iv-root .iv-web-roll-recovery button { width:100%; }
+.iv-root .iv-web-roll-restore summary { cursor:pointer; }
+.iv-root .iv-web-roll-restore summary:focus-visible { outline:2px solid var(--iv-focus); outline-offset:3px; }
+.iv-root .iv-web-roll-restore p { margin:10px 0; }
+.iv-root .iv-web-roll-restore ul { list-style:none; padding:0; margin:0; display:grid; gap:8px; max-height:240px; overflow:auto; }
+.iv-root .iv-web-roll-restore li { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px; padding:8px 0; border-top:1px solid var(--iv-line); font-size:13px; overflow-wrap:anywhere; }
+.iv-root .iv-web-roll-restore li button { flex:none; }
+.iv-root .iv-web-roll-restore:not([open]) { display:block; }

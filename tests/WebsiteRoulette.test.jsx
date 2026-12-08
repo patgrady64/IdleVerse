@@ -134,3 +134,66 @@ describe('Website Smart preference controls', () => {
     expect(screen.getByLabelText('Recency strength')).toBeEnabled();
   });
 });
+
+
+describe('Website roulette pool recovery', () => {
+  it('shows category counts and offers explicit widening without recording a draw', () => {
+    seed({ blockedIds: ['jigsaw-planet'] });
+    render(<WebsiteRoulette catalog={catalog} random={first}/>);
+    expect(screen.getByRole('option', { name: 'Play (0)' })).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Roulette category'), { target: { value: 'Play' } });
+    expect(screen.getByRole('heading', { name: 'No websites in this category' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Use all categories (2)' }));
+    expect(screen.getByLabelText('Roulette category')).toHaveValue('all');
+    expect(screen.getByText('2 eligible / 3')).toBeInTheDocument();
+    expect(loadActivityRecommendation().recent).toEqual([]);
+    expect(loadActivityRecommendation().blockedIds).toEqual(['jigsaw-planet']);
+    draw();
+    expect(loadActivityRecommendation().recent[0]).not.toBe('jigsaw-planet');
+  });
+  it('restores only the selected blocked website without restoring likes or drawing', () => {
+    seed({ blockedIds: ['useless-web', 'jigsaw-planet'], likedIds: ['silk-art'], recent: ['silk-art'] });
+    render(<WebsiteRoulette catalog={catalog} random={first}/>);
+    fireEvent.change(screen.getByLabelText('Roulette category'), { target: { value: 'Play' } });
+    fireEvent.click(screen.getByText('Restore excluded websites (1)'));
+    expect(screen.queryByRole('button', { name: 'Restore The Useless Web' })).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Restore Jigsaw Planet' }));
+    expect(loadActivityRecommendation().blockedIds).toEqual(['useless-web']);
+    expect(loadActivityRecommendation().likedIds).toEqual(['silk-art']);
+    expect(loadActivityRecommendation().recent).toEqual(['silk-art']);
+    expect(screen.getByLabelText('Roulette category')).toHaveValue('Play');
+    draw();
+    expect(screen.getByRole('heading', { name: 'Jigsaw Planet' })).toBeInTheDocument();
+  });
+  it('explains two-site alternation and stays within the eligible pool', () => {
+    seed({ blockedIds: ['silk-art'] });
+    render(<WebsiteRoulette catalog={catalog} random={first}/>);
+    expect(screen.getByText('Two eligible websites')).toBeInTheDocument();
+    draw();
+    expect(loadActivityRecommendation().recent[0]).toBe('useless-web');
+    fireEvent.click(screen.getByRole('button', { name: 'Find another website' }));
+    expect(loadActivityRecommendation().recent[0]).toBe('jigsaw-planet');
+    fireEvent.click(screen.getByRole('button', { name: 'Random' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Find another website' }));
+    expect(loadActivityRecommendation().recent[0]).toBe('useless-web');
+  });
+  it('distinguishes an empty catalog from a completely excluded pool', () => {
+    render(<WebsiteRoulette catalog={[]} random={() => { throw Error('Unexpected draw'); }}/>);
+    expect(screen.getByRole('heading', { name: 'No websites available' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Find a website' })).toBeDisabled();
+    expect(screen.queryByText(/Restore excluded websites/)).not.toBeInTheDocument();
+  });
+  it('restores an excluded website within the active account only', () => {
+    seed({ blockedIds: ['useless-web'] });
+    saveActivityRecommendation({ ...loadActivityRecommendation(account.storage), blockedIds: catalog.map(site => site.id) }, account.storage);
+    render(<StorageScope.Provider value={account}><WebsiteRoulette catalog={catalog} random={first}/></StorageScope.Provider>);
+    fireEvent.click(screen.getByText('Restore excluded websites (3)'));
+    fireEvent.click(screen.getByRole('button', { name: 'Restore The Useless Web' }));
+    expect(loadActivityRecommendation(account.storage).blockedIds).not.toContain('useless-web');
+    expect(loadActivityRecommendation().blockedIds).toEqual(['useless-web']);
+    expect(loadActivityRecommendation(account.storage).recent).toEqual([]);
+    expect(screen.getByText('One eligible website')).toBeInTheDocument();
+    draw();
+    expect(screen.getByRole('button', { name: 'Find another website' })).toBeDisabled();
+  });
+});

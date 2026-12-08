@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { activityCatalog } from '../src/data/activityCatalog.js';
 import { activityWeights, chooseActivity } from '../src/engines/recommendation/chooseActivity.js';
-import { chooseWebsite, websiteWeights } from '../src/engines/recommendation/chooseWebsite.js';
+import { chooseWebsite, websitePool, websiteWeights } from '../src/engines/recommendation/chooseWebsite.js';
 
 const a = { id: 'alpha', category: 'Discover', worldId: 'rabbit-hole', launch: { kind: 'external', url: 'https://www.alpha.com/' } };
 const b = { ...a, id: 'beta', launch: { kind: 'external', url: 'https://beta.com/' } };
@@ -96,6 +96,43 @@ describe('Configurable website scoring', () => {
       expect(chooseWebsite({ ...options, blockedIds: [a.id], previousId: b.id, random: () => 0 })).toBe(b);
       expect(chooseWebsite({ ...options, previousId: a.id, random: () => 0 })).toBe(b);
       expect(chooseActivity({ ...options, random: () => .4 })).toBe(chooseActivity({ ...args, recent: [a.id], likedIds: [a.id], random: () => .4 }));
+    }
+  });
+});
+
+
+describe('Strict website selection pools', () => {
+  const other = { ...sameHost, category: 'Play' };
+  const entries = [native, a, b, other];
+  it('counts only unblocked external destinations in every category', () => {
+    const result = websitePool(entries, [a.id], 'Discover');
+    expect(result.available).toEqual([a, b, other]);
+    expect(result.allowed).toEqual([b, other]);
+    expect(result.pool).toEqual([b]);
+    expect(result.categories).toEqual([{ name: 'Discover', count: 1 }, { name: 'Play', count: 1 }]);
+    expect(result.blockedInCategory).toEqual([a]);
+  });
+  it('does not widen an empty category or include blocked entries', () => {
+    const result = websitePool(entries, [a.id, b.id], 'Discover');
+    expect(result.pool).toEqual([]);
+    expect(result.allowed).toEqual([other]);
+    expect(result.categories[0].count).toBe(0);
+    expect(chooseWebsite({ catalog: result.pool, random: () => { throw Error('Unexpected draw'); } })).toBeNull();
+  });
+  it('keeps unknown exclusions and internal activities out of recovery lists', () => {
+    const result = websitePool(entries, [native.id, 'unknown-site', other.id], 'Discover');
+    expect(result.blockedInCategory).toEqual([]);
+    expect(websitePool(entries, [native.id, 'unknown-site', other.id]).blockedInCategory).toEqual([other]);
+    expect(websitePool([native], []).available).toEqual([]);
+  });
+  it('alternates deterministically between two eligible sites in both modes', () => {
+    for (const mode of ['smart', 'random']) {
+      let previousId = a.id;
+      for (let index = 0; index < 20; index++) {
+        const result = chooseWebsite({ catalog: entries, blockedIds: [other.id], previousId, mode, random: () => .999 });
+        expect(result.id).toBe(index % 2 === 0 ? b.id : a.id);
+        previousId = result.id;
+      }
     }
   });
 });

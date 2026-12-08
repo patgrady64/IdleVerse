@@ -1,4 +1,4 @@
-import { normalizeWebsitePreferences } from '../../data/activityRecommendation.js';
+import { excludeBlockedActivities, normalizeWebsitePreferences } from '../../data/activityRecommendation.js';
 import { activityCatalog } from '../../data/activityCatalog.js';
 import { activityWeights, chooseActivity } from './chooseActivity.js';
 
@@ -33,4 +33,17 @@ export function chooseWebsite({ catalog = activityCatalog, launched = [], websit
     catalog: catalog.filter(activity => activity.launch.kind === 'external'),
     weightActivities: (pool, preferences) => websiteWeights(pool, { ...preferences, launched, websitePreferences }),
   });
+}
+
+// A recovery action may change the category or exclusions, but a draw never does.
+export function websitePool(catalog, blockedIds = [], category = 'all') {
+  const available = catalog.filter(activity => activity.launch.kind === 'external');
+  const allowed = excludeBlockedActivities(available, blockedIds);
+  const inCategory = activity => category === 'all' || activity.category === category;
+  const pool = allowed.filter(inCategory);
+  const blocked = new Set(blockedIds);
+  const categories = [...new Set(available.map(activity => activity.category))].sort().map(name => ({
+    name, count: allowed.filter(activity => activity.category === name).length,
+  }));
+  return { available, allowed, pool, categories, blockedInCategory: available.filter(activity => inCategory(activity) && blocked.has(activity.id)) };
 }
