@@ -84,3 +84,11 @@ describe('Account profile sync planning and restore', () => {
     expect(s.getItem(THEME_STORAGE_KEY)).toBeNull();
   });
 });
+
+it('preserves custom website preferences in a canonical cloud snapshot', () => {
+  const data = { mode: 'smart', useFavorites: true, recent: [], blockedIds: ['silk-art'], likedIds: [], launched: [], websitePreferences: { recency: 'strong', favorLikes: false, diversify: true } };
+  const snapshot = profile({ [ACTIVITY_RECOMMENDATION_KEY]: JSON.stringify(data) });
+  expect(JSON.parse(snapshot.local[ACTIVITY_RECOMMENDATION_KEY])).toEqual(data);
+  expect(profileText(snapshot)).toBe(profileText(JSON.parse(profileText(snapshot))));
+  expect(() => profile({ [ACTIVITY_RECOMMENDATION_KEY]: JSON.stringify({ ...data, websitePreferences: { recency: 'invalid' } }) })).toThrow();
+});

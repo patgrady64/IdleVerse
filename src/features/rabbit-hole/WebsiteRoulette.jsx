@@ -4,7 +4,7 @@ import VerseIcon from '../../components/VerseIcon.jsx';
 import VerseLikeButton from '../../components/VerseLikeButton.jsx';
 import { activityCatalog } from '../../data/activityCatalog.js';
 import { websiteCatalog } from '../../data/websites/websiteCatalog.js';
-import { blockActivity, excludeBlockedActivities, loadActivityRecommendation, rememberActivityLaunch, rememberRecommendation, saveActivityRecommendation, toggleActivityLike } from '../../data/activityRecommendation.js';
+import { blockActivity, DEFAULT_WEBSITE_PREFERENCES, excludeBlockedActivities, loadActivityRecommendation, normalizeActivityRecommendation, normalizeWebsitePreferences, rememberActivityLaunch, rememberRecommendation, saveActivityRecommendation, toggleActivityLike } from '../../data/activityRecommendation.js';
 import { readWorldActivity } from '../../data/worldActivity.js';
 import { chooseWebsite } from '../../engines/recommendation/chooseWebsite.js';
 import { useStorageScope } from '../../services/storage/StorageScope.jsx';
@@ -19,6 +19,9 @@ export default function WebsiteRoulette({ catalog = websites, random = Math.rand
   const [selectedId, setSelectedId] = useState(null);
   const [feedback, setFeedback] = useState('');
   const [saved, setSaved] = useState(true);
+  const websitePreferences = normalizeWebsitePreferences(preferences.websitePreferences);
+  const isRandom = preferences.mode === 'random';
+  const hasCustomPreferences = Object.keys(DEFAULT_WEBSITE_PREFERENCES).some(key => websitePreferences[key] !== DEFAULT_WEBSITE_PREFERENCES[key]);
   const available = catalog.filter(activity => activity.launch.kind === 'external');
   const categories = [...new Set(available.map(activity => activity.category))].sort();
   const allowed = excludeBlockedActivities(available, preferences.blockedIds);
@@ -30,6 +33,9 @@ export default function WebsiteRoulette({ catalog = websites, random = Math.rand
   function commit(next) {
     setPreferences(next);
     setSaved(saveActivityRecommendation(next, storage));
+  }
+  function updateWebsitePreferences(patch) {
+    commit(normalizeActivityRecommendation({ ...preferences, websitePreferences: { ...websitePreferences, ...patch } }));
   }
   function draw(next = preferences, previousId = current?.id ?? next.recent[0]) {
     const result = chooseWebsite({ catalog: pool, ...next, previousId, random, favoriteWorlds: readWorldActivity(storage).favorites });
@@ -54,8 +60,20 @@ export default function WebsiteRoulette({ catalog = websites, random = Math.rand
         <div className="iv-web-roll-mode" role="group" aria-label="Website selection mode">
           {['smart', 'random'].map(mode => <VerseButton key={mode} aria-pressed={preferences.mode === mode} onClick={() => commit({ ...preferences, mode })}><VerseIcon name={mode === 'smart' ? 'spark' : 'shuffle'} size={17}/>{mode === 'smart' ? 'Smart' : 'Random'}</VerseButton>)}
         </div>
-        <p className="iv-web-roll-note">{preferences.mode === 'smart' ? 'Favors fresh discoveries and liked websites, while reducing repeated suggestions, recent launches and repeated hostnames.' : 'Equal chance for each eligible alternative.'} Both modes avoid immediate repeats when possible.</p>
+        <p className="iv-web-roll-note">{preferences.mode === 'smart' ? 'Uses your discovery preferences to rank eligible websites.' : 'Equal chance for each eligible alternative.'} Both modes avoid immediate repeats when possible.</p>
         <label className="iv-directory-field"><span className="iv-directory-field-label">Roulette category</span><span className="iv-directory-select-wrap"><select value={category} onChange={event => { setCategory(event.target.value); setSelectedId(null); setFeedback(''); }}><option value="all">All categories</option>{categories.map(item => <option key={item}>{item}</option>)}</select><VerseIcon name="chevron-down" size={15}/></span></label>
+        <details className="iv-web-roll-preferences">
+          <summary><VerseIcon name="sliders" size={16}/> Smart preferences {hasCustomPreferences && <span className="iv-web-roll-custom">Custom</span>}</summary>
+          {isRandom && <p className="iv-web-roll-note">Saved preferences are inactive in Random mode.</p>}
+          <fieldset disabled={isRandom} className="iv-web-roll-preference-fields">
+            <legend className="iv-web-roll-note">Adjust discovery weighting</legend>
+            <label className="iv-directory-field"><span className="iv-directory-field-label">Recency strength</span><span className="iv-directory-select-wrap"><select value={websitePreferences.recency} onChange={event => updateWebsitePreferences({ recency: event.target.value })}><option value="off">Off</option><option value="balanced">Balanced (default)</option><option value="strong">Strong</option></select><VerseIcon name="chevron-down" size={15}/></span></label>
+            <p className="iv-web-roll-note">Strong emphasizes less recently suggested and launched sites. Off removes those weights, not immediate-repeat protection.</p>
+            <label className="iv-web-roll-option"><input type="checkbox" checked={websitePreferences.favorLikes} onChange={event => updateWebsitePreferences({ favorLikes: event.target.checked })}/><span><strong>Boost liked websites</strong><small>Give liked sites double weight.</small></span></label>
+            <label className="iv-web-roll-option"><input type="checkbox" checked={websitePreferences.diversify} onChange={event => updateWebsitePreferences({ diversify: event.target.checked })}/><span><strong>Increase website variety</strong><small>Reduce repeated categories and hostnames.</small></span></label>
+            <VerseButton variant="secondary" disabled={!hasCustomPreferences} onClick={() => updateWebsitePreferences(DEFAULT_WEBSITE_PREFERENCES)}>Restore Smart defaults</VerseButton>
+          </fieldset>
+        </details>
         <p className="iv-web-roll-note">{blockedCount} blocked. Restore excluded websites in the directory's advanced filters.</p>
         <VerseButton className="iv-web-roll-spin" variant="primary" disabled={!pool.length || (!!current && pool.length === 1)} onClick={() => { setFeedback(''); draw(); }}><VerseIcon name="shuffle" size={20}/>{current ? 'Find another website' : 'Find a website'}</VerseButton>
       </div>

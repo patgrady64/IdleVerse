@@ -3,7 +3,7 @@ import { excludeBlockedActivities } from '../../data/activityRecommendation.js';
 import { worlds } from '../../data/worlds.js';
 
 // Recency is measured in suggestions, not elapsed time or activity completion.
-export function activityWeights(catalog, { recent = [], favoriteWorlds = [], useFavorites = true, likedIds = [], referenceCatalog = activityCatalog } = {}) {
+export function activityWeights(catalog, { recent = [], favoriteWorlds = [], useFavorites = true, likedIds = [], referenceCatalog = activityCatalog, recencyStrength = 1, diversityStrength = 1 } = {}) {
   const categories = new Map([...referenceCatalog, ...catalog].map(item => [item.id, item.category]));
   const favoriteCategories = new Set(worlds.filter(world => favoriteWorlds.includes(world.id)).map(world => world.category));
   const recentCategories = recent.slice(0, 5).map(id => categories.get(id));
@@ -12,7 +12,7 @@ export function activityWeights(catalog, { recent = [], favoriteWorlds = [], use
     const novelty = rank === -1 ? 4 : rank < 3 ? 0.25 * (rank + 1) : Math.min(3, 1 + (rank - 3) / 4);
     const balance = 1 / (1 + 0.25 * recentCategories.filter(category => category === activity.category).length);
     const affinity = !useFavorites ? 1 : favoriteWorlds.includes(activity.worldId) ? 1.5 : favoriteCategories.has(activity.category) ? 1.25 : 1;
-    return novelty * balance * affinity * (likedIds.includes(activity.id) ? 2 : 1);
+    return novelty ** recencyStrength * balance ** diversityStrength * affinity * (likedIds.includes(activity.id) ? 2 : 1);
   });
 }
 

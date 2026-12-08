@@ -29,3 +29,20 @@
 .iv-root .iv-web-roll-history-grid li { padding:4px 0; overflow-wrap:anywhere; }
 .iv-root .iv-web-roll-history-grid small { margin-left:8px; }
 @container (max-width:620px) { .iv-root .iv-web-roll-body, .iv-root .iv-web-roll-history-grid { grid-template-columns:1fr; } .iv-root .iv-web-roll-result { border-inline-start:0; border-top:1px solid var(--iv-line); } }
+
+.iv-root .iv-web-roll-preferences { border:1px solid var(--iv-line); border-radius:12px; background:var(--iv-bg); padding:12px; }
+.iv-root .iv-web-roll-preferences summary { cursor:pointer; font-size:13px; font-weight:650; color:var(--iv-text); }
+.iv-root .iv-web-roll-preferences summary svg { vertical-align:middle; margin-inline:4px; }
+.iv-root .iv-web-roll-preferences summary:focus-visible { outline:2px solid var(--iv-focus); outline-offset:3px; border-radius:4px; }
+.iv-root .iv-web-roll-custom { margin-inline-start:6px; font-size:11px; font-weight:600; color:var(--iv-accent); }
+.iv-root .iv-web-roll-preferences[open] > p { margin-top:12px; }
+.iv-root .iv-web-roll-preference-fields { border:0; padding:0; margin:12px 0 0; min-width:0; display:grid; gap:12px; }
+.iv-root .iv-web-roll-preference-fields legend { padding:0; margin-bottom:8px; }
+.iv-root .iv-web-roll-option { display:flex; align-items:flex-start; gap:10px; padding:10px; border:1px solid var(--iv-line); border-radius:9px; cursor:pointer; }
+.iv-root .iv-web-roll-option input { margin:3px 0 0; flex:none; width:17px; height:17px; accent-color:var(--iv-accent); }
+.iv-root .iv-web-roll-option input:focus-visible { outline:2px solid var(--iv-focus); outline-offset:3px; }
+.iv-root .iv-web-roll-option span { display:grid; gap:4px; min-width:0; }
+.iv-root .iv-web-roll-option strong { font-size:13px; font-weight:600; }
+.iv-root .iv-web-roll-option small { color:var(--iv-muted); font-size:12px; line-height:1.5; }
+.iv-root .iv-web-roll-preference-fields:disabled { opacity:.65; }
+.iv-root .iv-web-roll-preference-fields:disabled .iv-web-roll-option { cursor:default; }

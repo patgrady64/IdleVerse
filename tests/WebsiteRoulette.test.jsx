@@ -98,3 +98,39 @@ describe('Dedicated website roulette', () => {
     expect(screen.queryByRole('heading', { name: 'The Useless Web' })).not.toBeInTheDocument();
   });
 });
+
+describe('Website Smart preference controls', () => {
+  it('persists settings across remount and resets them without clearing likes or exclusions', () => {
+    seed({ blockedIds: ['silk-art'], likedIds: ['jigsaw-planet'] });
+    const { unmount } = render(<WebsiteRoulette catalog={catalog} random={first}/>);
+    fireEvent.click(screen.getByText('Smart preferences'));
+    fireEvent.change(screen.getByLabelText('Recency strength'), { target: { value: 'strong' } });
+    fireEvent.click(screen.getByRole('checkbox', { name: /Boost liked websites/ }));
+    fireEvent.click(screen.getByRole('checkbox', { name: /Increase website variety/ }));
+    expect(loadActivityRecommendation().websitePreferences).toEqual({ recency: 'strong', favorLikes: false, diversify: false });
+    unmount();
+    render(<WebsiteRoulette catalog={catalog} random={first}/>);
+    fireEvent.click(screen.getByText(/Smart preferences/));
+    expect(screen.getByLabelText('Recency strength')).toHaveValue('strong');
+    expect(screen.getByRole('checkbox', { name: /Boost liked websites/ })).not.toBeChecked();
+    fireEvent.click(screen.getByRole('button', { name: 'Restore Smart defaults' }));
+    expect(loadActivityRecommendation().websitePreferences).toBeUndefined();
+    expect(loadActivityRecommendation().blockedIds).toEqual(['silk-art']);
+    expect(loadActivityRecommendation().likedIds).toEqual(['jigsaw-planet']);
+    expect(loadActivityRecommendation().recent).toEqual([]);
+  });
+  it('disables the controls in Random mode and keeps settings scoped to the signed-in account', () => {
+    render(<StorageScope.Provider value={account}><WebsiteRoulette catalog={catalog} random={first}/></StorageScope.Provider>);
+    fireEvent.click(screen.getByText('Smart preferences'));
+    fireEvent.change(screen.getByLabelText('Recency strength'), { target: { value: 'off' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Random' }));
+    expect(screen.getByLabelText('Recency strength')).toBeDisabled();
+    expect(screen.getByRole('checkbox', { name: /Boost liked websites/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Restore Smart defaults' })).toBeDisabled();
+    expect(loadActivityRecommendation(account.storage).websitePreferences.recency).toBe('off');
+    expect(loadActivityRecommendation().websitePreferences).toBeUndefined();
+    fireEvent.click(screen.getByRole('button', { name: 'Smart' }));
+    expect(screen.getByLabelText('Recency strength')).toHaveValue('off');
+    expect(screen.getByLabelText('Recency strength')).toBeEnabled();
+  });
+});

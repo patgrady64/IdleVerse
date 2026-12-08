@@ -66,3 +66,36 @@ describe('Website Smart roulette scoring', () => {
     expect(websiteWeights(catalog, { recent, launched: recent }).every(w => Number.isFinite(w) && w > 0)).toBe(true);
   });
 });
+
+describe('Configurable website scoring', () => {
+  it('removes recency penalties when off and increases their relative strength when strong', () => {
+    const context = { recent: [a.id, b.id, a.id], launched: [a.id], referenceCatalog };
+    const settings = { favorLikes: false, diversify: false };
+    const off = websiteWeights(pool, { ...context, websitePreferences: { ...settings, recency: 'off' } });
+    const balanced = websiteWeights(pool, { ...context, websitePreferences: { ...settings, recency: 'balanced' } });
+    const strong = websiteWeights(pool, { ...context, websitePreferences: { ...settings, recency: 'strong' } });
+    expect(off).toEqual([1, 1]);
+    expect(strong[0] / strong[1]).toBeLessThan(balanced[0] / balanced[1]);
+    expect(strong.every(w => w > 0 && Number.isFinite(w))).toBe(true);
+  });
+  it('independently disables liked-site boosts', () => {
+    expect(websiteWeights(pool, { likedIds: [a.id], websitePreferences: { favorLikes: false } })).toEqual([4, 4]);
+    expect(websiteWeights(pool, { likedIds: [a.id] })).toEqual([8, 4]);
+  });
+  it('independently disables category and hostname variety', () => {
+    const context = { recent: [sameHost.id], referenceCatalog };
+    expect(websiteWeights(pool, { ...context, websitePreferences: { diversify: false } })).toEqual([4, 4]);
+    const weights = websiteWeights(pool, context);
+    expect(weights[0]).toBeLessThan(weights[1]);
+  });
+  it('keeps random mode uniform and exclusions absolute for every preference combination', () => {
+    for (const recency of ['off', 'balanced', 'strong']) for (const favorLikes of [true, false]) for (const diversify of [true, false]) {
+      const options = { ...args, websitePreferences: { recency, favorLikes, diversify }, recent: [a.id], likedIds: [a.id] };
+      expect(chooseWebsite({ ...options, mode: 'random', random: () => .49 })).toBe(a);
+      expect(chooseWebsite({ ...options, mode: 'random', random: () => .5 })).toBe(b);
+      expect(chooseWebsite({ ...options, blockedIds: [a.id], previousId: b.id, random: () => 0 })).toBe(b);
+      expect(chooseWebsite({ ...options, previousId: a.id, random: () => 0 })).toBe(b);
+      expect(chooseActivity({ ...options, random: () => .4 })).toBe(chooseActivity({ ...args, recent: [a.id], likedIds: [a.id], random: () => .4 }));
+    }
+  });
+});

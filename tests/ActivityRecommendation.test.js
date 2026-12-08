@@ -144,3 +144,22 @@ describe('Activity feedback and independent histories', () => {
     expect(isActivityRecommendation({ ...old, launched: Array(51).fill(native.id) })).toBe(false);
   });
 });
+
+describe('Optional website preferences', () => {
+  it('persists custom settings without changing shared feedback or legacy record shape', () => {
+    const values = new Map();
+    const storage = { getItem: key => values.get(key) ?? null, setItem: (key, value) => values.set(key, value) };
+    const initial = { ...normalizeActivityRecommendation(null), blockedIds: [website.id], likedIds: [native.id] };
+    const websitePreferences = { recency: 'strong', favorLikes: false, diversify: false };
+    const next = { ...initial, websitePreferences };
+    expect(isActivityRecommendation(next)).toBe(true);
+    expect(saveActivityRecommendation(next, storage)).toBe(true);
+    expect(loadActivityRecommendation(storage)).toEqual(next);
+    expect(normalizeActivityRecommendation({ ...next, websitePreferences: { recency: 'balanced', favorLikes: true, diversify: true } })).toEqual(initial);
+  });
+  it('rejects malformed settings in backup validation but retains blocks when repairing local data', () => {
+    const state = { ...normalizeActivityRecommendation(null), blockedIds: [website.id], websitePreferences: { recency: 'invalid', favorLikes: 'yes', diversify: null } };
+    expect(isActivityRecommendation(state)).toBe(false);
+    expect(normalizeActivityRecommendation(state)).toEqual({ ...normalizeActivityRecommendation(null), blockedIds: [website.id] });
+  });
+});

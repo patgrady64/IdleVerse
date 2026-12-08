@@ -4,7 +4,20 @@ const validId = id => typeof id === 'string' && id.length <= 256 && /^[a-z0-9]+(
 
 const uniqueIds = ids => Array.isArray(ids) && ids.every(validId) && new Set(ids).size === ids.length;
 
-export function isActivityRecommendation(value) {
+export const DEFAULT_WEBSITE_PREFERENCES = Object.freeze({ recency: 'balanced', favorLikes: true, diversify: true });
+export function normalizeWebsitePreferences(value) {
+  return {
+    recency: ['off', 'balanced', 'strong'].includes(value?.recency) ? value.recency : DEFAULT_WEBSITE_PREFERENCES.recency,
+    favorLikes: typeof value?.favorLikes === 'boolean' ? value.favorLikes : DEFAULT_WEBSITE_PREFERENCES.favorLikes,
+    diversify: typeof value?.diversify === 'boolean' ? value.diversify : DEFAULT_WEBSITE_PREFERENCES.diversify,
+  };
+}
+function validWebsitePreferences(value) {
+  return !!value && typeof value === 'object' && !Array.isArray(value)
+    && Object.keys(value).length === 3 && ['off', 'balanced', 'strong'].includes(value.recency)
+    && typeof value.favorLikes === 'boolean' && typeof value.diversify === 'boolean';
+}
+function validBaseRecommendation(value) {
   return !!value && typeof value === 'object' && ['smart', 'random'].includes(value.mode)
     && typeof value.useFavorites === 'boolean' && Array.isArray(value.recent)
     && value.recent.length <= RECOMMENDATION_LIMIT && value.recent.every(validId)
@@ -14,9 +27,16 @@ export function isActivityRecommendation(value) {
     && (!Object.hasOwn(value, 'launched') || (Array.isArray(value.launched)
       && value.launched.length <= RECOMMENDATION_LIMIT && value.launched.every(validId)));
 }
+export function isActivityRecommendation(value) {
+  return validBaseRecommendation(value) && (!Object.hasOwn(value, 'websitePreferences') || validWebsitePreferences(value.websitePreferences));
+}
 export function normalizeActivityRecommendation(value) {
-  if (!isActivityRecommendation(value)) return { mode: 'smart', useFavorites: true, recent: [], blockedIds: [], likedIds: [], launched: [] };
-  return { mode: value.mode, useFavorites: value.useFavorites, recent: [...value.recent], blockedIds: [...(value.blockedIds ?? [])], likedIds: [...(value.likedIds ?? [])], launched: [...(value.launched ?? [])] };
+  if (!validBaseRecommendation(value)) return { mode: 'smart', useFavorites: true, recent: [], blockedIds: [], likedIds: [], launched: [] };
+  const result = { mode: value.mode, useFavorites: value.useFavorites, recent: [...value.recent], blockedIds: [...(value.blockedIds ?? [])], likedIds: [...(value.likedIds ?? [])], launched: [...(value.launched ?? [])] };
+  const websitePreferences = normalizeWebsitePreferences(value.websitePreferences);
+  // Keep old/default records canonical; malformed optional settings cannot erase blocks.
+  if (Object.keys(DEFAULT_WEBSITE_PREFERENCES).some(key => websitePreferences[key] !== DEFAULT_WEBSITE_PREFERENCES[key])) result.websitePreferences = websitePreferences;
+  return result;
 }
 export function loadActivityRecommendation(storage) {
   try { return normalizeActivityRecommendation(JSON.parse((storage ?? globalThis.localStorage).getItem(ACTIVITY_RECOMMENDATION_KEY))); }
