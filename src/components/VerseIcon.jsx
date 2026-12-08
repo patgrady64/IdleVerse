@@ -1,4 +1,6 @@
 const paths = {
+  user: 'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2',
+  info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM12 11v5M12 7h.01',
   coffee: 'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9ZM17 10h2a3 3 0 0 1 0 6h-2M3 22h16M8 2v4m5-4v4',
   'chevron-down': 'm6 9 6 6 6-6',
   sliders: 'M4 7h9m4 0h3M4 12h3m4 0h9M4 17h11m4 0h1M13 5v4M7 10v4m8 1v4',

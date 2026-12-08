@@ -1,0 +1,32 @@
+/* Account controls use the same tokens as the rest of the universe. */
+.iv-root .iv-topbar { flex-wrap: wrap; }
+.iv-root .iv-account-trigger { display:inline-flex; align-items:center; gap:7px; min-height:34px; padding:6px 13px; border-radius:999px; border:1px solid color-mix(in srgb,var(--iv-accent) 45%,transparent); background:color-mix(in srgb,var(--iv-accent) 10%,var(--iv-surface)); color:var(--iv-accent); font-size:12px; font-weight:650; white-space:nowrap; }
+.iv-root .iv-account-trigger:hover { border-color:var(--iv-accent); }
+.iv-root .iv-account { display:grid; gap:14px; min-width:0; }
+.iv-root .iv-account-tabs { display:grid; grid-template-columns:1fr 1fr; padding:4px; gap:4px; background:var(--iv-bg); border:1px solid var(--iv-line); border-radius:12px; }
+.iv-root .iv-account-tabs button { min-height:39px; padding:8px 6px; font-size:13px; font-weight:600; color:var(--iv-muted); border:1px solid transparent; border-radius:8px; background:transparent; }
+.iv-root .iv-account-tabs button[aria-pressed=true] { color:var(--iv-text); background:var(--iv-surface); border-color:var(--iv-line); box-shadow:0 2px 8px #0002; }
+.iv-root .iv-account-google { width:100%; min-height:46px; font-size:14px; }
+.iv-root .iv-account-divider { display:flex; align-items:center; gap:12px; font-size:12px; color:var(--iv-muted); white-space:nowrap; }
+.iv-root .iv-account-divider::before,.iv-root .iv-account-divider::after { content:''; height:1px; background:var(--iv-line); flex:1; }
+.iv-root .iv-account-form { display:grid; gap:9px; }
+.iv-root .iv-account-form > label { font-size:12px; font-weight:650; color:var(--iv-text); }
+.iv-root .iv-account-form input:not([type=checkbox]) { width:100%; min-width:0; height:46px; padding:10px 12px; border:1px solid var(--iv-line); border-radius:10px; background:var(--iv-surface); color:var(--iv-text); font:inherit; outline:none; }
+.iv-root .iv-account-form input:not([type=checkbox]):focus { border-color:var(--iv-focus); box-shadow:0 0 0 2px color-mix(in srgb,var(--iv-focus) 22%,transparent); }
+.iv-root .iv-account-password { position:relative; }
+.iv-root .iv-account-password input { padding-right:66px !important; }
+.iv-root .iv-account-reveal { position:absolute; right:5px; top:5px; min-height:36px; padding:5px 9px; border:0; background:transparent; color:var(--iv-accent); font-size:12px; border-radius:7px; }
+.iv-root .iv-account-options { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; margin:3px 0 7px; font-size:12px; }
+.iv-root .iv-account-check { display:flex; align-items:center; gap:7px; color:var(--iv-muted); }
+.iv-root .iv-account-check input { accent-color:var(--iv-accent); width:16px; height:16px; }
+.iv-root .iv-account-text { color:var(--iv-accent); font-size:12px; min-height:32px; padding:4px; border:0; background:transparent; }
+.iv-root .iv-account-hint { color:var(--iv-muted); font-size:12px; line-height:1.5; }
+.iv-root .iv-account-note,.iv-root .iv-account-error { padding:12px 14px; border:1px solid var(--iv-line); border-radius:10px; background:var(--iv-surface); color:var(--iv-text); font-size:13px; line-height:1.6; overflow-wrap:anywhere; }
+.iv-root .iv-account-error { border-color:#c76d7e; }
+.iv-root .iv-account-privacy { display:flex; align-items:flex-start; gap:9px; font-size:12px; line-height:1.55; color:var(--iv-muted); padding:12px 0 0; border-top:1px solid var(--iv-line); }
+.iv-root .iv-account-privacy svg { flex:none; color:var(--iv-accent); margin-top:2px; }
+.iv-root .iv-account-profile { display:flex; align-items:center; gap:13px; padding:14px; background:var(--iv-surface); border:1px solid var(--iv-line); border-radius:14px; overflow-wrap:anywhere; }
+.iv-root .iv-account-avatar { flex:none; width:48px; height:48px; display:grid; place-items:center; border-radius:50%; background:color-mix(in srgb,var(--iv-accent) 13%,var(--iv-surface)); color:var(--iv-accent); border:1px solid var(--iv-line); }
+.iv-root .iv-account-profile p { font-size:12px; color:var(--iv-muted); margin-top:4px; }
+.iv-root .iv-account-actions { display:flex; flex-wrap:wrap; gap:8px; }
+.iv-root .iv-account-actions > button { flex:1 1 150px; font-size:12px; }
